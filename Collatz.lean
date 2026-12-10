@@ -1,5 +1,6 @@
 import Collatz.Engine
 import Collatz.PrincipiaShadow
+import Collatz.PrincipiaSparseShadow
 import Collatz.Certified
 import Collatz.PrincipiaAdjacent
 import Collatz.PrincipiaGateFree
