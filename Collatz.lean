@@ -1,4 +1,5 @@
 import Collatz.Engine
+import Collatz.PrincipiaPaidGates
 import Collatz.PaidConnectivity
 import Collatz.PrincipiaShadow
 import Collatz.Certified
@@ -19,4 +20,3 @@ See ENGINE.md for the proof boundary and remaining obligations. -/
 /-- Scaffold marker: the first real content lands with the first certified port. -/
 def Collatz.scaffold : Unit := ()
 
-import Collatz.PrincipiaPaidGates
