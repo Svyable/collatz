@@ -115,3 +115,40 @@ The two previously flagged gate-free witnesses also satisfy the translated Resid
 Replay: node scripts/principia_residual_gate_witnesses.cjs /path/to/pinned/TriplingMersenneSupport.lean. The newly committed script includes the existing hash-checking decoder; the targeted calculations were executed in an independent BigInt replay, but the committed Node wrapper has not been run separately here. The source translation is computational evidence, not a Lean proof of these residual memberships. No Collatz solution claimed.
 
 Next proof specification: prove StepOn on the union of the rank-paid adjacent class and the gate-free profile class, then restrict Residual11 by that union (correct implication from the smaller residual to unrestricted Collatz). For unpaid adjacent gates require an explicit independent certificate of Q at the smaller parent (direct coalescence, both labels already paid by the large parent's wallet, or a finite acyclic proof DAG of rank-paid gates). Mere numerical parent descent is not sufficient. Do not substitute additional depth enumeration for a uniform proof of the remaining class.
+
+## Collapse of bounded direct-meeting strategy
+
+PR #11 merged; the replacement finite certificate search is not a route to
+a uniformly bounded direct-meeting theorem. Define M(n)=n/2 for even n,
+(3n-1)/2 for odd n. This is the magnitude of the signed shortcut orbit
+starting at -n. If x+m=2q then T(x)+M(m)=q for even x and 3q for odd x.
+Consequently x+m divisible by 2^(t+d) implies T^t(x)+M^t(m) divisible by
+2^d. This is an exact shadow invariant.
+
+Full family: the negative shadows -6 and -55 have disjoint finite orbits.
+Choose k_0=0, k_(n+1)=64 k_n+7. Then 1+9k_n=64^n,
+10+144k_n+6=16*64^n and 89+1296k_n+55=144*64^n.
+For any horizon N choose n=N+3; both positive orbits shadow their disjoint
+negative orbits modulo 8192 for N steps. The negative magnitudes are all
+strictly below 8192, so even asynchronous meetings are impossible up to N.
+
+Adjacent subfamily: the negative shadows -406 and -3655 likewise have
+disjoint finite orbits; their magnitudes never exceed 6166. Choose j_0=0,
+j_(n+1)=64 j_n+49, giving 7+9j_n=7*64^n.
+Then 3178+4608j_n+406=3584*64^n and
+28601+41472j_n+3655=32256*64^n. The same argument applies.
+
+Candidate Lean statements in Collatz/PrincipiaShadow.lean:
+for every N there exists a positive profile instance whose two arms never
+meet for any i,j <= N, both for the full profile and for k=22+32j.
+The proof uses a general shadow iterate lemma and four finite invariant
+sets. This excludes a finite cover by direct forward-meeting certificates
+of uniformly bounded lengths over either full progression. It does NOT
+exclude an unbounded adaptive algorithm, smaller-parent transports,
+rank-paid inverse paths, or eventual coalescence. It has not established
+that these shadow instances belong to S or Residual11. Do not extrapolate
+the obstruction to the sparse residual. Formal certification pending CI.
+
+Next target: show a rank-paid bridge that escapes the negative-shadow
+cylinders, or prove uniform termination of an adaptive transport with a
+well-founded rank. Merely increasing a fixed parity-depth is inadequate.
