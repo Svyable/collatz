@@ -168,6 +168,7 @@ PP-0008 release is never touched.
 | Odd-h meeting identity | `723090fa` | ⏳ Awaiting certification trace |
 | Even-h bridge | `723090fa` | ⏳ Awaiting certification trace |
 | Minimality (`g = 1`) + envelope + `n ≡ 123 mod 256` | `6cce04ff` / `723090fa` | ⏳ Awaiting certification trace |
-| Second meeting identity (even exit) | — | 🔲 Open frontier — statement being pinned |
+| Conditional M2/R2 even-exit identity and canonical adapters | unsolved-math-lab PR #39 → `Collatz/Scaleup/P1.lean` | ✅ Lean-certified partial identities; first witness need not be smaller |
+| Uniform termination of iterated F and smaller-origin closure | — | 🔲 OPEN: no global termination argument, no proof of Collatz |
 | Cycle-side closure | Collatz-gap matrix | 🔲 Attack in progress elsewhere |
 | Full Collatz | — | 🔲 The gap |
