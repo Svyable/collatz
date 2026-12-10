@@ -34,7 +34,7 @@ private theorem iterLabel {P : ℕ → Prop} (hp : Invariant P)
   subst y
   induction n generalizing x with
   | zero => rfl
-  | succ n ih => rw [Function.iterate_succ_apply]; exact (hp x).trans (ih (collatzStep x))
+  | succ n ih => rw [Function.iterate_succ_apply]; exact (hp x).trans ih
 
 private theorem meetLabel {P : ℕ → Prop} (hp : Invariant P)
     {m n x y z : ℕ} (hx : collatzStep^[m] x = z)
