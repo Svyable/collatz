@@ -1,4 +1,4 @@
-# PIECES.md — Collatz piece ledger (scale-up)
+# PIECES.md — Collatz piece ledger (scale-up), v2 — revised after matrix completion
 
 The exploded engine (`ENGINE.md`) decomposed into single-lemma pieces. A piece
 is DONE only when it is **Lean-certified** (exit 0, zero sorry, standard
@@ -15,12 +15,12 @@ waves; wave 1 is assigned below. Builds are sequenced — written/replay work
 runs in parallel, Lean builds run one or two at a time.
 
 **Boundaries (do not cross):** the 7 PP-0008 certification ports belong to the
-certification coordinator — do not duplicate them. The 5 Collatz-gap matrix
-cells are a coarser attack — these pieces are finer sub-lemmas, not rewrites
-of the cells. No Principia work: the `(2;1,4)` profile is undefined and
-blocked at Phase 1. No flagged content: the postprint PP-0008 clone, the
-1218 worktree, and the erdos-1168 clone are off-limits — use the
-`Engine.lean` pins and the math in this ledger only.
+certification coordinator — do not duplicate them. No Principia work: the
+`(2;1,4)` profile is undefined and blocked at Phase 1. No flagged content:
+the postprint PP-0008 clone, the 1218 worktree, and the erdos-1168 clone are
+off-limits — use the `Engine.lean` pins and the math in this ledger only.
+The Erdős park is complete and untouched (460 L1, 514 L1, 855 c, 985 L0,
+820 L2 — do not touch).
 
 ## Notation (from `Collatz/Engine.lean`)
 
@@ -31,110 +31,131 @@ exit point `y_k = 2m+1` with `m = 3^{k+1}·w` (when `h` even, `k = (h−2)/2`);
 odd-h meeting `T^{r+2k+4}(n) = T(m)` via `T³(4m+1) = T(m)`; naive no-go
 `T(m) < T³(2m+1)` for odd `m` (already certified in `Collatz/Certified.lean`).
 
+## The synthesized shape of the gap (all five matrix cells converge)
+
+The gap after the coalescence identity (`6cce04ff`) and the collapse
+(`723090fa`) is an **INFINITE DYADIC VALUATION TREE** with runs contracted
+into single edges. Nodes are residue classes `(r, u mod 2^M)`; children are
+the next valuation (`h`, then `s`, then `g′`, then the next block's `h′`…);
+each child takes about half the parent's mass; death is a bridge/descent
+certificate firing, survival is an infinite path of coin flips. The tree is
+**SELF-SIMILAR** — every exit block is again a `g = 1` block — so no fixed
+finite horizon closes it.
+
+## DONE — matrix cells (do NOT re-derive; port them — see P1–P5)
+
+| Cell | Result | Evidence |
+|---|---|---|
+| 1 — even-valuation exit | **M2/R2 second meeting identity PROVED and Lean-certified.** `EvenExit.lean`: exit 0, core-only (`import Init`), Lean 4.36.0, zero sorry/admit/custom axiom, `#print axioms` standard only. M2: for exit `y = 2^s·u'−1` (`s≥2`, `u'` odd, `g'=1`), `g_m = v₂(3^{s−1}u'−1) ≥ 2`, `B = (3^{s−1}u'−1)/2^{g_m}`, `k' = ⌊(g_m−2)/2⌋`, `m' = 3^{k'+1}·B`: if `g_m` odd, `T^{s+1+2k'+3}(y) = T(m')`. R2: if `g_m` even, `T^{s+1+2k'}(y) = 2m'+1` (new exit). The iterated bridge F closes 9,123/9,123 tested instances (6,123 structured + 3,000 random; 0 cycles, 0 runaways; iterations 0–44; max intermediate `w/n` ratio 7.75×10¹¹). Single-M2 is NON-uniform: `m' < n` in only 823/2,070 (40%); smallest obstruction `n = 103` (`r=3,h=2,u=13`): exit `y_k = 175`, `m' = 111 > 103`, exact meeting `T¹²(103) = T(111) = 167`. | PR #39, unsolved-math-lab, branch `research/collatz/gap-sweep/cell-1`, commit `7ed84a4`, OPEN, MERGEABLE |
+| 2 — second-block structure | The "second block" is a **2-ADIC STAIRCASE** in `v₂(x−1)`: each `(1,1)` block drops `v₂(x−1)` by exactly 2 and multiplies the odd part by 3 for `k = ⌊(h−2)/2⌋` steps, then turns into a climb of length `s' ≥ 2`. One inequality governs both closing mechanisms: `Δ(r,h) = 2^{r+h} − 3^{r+k}`; odd-h bridge and even-h exit-coalescence exclude `n` iff `Δ·w > 3^{r−1} − 2^r`. Obstruction bottled: remaining hard case is exactly even `h`, exit block `(s',1)`, whose own collapse height `h' ≥ 2` — the analysis recurses into a staircase sequence with no known monotone measure (`n=27` runs 5 stages, sticks at `m=111 > 27`; 239/1667 of the `r=2,h=2` family don't close within 20 stages). `SecondBlock.lean` certified (8 theorems, exit 0, standard axioms). | NO PR opened — staging is the scale-up's merge cadence |
+| 3 — low-orbit envelope | **SETTLED.** `E₀ = [n, 2n+1)` is a one-step predecessor trapdoor (`y ↦ (y−1)/2` sends exactly `E₀` below `n`); the tower collapses (depth exactly 1, `no_tower`). Above the window the orbit is a geometric slide, `(y_j − 1) = (3/4)^j (y_0 − 1)`; the G-chain is the upward elevator. Frontier relocates to the slide exits (even-h). `Envelope.lean` certified (8 theorems, exit 0, standard axioms). | NO PR opened — staging is the scale-up's merge cadence |
+| 4 — cycle-side constraints | Descent facts transfer to cycle minima verbatim; meeting facts STOP at the basin boundary (`m < n ⟹ m ∉ C`) — a logical fork, not a technique gap. `CycleMin.lean` certified (7 theorems, exit 0, axioms `[propext, Quot.sound]`): C1 master descent lemma, C2 first-block table, C4 `r=2⟹h≤3` / `r=3⟹h≤5`, C5 `n ≢ 123 (mod 256)` transfers, C6 NEW G-chain exit valuation 1 excluded by pure descent for `ℓ∈{1,2}`. Bottled obstruction: the missing lemma ("basin minimum lies on the cycle") is FALSE as stated (witness `n=11`, `T(7)=11`). | PR #36, unsolved-math-lab, branch `research/collatz/gap-sweep/cell-4`, commit `b42e42b`, OPEN, MERGEABLE |
+| 5 — residue/profile structure | The `g = 1` frontier is the infinite dyadic valuation tree (see shape above). Depth-8 census: 1,839/131,072 = 1.40% live; live fraction grows with `r` (0.53% at `r=2` → 23.44% at `r=12`); 47 live residue classes mod 1024. `r = 2` sharp: frontier exactly `n ≡ 27 (mod 32)` with exit `g′ = 1`. `r = 3`: `h ∈ {2,4}`. `Cell5.lean` certified (9 theorems, exit 0, standard axioms). Next lemmas: odd-h meeting identity `T^{r+2k+4}(n) = T(m)` (all ingredients in hand); even-h one-halving exit bridge (hardest surviving cell). | PR #37, unsolved-math-lab, branch `research/collatz/gap-sweep/cell-5`, OPEN |
+
+Corrections: the PP-0008 note is in `Svyable/postprint` PR #12 (NOT
+formal-papers-2026). The PP-0008 certification track is now a lake project
+(`~/workspace/collatz/pp0008-cert/`). unsolved-math-lab CI is broken
+repo-wide (jobs die in 2–3s) — PRs #36/#37/#39 are red for infrastructure,
+not content; local verification is the certification evidence.
+
+## The open gap, restated
+
+**Uniform termination of the F-iteration IS the gap.** M2/R2 give the
+meeting; the iteration F (odd `g_m` → meet `m'`; even `g_m` → new exit
+`2m'+1`) closes every tested instance, but no monotone measure is known and
+intermediates balloon enormously (max `w/n` ratio 7.75×10¹¹) before crashing
+below `n`. The single-M2 non-uniformity (`m' < n` only 40%) is the
+uniformity gap, and the tree's self-similarity is why no fixed finite
+horizon closes it.
+
 ## Leverage ranking
 
-- **Rank 1** — decides or directly constrains the second meeting identity.
-- **Rank 2** — the cycle-side payoff, or a flagged-unproved formula.
+- **Rank 1** — decides or directly constrains uniform termination of F.
+- **Rank 2** — the cycle-side payoff, the staircase/slide frontiers, or a
+  flagged-unproved formula.
 - **Rank 3** — structural pieces the rest of the engine stands on.
 - **Rank 4** — assembly / conditional on other pieces landing.
 
-## Area A — Second meeting identity (the frontier; h even, y_k = 2m+1, g(y_k) = 1)
+## Area U — Uniform termination of F (THE top pieces)
 
 | ID | Piece | Rank | Wave | Status | PR |
 |---|---|---|---|---|---|
-| A1 | Exact orbit of `y_k = 2m+1`, steps 0–3, `m` odd: `T(y_k) = 3m+2`, `T²(y_k) = (9m+7)/2`, `T³(y_k)` split by `m mod 4` | 1 | 1 | OPEN | — |
-| A2 | `T³(y_k)` case `m ≡ 1 (mod 4)`: exact formula + parity of the result | 1 | 1 | OPEN | — |
-| A3 | `T³(y_k)` case `m ≡ 3 (mod 4)`: exact formula + parity of the result | 1 | 1 | OPEN | — |
-| A4 | 4-step meeting candidate: `T⁴(y_k) =? T(m)` or `T²(m)` — certify the identity for a residue class or prove impossibility | 1 | 1 | OPEN | — |
-| A5 | 5-step meeting candidate (same pattern as A4) | 1 | 1 | OPEN | — |
-| A6 | 6-step meeting candidate (same pattern as A4) | 1 | 1 | OPEN | — |
-| A7 | General `t`-step meeting search: bounded replay over `t ≤ T_max`, `m mod 2^s`, classifying which `(t, residue)` pairs can meet `T(m)`; survivors become candidate identities, the rest a certified obstruction table | 1 | 1 | OPEN | — |
-| A8 | Alternative witness: meeting with `T^s((m−1)/2)` (the coalescence partner), split by `s` | 1 | 2 | OPEN | — |
-| A9 | Alternative witness: meeting with `T^s(m')`, `m' = 3^k·w` or `3^{k+1}·w ± 1` — candidate search | 1 | 2 | OPEN | — |
-| A10 | Valuation of the `y_k` orbit: the halving-count sequence after `y_k`; the next climb length and next halving structure forced by `g(y_k) = 1` | 1 | 1 | OPEN | — |
-| A11 | Parity-forcing: `g(y_k) = 1` ⟹ exact residue condition on `m` (from `m = 3^{k+1}·w`) | 1 | 1 | OPEN | — |
-| A12 | No-early-meeting obstruction: no meeting `T^t(y_k) = T^s(m)` for `t ≤ 3`, all `s` (extends the certified naive no-go) | 1 | 1 | OPEN | — |
-| A13 | Self-meeting / cycle detection: classify `T^t(y_k) = T^s(n)` for `s < r+1+2k` (a meeting with `n`'s own earlier orbit would be a cycle) | 2 | 2 | OPEN | — |
-| A14 | **Second-meeting statement pin**: exact `Prop` for the second meeting identity (witness + step counts as parameters), the even-exit analogue of `oddMeetingStatement` — spec first, discharged by A4–A9 or falsified by A12–A13 | 1 | 1 | OPEN | — |
+| U1a | **Pin the F-iteration exactly**: the F-step as a Lean function/relation on origins (even-h exit → `y_k` → `g_m` → `m'` or new exit `2m'+1`); the termination proposition (for every least nonterminating origin, F reaches an origin `< n` in finitely many steps). Spec first — no termination proof attempted here. | 1 | 1 | OPEN | — |
+| U1b | **The `n = 103` canonical obstruction**: exact F-trace from 103 (exit 175, `m' = 111`, meeting `T¹²(103) = T(111) = 167`) — every stage's `(s, g_m, B, k', m')`, where the iteration finally descends below 103, and what a monotone measure must do on this trace (which measure forms it rules out). | 1 | 1 | OPEN | — |
+| U1c | **Candidate measure search**: test candidate monotone measures for F against the 9,123-instance dataset (iterations 0–44, max `w/n` 7.75×10¹¹) — survivors vs killers, with the killing instance named per candidate. A surviving candidate becomes a theorem target. | 1 | 1 | OPEN | — |
+| U1d | **Ballooning bound**: a uniform bound on the intermediate ballooning (max `w/n` ratio), or a bottled proof that it cannot be bounded uniformly. | 1 | 2 | OPEN | — |
+| U1e | **Termination for the `r = 2` family**: F terminates for the `r = 2` frontier (`n ≡ 27 mod 32`, exit `g′ = 1`) — the uniform argument for a restricted family (note: 239/1667 of `r=2,h=2` don't close within 20 stages, so this needs more than a stage count). | 1 | 1 | OPEN | — |
 
-## Area B — Cycle-side closure (our cycle side only; no Principia)
+## Area P — Ports of the certified matrix files (do NOT re-derive)
 
 | ID | Piece | Rank | Wave | Status | PR |
 |---|---|---|---|---|---|
-| B1 | Least element of a nontrivial cycle has `g = 1` (minimality applied to cycle minima) | 2 | 1 | OPEN | — |
-| B2 | Cycle minimum lies in the low-orbit envelope of a least nonterminating origin, or is itself one — formalize the reduction | 2 | 1 | OPEN | — |
-| B3 | Chain collapse applied to cycle elements: every `g = 1` cycle element lies on a `(1,1)`-chain; classify cycle elements by chain position | 2 | 1 | OPEN | — |
-| B4 | A nontrivial cycle contains an element with even-`h` exit, or its negation is bottled (parity argument on the cycle's `h`-values) | 2 | 2 | OPEN | — |
-| B5 | If a cycle contains `y_k` with `g(y_k) = 1`, the second meeting identity (A14, once proved) forces a smaller cycle element — contradiction (conditional on A14) | 2 | 2 | OPEN | — |
-| B6 | No cycle of small length: no 1-, 2-, 3-cycles via the `(1,1)`-chain structure, in this engine's vocabulary (bounded replay + uniform lemmas) | 3 | 2 | OPEN | — |
-| B7 | Low-clock classification: least-origin candidates with `r ≤ 7` by residue (bounded replay + uniform lemma per `r`) — our engine's analogue of the low-clock callback | 3 | 2 | OPEN | — |
-| B8 | Cycle-side assembly: exact `noNontrivialCycle` `Prop` in engine vocabulary + the reduction from A14+B1–B5 to it (written derivation first, Lean when A14 lands) | 2 | 3 | OPEN | — |
+| P1 | Port `EvenExit.lean` (M2/R2, cell 1) into this repo: adapt from Lean 4.36.0 core-only to this repo's rc2 + `Engine.lean` defs (`collatzStep`, `halvingCount`), re-verify build + axioms; port the F-iteration replay (9,123 instances) as a replay script. Source: unsolved-math-lab PR #39, `research/collatz/gap-sweep/cell-1`, `7ed84a4`. | 1 | 1 | OPEN | — |
+| P2 | Port `SecondBlock.lean` (cell 2, 8 theorems: staircase + `Δ(r,h)` inequality + bottled obstruction) — locate the file in the workspace (no PR exists), verify firsthand, adapt, land. If it cannot be located, report that; do not re-derive. | 2 | 1 | OPEN | — |
+| P3 | Port `Envelope.lean` (cell 3, 8 theorems: trapdoor + `no_tower` + geometric slide) — locate in the workspace (no PR exists), verify firsthand, adapt, land. If it cannot be located, report that; do not re-derive. | 2 | 1 | OPEN | — |
+| P4 | Port `CycleMin.lean` (cell 4, 7 theorems: C1/C2/C4/C5/C6 + the FALSE basin-minimum lemma as a falsification) — source: unsolved-math-lab PR #36, `research/collatz/gap-sweep/cell-4`, `b42e42b`. Adapt and land. | 2 | 1 | OPEN | — |
+| P5 | Port `Cell5.lean` (cell 5, 9 theorems: census + `r=2` sharp + `r=3` `h∈{2,4}`) — source: unsolved-math-lab PR #37, `research/collatz/gap-sweep/cell-5`. Adapt and land. | 2 | 1 | OPEN | — |
 
-## Area C — Envelope extension
+## Area S — Surviving frontier pieces
 
 | ID | Piece | Rank | Wave | Status | PR |
 |---|---|---|---|---|---|
-| C1 | Envelope range split: odd orbit points `x` with `n ≤ x < n + (n+1)/2` vs the upper half — `g = 1` in each half (two lemmas) | 3 | 2 | OPEN | — |
-| C2 | Envelope boundary: exact behavior at `x = 2n+1` (included/excluded, pinned) | 3 | 2 | OPEN | — |
-| C3 | Second envelope: the envelope applied twice (orbit points of orbit points) — the iterated constraint | 3 | 2 | OPEN | — |
-| C4 | Envelope + chain collapse: an envelope point's own collapse forces its `h` parity; classify | 3 | 2 | OPEN | — |
-| C5 | Envelope lower bound: the descent side — nonterminating orbit points below `n` | 3 | 3 | OPEN | — |
-| C6 | Envelope assembly: `envelopeStatement` discharged from `minimalityStatement` + coalescence (depends on the certification ports landing) | 4 | 3 | OPEN | — |
+| S1 | **Staircase-sequence measure** (cell 2's obstruction): pin the staircase sequence exactly (the `(s, h')` pairs across stages; `n=27` runs 5 stages, sticks at 111; 239/1667 of `r=2,h=2` don't close in 20 stages) — then find a measure for the sequence or bottle precisely what a measure would have to do. | 1 | 1 | OPEN | — |
+| S2 | **Slide-exit meetings** (cell 3's relocated frontier): pin the slide-exit meeting problem exactly (slide `(y_j−1) = (3/4)^j (y_0−1)`; even-h exits reached by sliding down) — certify a meeting identity for a slide-exit class or bottle the obstruction. | 1 | 1 | OPEN | — |
+| S3 | **Cycle-wide budget** (cell 4's next lemma): the pointwise basin-minimum lemma is FALSE (`n=11`, `T(7)=11`), so the budget must be cycle-wide — a quantity summed over the whole cycle that a meeting must decrease, turning a meeting into a descent. Pin it, test by replay, prove or bottle. | 2 | 1 | OPEN | — |
+| S4 | **Odd-h meeting identity, coordination/assembly**: the identity `T^{r+2k+4}(n) = T(m)` is the CERTIFICATION COORDINATOR's port — do NOT open a competing port PR. Assemble the cell-5 ingredients into the exact hypotheses the port needs, verify by hand + replay that they compose, and hand the assembly note to the coordinator. If they don't compose, bottle exactly which side condition fails. | 2 | 1 | OPEN | — |
 
-## Area D — Second-block structure
+## Area F/G/H — Retained supporting pieces (still open)
 
 | ID | Piece | Rank | Wave | Status | PR |
 |---|---|---|---|---|---|
-| D1 | The block after `y_k`: exact formula for the climb following `y_k`'s single halving (its `r'`, `u'`, `g'`) | 2 | 2 | OPEN | — |
-| D2 | Second-block `g'` classification: `g' = 1` vs `g' ≥ 2` (if `≥ 2`, coalescence kills it as least origin — uniform lemma) | 2 | 2 | OPEN | — |
-| D3 | Second-block chain collapse: the `(r', u')` collapse applied at the second block | 3 | 2 | OPEN | — |
-| D4 | Two consecutive `(2,1)` blocks: `G²` formula and the `ℓ` bound for the double chain | 3 | 2 | OPEN | — |
-| D5 | Second-block meeting: the orbit of the second block's exit meets a smaller origin — sibling of A14 | 1 | 2 | OPEN | — |
+| F1 | G-chain maximal length `ℓ = ⌊(v₂(x+5)−1)/3⌋`: prove the maximality formula (flagged unproved in `ENGINE.md`; the identity itself is certified). | 2 | 1 | OPEN | — |
+| G1 | Climb uniqueness: `n = 2^r·u − 1` with `u` odd, `r ≥ 1` is unique (flagged pending in `ENGINE.md`). | 3 | 1 | OPEN | — |
+| H1 | Collapse step: `1 + 3^a·2^b·w ↦ 1 + 3^{a+1}·2^{b−2}·w` in two steps, standalone Lean lemma (supporting the chain-collapse port — coordinate, do not duplicate the port). | 3 | 2 | OPEN | — |
+| H2 | Collapse boundary: the formula at `j = (h−2)/2` (exit `y_k = 2m+1`), standalone lemma (coordinate as H1). | 3 | 2 | OPEN | — |
+| H3 | Collapse base case: `j = 0`, standalone lemma (coordinate as H1). | 3 | 2 | OPEN | — |
+| H4 | Collapse induction: the induction step assembling H1 over the `j`-range (coordinate as H1). | 3 | 2 | OPEN | — |
 
-## Area E — g=1 residue/profile structure
+## Superseded / settled by the matrix (v1 pieces retired — do not attack)
 
-| ID | Piece | Rank | Wave | Status | PR |
-|---|---|---|---|---|---|
-| E1 | `n ≡ 123 (mod 256)` elimination, generalized: the elimination argument as a uniform lemma (any residue class with the same `(r, u, g)` signature) | 3 | 2 | OPEN | — |
-| E2 | Residue classes mod 512: extend the elimination pattern (bounded replay to find eliminable classes + uniform proof per class pattern) | 3 | 3 | OPEN | — |
-| E3 | Residue classes mod 1024: same as E2 at the next modulus | 3 | 3 | OPEN | — |
-| E4 | Residue table mod 256: complete classification of least-origin residues (eliminated vs surviving, with the reason each survivor survives) | 3 | 2 | OPEN | — |
-| E5 | Profile structure: which `(r, h)` pairs a least origin can have (parity/mod constraints on `h` from `3^{r−1}·u − 1`) | 2 | 2 | OPEN | — |
-| E6 | `u`-modular constraint: `u mod 2^s` vs `g = 1` — exact modular conditions | 3 | 3 | OPEN | — |
+- **A4–A7, A12, A14** (meeting candidates / search / pin): DONE — M2/R2 is
+  proved. The question is now uniform termination (U-series), not finding
+  the meeting.
+- **A1–A3** (exact orbit of `y_k`): demoted to wave-2 supporting lemmas for
+  the termination argument.
+- **A8–A11** (alternative witnesses / `y_k` valuation): subsumed by the
+  F-iteration and the staircase (cells 1–2).
+- **A13** (self-meeting): folded into S3 (cycle-wide budget).
+- **B1–B3** (cycle-side structure): DONE via `CycleMin.lean` (C1/C2/C4/C5/C6).
+- **B4–B5**: folded into S3 (the cycle payoff now runs through the
+  cycle-wide budget, not a single meeting).
+- **B6** (no small cycles): partially covered by C6 (`ℓ∈{1,2}` exit valuation
+  excluded); remainder is wave 2.
+- **B7** (low-clock): partially covered by cell 5's `r=2`/`r=3` sharp
+  results; remainder is wave 2.
+- **C1–C5** (envelope): SETTLED via `Envelope.lean`. **C6** (envelope
+  assembly) still open, wave 3, depends on the certification ports.
+- **D1–D4** (second block): DONE via `SecondBlock.lean` (staircase + `Δ`).
+  **D5** (second-block meeting): folded into S2 (slide-exit meetings).
+- **E2–E5** (residue/profile): DONE via `Cell5.lean` (census, `r=2` sharp,
+  `r=3`, 47 live classes mod 1024). **E1** (123-mod-256 generalization) and
+  **E6** (`u`-modular constraints) still open, wave 2.
+- **F2–F3** (contracting/expanding chains): supporting lemmas for the slide;
+  wave 2. **F4** (G-chain assembly): wave 3.
+- **G2** (minimality assembly): wave 3, depends on the certification ports.
+- **G3** (least-origin descent): the F-iteration IS the descent mechanism now;
+  folded into U-series. **G4**: done via cell 5.
+- **B8** (cycle-side assembly): wave 3, depends on S3 + U-series.
 
-## Area F — G-chain compression
+## Count (v2)
 
-| ID | Piece | Rank | Wave | Status | PR |
-|---|---|---|---|---|---|
-| F1 | G-chain maximal length `ℓ = ⌊(v₂(x+5)−1)/3⌋`: prove the maximality formula (flagged unproved in `ENGINE.md`) | 2 | 1 | OPEN | — |
-| F2 | Contracting chains: `ℓ` bound + value formula for contracting G-chains | 3 | 2 | OPEN | — |
-| F3 | Expanding chains: the expanding short-block chain compression | 3 | 2 | OPEN | — |
-| F4 | G-chain assembly: two-climb block compression as a uniform lemma over all chain lengths, with `ℓ` pinned | 3 | 3 | OPEN | — |
-
-## Area G — Minimality constraints
-
-| ID | Piece | Rank | Wave | Status | PR |
-|---|---|---|---|---|---|
-| G1 | Climb uniqueness: `n = 2^r·u − 1` with `u` odd, `r ≥ 1` is unique (flagged pending in `ENGINE.md`) | 3 | 1 | OPEN | — |
-| G2 | Minimality assembly: `minimalityStatement` discharged from `coalescenceStatement` (depends on the certification ports landing) | 4 | 3 | OPEN | — |
-| G3 | Least-origin descent: from any nonterminating `n`, iterated `(n−1)/2` descent terminates at a least origin with `g = 1` (well-founded descent lemma) | 3 | 2 | OPEN | — |
-| G4 | Least origin residues: exact small-modulus constraints on the least origin | 3 | 3 | OPEN | — |
-
-## Area H — Chain-collapse sub-identities
-
-| ID | Piece | Rank | Wave | Status | PR |
-|---|---|---|---|---|---|
-| H1 | Collapse step: `1 + 3^a·2^b·w ↦ 1 + 3^{a+1}·2^{b−2}·w` in two steps, as a standalone Lean lemma | 3 | 1 | OPEN | — |
-| H2 | Collapse boundary: the formula at `j = (h−2)/2` (the exit point `y_k = 2m+1`) as a standalone lemma | 3 | 1 | OPEN | — |
-| H3 | Collapse base case: `j = 0` (the first block) as a standalone lemma | 3 | 1 | OPEN | — |
-| H4 | Collapse induction: the induction step assembling H1 over the `j`-range (the induction skeleton of `chainCollapseStatement`, separated from the arithmetic) | 3 | 2 | OPEN | — |
-
-## Count
-
-51 pieces: A 14 · B 8 · C 6 · D 5 · E 6 · F 4 · G 4 · H 4.
-Wave 1: A1–A7, A10–A12, A14, B1–B3, F1, G1, H1–H3 (21 pieces, 10 burners).
-Wave 2: the rest of A/B/C/D/E/F/G/H as wave 1 unlocks them. Wave 3: assemblies
-(B8, C6, F4, G2) once their dependencies land.
+5 certified files DONE (33 theorems across cells 1–5) · 5 ports (P1–P5) ·
+5 uniform-termination pieces (U1a–U1e) · 4 frontier pieces (S1–S4) ·
+6 retained supporting pieces (F1, G1, H1–H4) · 4 wave-2/3 remainders
+(E1, E6, B6, B7) · 4 assemblies (B8, C6, F4, G2).
+Wave 1: U1a, U1b, U1c, U1e, P1–P5, S1–S4, F1, G1 (15 burners).
+Wave 2: U1d, A1–A3, H1–H4, F2–F3, E1, E6, B6, B7.
+Wave 3: B8, C6, F4, G2 (assemblies, once dependencies land).
 
 ## Piece file layout
 
