@@ -1,0 +1,46 @@
+name: Verify basin-floor reduction
+on:
+  pull_request:
+    paths: ['Collatz/BasinFloor.lean', 'Collatz/Engine.lean', 'Collatz/PrincipiaGateFree.lean', 'Collatz/PrincipiaAdjacent.lean', '.github/workflows/basin-floor.yml']
+  push:
+    branches: [main]
+    paths: ['Collatz/BasinFloor.lean', 'Collatz/Engine.lean', 'Collatz/PrincipiaGateFree.lean', 'Collatz/PrincipiaAdjacent.lean', '.github/workflows/basin-floor.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  basin-floor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - run: lake exe cache get
+      - run: lake build +Collatz.PrincipiaGateFree
+      - name: Explicit kernel replay
+        run: |
+          set -o pipefail
+          lake env lean Collatz/BasinFloor.lean 2>&1 | tee basin-floor.log
+          ! grep -n 'sorry' Collatz/BasinFloor.lean
+      - name: Strict named transitive axiom audit
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('basin-floor.log').read_text()
+          for short in ["meet_trans","floor_eq_iff_meet","floor_eq_iff_all_labels","floor_eq_one_iff_reaches","primitive_residue","collatz_iff_primitive_frontier","profile_floor_iff_labels","gate_free_floor"]:
+              name = 'Collatz.BasinFloor.' + short
+              m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if m:
+                  axioms = {a.strip() for a in m.group(1).split(',') if a.strip()}
+              elif re.search(re.escape("'" + name + "'") + r" does not depend on any axioms", log):
+                  axioms = set()
+              else:
+                  raise SystemExit('Missing axiom report: ' + name)
+              assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, axioms)
+              print(name, sorted(axioms))
+          PY
