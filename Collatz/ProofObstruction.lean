@@ -93,7 +93,10 @@ theorem pullback {R : System α} {S : System β} {f : α → β}
   obtain ⟨q, hq, back⟩ := sim p x hp
   obtain ⟨z, hz, hzo⟩ := ho (f x) hx q hq
   obtain ⟨y, hy, e⟩ := back z hz
-  exact ⟨y, hy, show f y ∈ O from e ▸ hzo⟩
+  have hyo : f y ∈ O := by
+    rw [e]
+    exact hzo
+  exact ⟨y, hy, hyo⟩
 
 /-- No equivalence of proof spaces follows from domain coverage alone. -/
 theorem transport_nonderivable {R : System α} {S : System β} {f : α → β}
