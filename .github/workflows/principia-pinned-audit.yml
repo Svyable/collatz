@@ -1,0 +1,75 @@
+name: Principia pinned reduction audit
+on:
+  push:
+    branches: [research/principia-profile214-audit-11eed2df]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: OneFamilyReduction
+            theorem: collatz_iff_profile214
+          - module: OneFamilyStepBridge
+            theorem: collatz_iff_stepOn_residual11
+          - module: OneFamilyNormalForm
+            theorem: adjacent
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout immutable upstream
+        run: |
+          set -euo pipefail
+          git init upstream
+          cd upstream
+          git remote add origin https://github.com/PrincipiaMathOrg/collatz-low-clocks.git
+          git fetch --depth=1 origin 11eed2df36508618af4ec2a3df933af752e8d6d2
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = 11eed2df36508618af4ec2a3df933af752e8d6d2
+          cat lean-toolchain
+          cat lake-manifest.json
+      - name: Install upstream pinned toolchain
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.0.0/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          lean --version
+          lake --version
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lake-manifest.json
+      - name: Explicit target build
+        working-directory: upstream
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          set -euo pipefail
+          lake build "+Collatz.Community.Ledger.$MODULE"
+      - name: Check theorem and transitive axioms
+        working-directory: upstream
+        env:
+          MODULE: ${{ matrix.module }}
+          THEOREM: ${{ matrix.theorem }}
+        run: |
+          set -euo pipefail
+          NAME="CollatzConjecture.$MODULE.$THEOREM"
+          printf 'import Collatz.Community.Ledger.%s\nset_option pp.universes true\n#check @%s\n#print axioms %s\n' "$MODULE" "$NAME" "$NAME" > Audit.lean
+          lake env lean Audit.lean | tee /tmp/axioms.txt
+          python3 - "$NAME" <<'PY'
+          import re,sys
+          from pathlib import Path
+          log=Path('/tmp/axioms.txt').read_text()
+          match=re.search(r"'" + re.escape(sys.argv[1]) + r"' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])",log)
+          assert match, 'Missing theorem audit'
+          axioms=set(filter(None,(match.group(2) or '').replace(' ','').split(',')))
+          assert axioms <= {'propext','Classical.choice','Quot.sound'}, axioms
+          print('Transitive axiom audit passed:', sys.argv[1])
+          PY
