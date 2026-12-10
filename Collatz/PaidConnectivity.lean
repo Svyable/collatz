@@ -45,7 +45,7 @@ theorem iff_all_labels (step : ℕ → ℕ) (paid : ℕ → ℕ → Prop) (x y :
     Reach step paid x y ↔
       (∀ P : ℕ → Prop, (∀ z, P z ↔ P (step z)) →
         (∀ a b, paid a b → (P a ↔ P b)) → (P x ↔ P y)) :=
-  ⟨fun h P hp hg => sound hp hg h, complete⟩
+  ⟨fun h _P hp hg => sound hp hg h, complete⟩
 
 /-- Exact rank-paid gate graph, parameterized by the admitted-parent predicate
 and rank. Instantiate only with the actual upstream definitions. -/

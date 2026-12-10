@@ -153,8 +153,8 @@ private theorem mid_product {P : ℕ → Prop} (hp : Invariant P)
       rw [hnext]
       exact ih b hba (3*c) hb (by omega) (by omega) (by omega)
     · have h2 : (a*c) % 2 = 1 := by
-        rw [Nat.mul_mod, show a % 2 = 1 by omega, hc2] <;> decide
-      have h3 : (a*c) % 3 = 0 := by rw [Nat.mul_mod, hc3] <;> simp
+        rw [Nat.mul_mod, show a % 2 = 1 by omega, hc2]
+      have h3 : (a*c) % 3 = 0 := by rw [Nat.mul_mod, hc3]; simp
       exact odd_end hp hg (a*c) (Nat.mul_pos ha hc) h2 h3
 
 /-- No uniform bound on the odd-run length is assumed. -/
