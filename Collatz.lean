@@ -1,4 +1,5 @@
 import Collatz.Engine
+import Collatz.InverseContractionTower
 import Collatz.PaidConnectivity
 import Collatz.PrincipiaShadow
 import Collatz.Certified
