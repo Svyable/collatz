@@ -34,7 +34,8 @@ jobs:
           log = Path('profile214.log').read_text()
           for short in ['reachesOne_invariant', 'adjacent_covered_sound',
                         'profile_covered_sound', 'profile_of_adjacent',
-                        'profile_of_rank_and_cover', 'direct_termination_equivalence']:
+                        'profile_of_rank_and_cover', 'direct_termination_equivalence',
+                        'adjacent_rank_paid_iff', 'profile_of_sparse_gate_and_cover']:
               name = 'Collatz.Profile214Bridge.' + short
               m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
               if not m:
