@@ -11,6 +11,7 @@ Search bounds are not convergence claims. No claim of new coverage of Residual11
 namespace Collatz.Profile214Bridge
 
 set_option maxRecDepth 4096
+set_option maxHeartbeats 2000000
 
 def Invariant (P : ℕ → Prop) : Prop := ∀ n, P n ↔ P (collatzStep n)
 def Profile (P : ℕ → Prop) (k : ℕ) : Prop :=
@@ -1842,6 +1843,33 @@ theorem direct_termination_equivalence (k : ℕ) (h : profileCovered k) :
   rw [show 9 * (10 + 144 * k) - 1 = 89 + 1296 * k by omega]
   exact profile_covered_sound reachesOne_invariant k h
 
+/-- The source-pinned numerical form of Principia's rank, parameterized
+by the sparse predicate. No claim about membership in that predicate. -/
+def sparseRank (S : ℕ → Prop) [DecidablePred S] (b : ℕ) : ℕ :=
+  if S b then b else 1769481 * b
+
+/-- For the adjacent subfamily, the cheap nonsparse window is impossible.
+Thus at a sparse larger parent the smaller gate is paid iff it is sparse.
+This is stronger than merely observing that its numerical parent is smaller. -/
+theorem adjacent_rank_paid_iff (S : ℕ → Prop) [DecidablePred S] (j : ℕ)
+    (hS : S (10 + 144 * (22 + 32 * j))) :
+    sparseRank S (10 + 144 * (2 + 3 * j)) <
+      sparseRank S (10 + 144 * (22 + 32 * j)) ↔
+      S (10 + 144 * (2 + 3 * j)) := by
+  by_cases hs : S (10 + 144 * (2 + 3 * j))
+  · simp [sparseRank, hS, hs] <;> omega
+  · simp [sparseRank, hS, hs] <;> omega
+
+theorem profile_of_sparse_gate_and_cover {P : ℕ → Prop} (hp : Invariant P)
+    (S : ℕ → Prop) [DecidablePred S] (j : ℕ)
+    (large : S (10 + 144 * (22 + 32 * j)))
+    (small : S (10 + 144 * (2 + 3 * j)))
+    (below : ∀ k, sparseRank S (10 + 144 * k) <
+      sparseRank S (10 + 144 * (22 + 32 * j)) → Profile P k)
+    (h : adjacentCovered j) : Profile P (22 + 32 * j) :=
+  profile_of_rank_and_cover hp (sparseRank S) j below
+    ((adjacent_rank_paid_iff S j large).mpr small) h
+
 end Collatz.Profile214Bridge
 
 #print axioms Collatz.Profile214Bridge.reachesOne_invariant
@@ -1850,3 +1878,6 @@ end Collatz.Profile214Bridge
 #print axioms Collatz.Profile214Bridge.profile_of_adjacent
 #print axioms Collatz.Profile214Bridge.profile_of_rank_and_cover
 #print axioms Collatz.Profile214Bridge.direct_termination_equivalence
+
+#print axioms Collatz.Profile214Bridge.adjacent_rank_paid_iff
+#print axioms Collatz.Profile214Bridge.profile_of_sparse_gate_and_cover
