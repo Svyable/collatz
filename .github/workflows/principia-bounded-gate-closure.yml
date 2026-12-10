@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/principia/BoundedGateClosure.lean'
+      - 'research/principia/replay-bounded-gate-closure.cjs'
       - '.github/workflows/principia-bounded-gate-closure.yml'
   workflow_dispatch:
 permissions:
@@ -23,6 +24,8 @@ jobs:
           git -C upstream fetch --depth=1 origin 11eed2df36508618af4ec2a3df933af752e8d6d2
           git -C upstream checkout --detach FETCH_HEAD
           test "$(git -C upstream rev-parse HEAD)" = 11eed2df36508618af4ec2a3df933af752e8d6d2
+      - name: Replay finite new-coverage witnesses and source digest
+        run: node research/principia/replay-bounded-gate-closure.cjs upstream/Collatz/Community/Ledger/TriplingMersenneSupport.lean
       - name: Install pinned Lean
         run: |
           set -euo pipefail
