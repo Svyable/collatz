@@ -35,6 +35,14 @@ jobs:
               'Collatz.gChainStatement_proved': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.odd_shortcut_bridge': {'propext', 'Quot.sound'},
               'Collatz.even_exit_naive_bridge_obstruction': {'propext', 'Quot.sound'},
+              'Collatz.Scaleup.P1.second_meeting': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Scaleup.P1.recursion_step': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Scaleup.P1.twin_halving_ge_two': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Scaleup.P1.exists_witness_of_four_dvd': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Scaleup.P1.step_eq_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Scaleup.P1.iter_eq_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Scaleup.P1.second_meeting_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Scaleup.P1.recursion_step_engine': {'propext', 'Classical.choice', 'Quot.sound'},
           }
           for name, allowed in required.items():
               match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
@@ -47,6 +55,12 @@ jobs:
           PY
       - name: Bounded arithmetic regression (not a proof)
         run: python3 scripts/svenbot_gap_probe.py --self-test
+      - name: Source-pinned even-exit replay (finite, not a universal proof)
+        run: |
+          python3 scripts/p1_explore_exit.py > p1-explore.log
+          python3 scripts/p1_iterate_stats.py > p1-iteration.log
+          cat p1-iteration.log | tail -n 12
+          grep -q "random-u sweep (3000 exit instances)" p1-iteration.log
       - name: No-sorry gate
         run: |
           if grep -rn "sorry" --include="*.lean" --exclude-dir=.lake .; then

@@ -8,8 +8,10 @@ else is marked exactly as it stands.
 
 **Current repo status: certified partial identities, conjecture open.**
 The core definitions and pins are in `Collatz/Engine.lean`. Independent
-formal proofs are in `Collatz/Certified.lean`. The central even-exit
-second-meeting, full cycle and divergence obligations are not discharged.
+formal proofs are in `Collatz/Certified.lean` and `Collatz/Scaleup/P1.lean`.
+The conditional second meeting (M2) and recursion step (R2) are proved, but
+no theorem shows that repeated recursion reaches an origin smaller than the
+start. Full cycle and divergence exclusions also remain unproved.
 
 ## Dependency graph
 
@@ -26,7 +28,7 @@ Bridge (odd-h meeting · even-h bridge)
 Minimality (least origin has g = 1 · low-orbit envelope · n ≡ 123 mod 256 out)
       │
       ▼
-The gap (second meeting identity · cycle-side closure · full Collatz)
+The gap (uniform F-termination · cycle-side closure · full Collatz)
 ```
 
 The boundary (Principia's reported reduction) sits OUTSIDE this graph: it is
@@ -64,7 +66,7 @@ enumeration is dead — there is nothing left to enumerate there.
 |---|---|---|---|
 | Odd-h meeting | `h` odd, `m = 3^{k+1}·w`, `k = ⌊(h−2)/2⌋`: `T^{r+2k+4}(n) = T(m)`, via `T³(4m+1) = T(m)` for odd `m` | `723090fa` | Written + replayed (11,907 checks). **Lean certification in progress** |
 | Even-h bridge | prior coalescence supplies the bridge whenever the exit has ≥ 2 halvings | `723090fa` | Written + replayed (5,973 checks). **Lean certification in progress** |
-| **OPEN FRONTIER — second meeting identity** | `h` even, `y_k = 2m+1`, `g(y_k) = 1`: construct a second meeting identity bridging this surviving exit to a strictly smaller origin | — | **OPEN.** The exact statement is being pinned by the certification work. Not invented here. |
+| **CERTIFIED conditional second meeting and recursion** | `h` even, `y_k = 2m+1`, `g(y_k) = 1`: M2 meets `T(m')` when the twin valuation is odd, R2 reaches another exit when it is even. The exact witness and parity premises are explicit in Lean. | unsolved-math-lab PR #39; `Collatz/Scaleup/P1.lean` | **CERTIFIED conditional identities.** `m'` need not be less than the original `n` (e.g., `n=103` gives `m'=111`). **OPEN:** uniform termination of iterated bridge `F`. |
 
 The strategic advance is from individual residue elimination toward exact
 chain compression and symbolic exit coalescence. The remaining objective is
@@ -104,7 +106,9 @@ preserves both the cycle and the escape obligations.
 
 What remains, in order:
 
-1. **Second meeting identity** — the even-valuation exit (§3). The next
+1. **Uniform F-iteration termination** — the even-exit M2/R2 identities are
+   certified, but no globally decreasing measure or bound proves that the
+   iteration reaches an origin smaller than its start (§3). This is the
    highest-value mathematical target.
 2. **Cycle-side closure** — the coalescence/minimality argument applied to
    cycles: constrain the least element of a nontrivial cycle. The
@@ -117,7 +121,8 @@ The frontier's character: the next breakthrough is a *uniform* result — no
 exceptional cases, no non-uniform constants, no bounded search standing in
 for a theorem. Incremental shrinking (finer grids, better constants,
 case-by-case enumeration) is dead as a strategy here, as it was for the
-two-halving frontier. The second meeting identity is the uniform bridge.
+two-halving frontier. M2/R2 alone are not a uniform bridge: their iterated smaller-origin
+termination remains open.
 
 ## 6. Boundary — do not import claims
 
@@ -156,6 +161,7 @@ PP-0008 release is never touched.
 |---|---|---|
 | Core engine defs + statement pins | this scaffold | ✅ Landed (scaffold commit) |
 | G-chain identity, local odd bridge and even-exit naive no-go | `Collatz/Certified.lean` | ✅ Lean-certified partial theorems; exact G-chain pin discharged |
+| Conditional M2/R2, engine adapters and source replay | unsolved-math-lab PR #39 | ✅ Ported with standard-axiom and replay CI; uniform F termination OPEN |
 | Arbitrary-climb coalescence identity | `6cce04ff` | ⏳ Awaiting certification trace |
 | Chain-collapse identity | `723090fa` | ⏳ Awaiting certification trace |
 | G-chain compression | `723090fa` | ⏳ Awaiting certification trace |
