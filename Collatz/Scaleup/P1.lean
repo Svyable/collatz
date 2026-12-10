@@ -14,7 +14,7 @@ below the bridge note at commit `723090fa`
 (`research/collatz-one-halving-bridge-20261209.md`, §1–§2), building on the PP-0008
 coalescence note at commit `6cce04ff`. It is self-contained (core Lean only, no
 Mathlib, no import of the coordinator's in-progress `Coalescence.lean`) so it builds
-standalone. Lean 4.36.0, exit 0, zero `sorry`, standard axioms only.
+standalone. Lean 4.36.0, exit 0, no admitted proof gaps; standard axioms only.
 
 Conventions (matching the notes):
 - `collatzT` is the shortcut map: `n / 2` for even `n`, `(3 * n + 1) / 2` for odd `n`.
