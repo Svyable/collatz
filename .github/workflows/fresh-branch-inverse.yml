@@ -24,3 +24,10 @@ jobs:
           cd research/fresh-branch-inverse
           { lean -DwarningAsError=true FreshBranch.lean && python3 replay.py; } | tee /tmp/fresh-branch.log
           diff -u lean-audit.txt /tmp/fresh-branch.log
+      - name: Replay the fixed-input detour
+        run: |
+          set -o pipefail
+          cd research/fresh-branch-inverse
+          lean -DwarningAsError=true FixedInput.lean | tee /tmp/fixed-input-lean.log
+          grep -Fx "'CollatzFreshBranch.fixed_input_detour' depends on axioms: [propext, Quot.sound]" /tmp/fixed-input-lean.log
+          node fixed-input-search.mjs
