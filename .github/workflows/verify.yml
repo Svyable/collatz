@@ -32,6 +32,11 @@ jobs:
           from pathlib import Path
           log = Path('lean-build.log').read_text()
           required = {
+              'Collatz.PaidConnectivity.sound': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.PaidConnectivity.complete': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.PaidConnectivity.iff_all_labels': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.PaidConnectivity.iff_rank_comparison': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.PaidConnectivity.mono': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PrincipiaGateFree.profile_of_covered': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.gChainStatement_proved': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.odd_shortcut_bridge': {'propext', 'Quot.sound'},
