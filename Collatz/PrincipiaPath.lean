@@ -1,4 +1,4 @@
-import Collatz.Engine
+import Collatz.PaidConnectivity
 
 /-! A small certificate checker for rank-paid paths. Search is untrusted.
 A meet edge must check the two actual iterates. A gate edge must check
@@ -110,9 +110,25 @@ theorem Certificate.sound {P S : ℕ → Prop}
     of_decide_eq_true (List.all_eq_true.mp both.1 g hg)
   exact ⟨bounds.1, bounds.2, hs g hg⟩
 
+/-- Connect the executable checker to the exact connectivity formulation
+already in PaidConnectivity. Eligibility uses the original rank, not a
+new rank introduced by the search. -/
+theorem Certificate.to_rank_reach (c : Certificate)
+    (admitted : ℕ → Prop) (rank : ℕ → ℕ)
+    (eligible : ∀ g ∈ c.gates, admitted g ∧ rank g < rank c.parent)
+    (ok : c.check = true) :
+    Collatz.PaidConnectivity.Reach collatzStep
+      (Collatz.PaidConnectivity.Paid admitted rank c.parent)
+      c.parent (9*c.parent-1) := by
+  apply (Collatz.PaidConnectivity.iff_rank_comparison admitted rank c.parent).mpr
+  intro P hp below
+  exact c.sound hp eligible (fun g pos h _ => below g pos h.1 h.2) ok
+
 end Collatz.PrincipiaPath
 
 #print axioms Collatz.PrincipiaPath.path_sound
 #print axioms Collatz.PrincipiaPath.paid_path
 
 #print axioms Collatz.PrincipiaPath.Certificate.sound
+
+#print axioms Collatz.PrincipiaPath.Certificate.to_rank_reach
