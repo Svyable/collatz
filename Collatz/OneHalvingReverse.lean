@@ -74,7 +74,7 @@ theorem branch_orbit {x y a b u w : ℕ} (h : Branch x y a b u w) :
     collatzStep^[b+2+2*((2*a-2)/2)] x = y := by
   obtain ⟨ha,hb,hu,hw,hx,he,hy⟩ := h
   have hx' : x = 2^(b+1)*u-1 := by omega
-  have hp : (2:ℕ)^(2*a) = 4^a := by rw [pow_mul] <;> norm_num
+  have hp : (2:ℕ)^(2*a) = 4^a := by simp only [pow_mul, show (2:ℕ)^2 = 4 by decide]
   have hwit : 3^((b+1)-1)*u-1 = 2^(2*a)*w := by
     rw [show b+1-1=b by omega,hp,he]
     omega
