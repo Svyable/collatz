@@ -1,0 +1,31 @@
+name: Verify kill job 118 one-halving uniform return
+on:
+  pull_request:
+    paths:
+      - 'research/backward-k118-one-halving-uniform-return/**'
+      - '.github/workflows/kill-118-one-halving-uniform-return.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+          use-mathlib-cache: false
+      - run: |
+          set -o pipefail
+          cd research/backward-k118-one-halving-uniform-return
+          lean -DwarningAsError=true K118OneHalving.lean | tee /tmp/k118-lean.log
+          diff -u lean-audit.txt /tmp/k118-lean.log
+      - name: Replay the kill ledger
+        run: |
+          set -o pipefail
+          cd research/backward-k118-one-halving-uniform-return
+          python3 k118_replay.py
