@@ -1,12 +1,17 @@
 import Collatz.Engine
 import Collatz.Certified
 import Collatz.Profile214
+import Collatz.PrincipiaAdjacent
+import Collatz.Scaleup.P1
 
-/-! Collatz as an exploded engine — scaffold only.
+/-! Collatz as an exploded engine — certified partial identities, full conjecture open.
 
 The conjecture is decomposed into its engine components in `Collatz/Engine.lean`.
 `Collatz/Certified.lean` contains unconditional algebraic partial identities.
-They do not close the open even-exit bridge or prove universal convergence.
+`Collatz/Scaleup/P1.lean` certifies conditional even-exit M2 and R2 with
+exact adapters to `collatzStep`. These do not prove uniform F termination.
+The neighboring `PrincipiaAdjacent` contribution remains independent; no
+unverified logical reduction is imported as a Collatz proof.
 See ENGINE.md for the proof boundary and remaining obligations. -/
 
 /-- Scaffold marker: the first real content lands with the first certified port. -/
