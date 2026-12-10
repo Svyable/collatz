@@ -67,6 +67,8 @@ jobs:
           PY
       - name: Bounded arithmetic regression (not a proof)
         run: python3 scripts/svenbot_gap_probe.py --self-test
+      - name: Exact affine replay for composed gate rays
+        run: python3 scripts/replay_gate_lift.py
       - name: No-sorry gate
         run: |
           if grep -rn "sorry" --include="*.lean" --exclude-dir=.lake .; then
