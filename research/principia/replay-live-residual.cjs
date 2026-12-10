@@ -114,3 +114,45 @@ const rows=candidates.map(k=>({k,j:(k-22)/32,small:2+3*((k-22)/32),
 const counts=[rays.length,total,live,S.size,subset.length,pay.length,candidates.length,rows.filter(x=>x.residual).length];
 assert.deepEqual(counts,[18822,1260194,191819,163727,544,107,20,20]);
 console.log(JSON.stringify({hash,counts,rows},null,2));
+
+// Effective arbitrary-clock collapse, preserving the old synchronous replay.
+function path(x,H){
+  const a=[];
+  for(let i=0;i<=H;i++){a.push(x);x=T(x)}
+  return a;
+}
+function meeting(x,y,H){
+  const a=path(x,H),b=path(y,H),m=new Map();
+  for(let i=0;i<a.length;i++)if(!m.has(a[i]))m.set(a[i],i);
+  let best=null;
+  for(let j=0;j<b.length;j++)if(m.has(b[j])){
+    const i=m.get(b[j]);
+    if(!best||Math.max(i,j)<Math.max(best.i,best.j))best={i,j,z:String(b[j])};
+  }
+  return best;
+}
+const expanded=[];
+for(const k of subset){
+  const j=(k-22)/32,sm=2+3*j,B=10n+144n*BigInt(k),b=10n+144n*BigInt(sm),x=4525n+6561n*BigInt(j);
+  const adj=meeting(x,x+1n,64),small=meeting(b,9n*b-1n,64),direct=meeting(B,9n*B-1n,64);
+  const old=S.has(sm)&&!!meet(j);
+  if((adj||direct)&&residual(k).residual)expanded.push({k,j,sm,sparse:S.has(sm),adj,small,direct,old});
+}
+const stats={};
+for(const H of [16,24,32,48,64]){
+  const at=m=>m&&Math.max(m.i,m.j)<=H;
+  const direct=expanded.filter(r=>at(r.direct));
+  const via=expanded.filter(r=>at(r.adj)&&(r.sparse||at(r.small)));
+  const both=expanded.filter(r=>at(r.direct)||(at(r.adj)&&(r.sparse||at(r.small))));
+  stats[H]={direct:direct.length,via:via.length,viaNonSparse:via.filter(r=>!r.sparse).length,
+    union:both.length,newBeyond20:both.filter(r=>!r.old).length};
+}
+assert.deepEqual(stats,{
+  16:{direct:0,via:20,viaNonSparse:0,union:20,newBeyond20:0},
+  24:{direct:2,via:22,viaNonSparse:2,union:23,newBeyond20:3},
+  32:{direct:6,via:24,viaNonSparse:3,union:28,newBeyond20:8},
+  48:{direct:26,via:39,viaNonSparse:14,union:54,newBeyond20:34},
+  64:{direct:48,via:53,viaNonSparse:24,union:79,newBeyond20:59}
+});
+const at64=m=>m&&Math.max(m.i,m.j)<=64;
+console.log(JSON.stringify({stats,collapse64:expanded.filter(r=>at64(r.direct)||(at64(r.adj)&&(r.sparse||at64(r.small))))},null,2));
