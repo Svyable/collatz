@@ -32,6 +32,18 @@ jobs:
           from pathlib import Path
           log = Path('lean-build.log').read_text()
           required = {
+              'Collatz.DefectBridge.mid_odd_transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.mid_two': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.mid_four': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.odd_mid_of_bridge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.all_of_bridge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.ninefold_price': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.all_through_of_multiplication': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.reachesOne_invariant': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.collatz_iff_one_sided_bridge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.bounded_iff_multiplication': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.collatz_iff_multiplication': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.multiplication_of_bridge': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.sound': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.complete': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.iff_all_labels': {'propext', 'Classical.choice', 'Quot.sound'},
