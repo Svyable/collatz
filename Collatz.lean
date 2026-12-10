@@ -1,6 +1,7 @@
 import Collatz.Engine
 import Collatz.Certified
 import Collatz.Profile214
+import Collatz.GateLift
 
 /-! Collatz as an exploded engine — scaffold only.
 
