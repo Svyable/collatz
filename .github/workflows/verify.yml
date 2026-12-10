@@ -50,6 +50,11 @@ jobs:
               'Collatz.Profile214.adjacent_246_mod_256': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Profile214.profile_1239_mod_2048': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Profile214.profile_2775_mod_4096': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateLift.lower_transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateLift.upper_transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateLift.gate_lift_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateLift.profile_35062_mod_65536': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateLift.profile_116982_mod_131072': {'propext', 'Classical.choice', 'Quot.sound'},
           }
           for name, allowed in required.items():
               match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
