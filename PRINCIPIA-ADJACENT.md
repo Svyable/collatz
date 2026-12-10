@@ -70,3 +70,48 @@ Check intersection with S and Residual11 before claiming any strict shrink.
 
 Nothing in this note certifies either upstream reduction or uniform termination
 of the PP-0008 iterated bridge.
+
+## Follow-up: sparse transfer falsified; gate-free route (2026-12-10)
+
+PR #6 built successfully, including Collatz.PrincipiaAdjacent, at head
+7fc8b79b3d10af096a6249da951a6af1796b0828. The four printed theorem
+axiom lists contained only propext, Quot.sound and (for the rank gap)
+Classical.choice. [CI run](https://github.com/Svyable/collatz/actions/runs/48488596933).
+PR #6 was squash-merged as ce40174cad26b5c425d64a349523133ae67ecae0.
+
+Independent exact-integer decoding of TriplingMersenneSupport.lean at the
+upstream pinned commit recovered 18,822 rows and matched the published TSV
+SHA-256 43684ded9aca61364c806e8d2e063adb014675841b922bb61547d91ecd30a1e5.
+For j=640, B=2952298 has a live request at zero-based row 1724, t=0,
+source 738075. Its first 20 shortcut steps never drop below the source.
+B0=276778 has exactly one matching request, row 0, t=1921, source 1107111,
+which drops within its bit-length horizon. Thus the proposed unconditional
+membership transfer is false, even in the adjacent covered rays.
+This is an exact computational falsification, not a Lean-certified upstream
+counterexample. Among j<100000, 1842 large parents were sparse, 340 had
+sparse small parents, 1502 did not; on the prior adjacent rays: 40 and 230.
+
+Replacement: direct orbit meeting of original profile endpoints, eliminating
+the smaller gate entirely. At depth 13, 12 disjoint dyadic rays cover 21 of
+8192 residues of j. Two actual sparse large parents in the bounded scan lie
+on those rays: j=17587 (B=81044074) and j=24391 (B=112396906).
+Their Residual11 membership has not been verified. No strict residual
+shrink or novelty relative to upstream is claimed.
+
+Candidate Lean proof module: Collatz/PrincipiaGateFree.lean. Root import
+included. Replay via scripts/principia_gate_free.py with a local copy of
+the pinned upstream TriplingMersenneSupport.lean. The JS exact integer
+replay was executed and hash-checked; the committed Python reimplementation
+has not yet been executed independently. CI and printed axiom audit are
+required before promoting the new Lean proofs.
+
+
+## Residual membership resolved and exact-head gate-free audit (follow-up)
+
+Independent targeted BigInt replay against the pinned upstream request table and the residual translation in PR #5 now verifies that j=640 is in Residual11 as well as S. Its k=20502, B=2952298, full clock 22, wallet 15; both forward tests, both bank tests, both full inverse searches, and Class11 are false. The adjacent arms meet synchronously after six steps at 1773380. The only smaller-parent request (k0=1922, B0=276778) drops at step 13 to 886690. Hence the proposed transfer is false on the actual residual and on the original 13-ray union (j=0 mod 64). No universal certificate of that transfer is possible.
+
+The two previously flagged gate-free witnesses also satisfy the translated Residual11 filter: j=17587, B=81044074, full clock 27, wallet 412, request row 4413, source 500271; both profile endpoints meet after 20 steps at 507098. j=24391, B=112396906, full clock 27, wallet 571, request row 4447, source 693807; both profile endpoints meet after 22 steps at 527456. All seven exclusion flags are false on both. These are concrete witnesses of intersection, not a claim of cofinality. The direct uniform gate-free theorem is independently compiled at 31e6742e3914552ccc5488e7bd57767b4723b228, CI run 48489450778 job 148956452622: Collatz.PrincipiaGateFree.profile_of_covered depends only on propext and Quot.sound. The upstream Residual11 reduction and integration of the local theorem into StepOn remain separate certification gates.
+
+Replay: node scripts/principia_residual_gate_witnesses.cjs /path/to/pinned/TriplingMersenneSupport.lean. The newly committed script includes the existing hash-checking decoder; the targeted calculations were executed in an independent BigInt replay, but the committed Node wrapper has not been run separately here. The source translation is computational evidence, not a Lean proof of these residual memberships. No Collatz solution claimed.
+
+Next proof specification: prove StepOn on the union of the rank-paid adjacent class and the gate-free profile class, then restrict Residual11 by that union (correct implication from the smaller residual to unrestricted Collatz). For unpaid adjacent gates require an explicit independent certificate of Q at the smaller parent (direct coalescence, both labels already paid by the large parent's wallet, or a finite acyclic proof DAG of rank-paid gates). Mere numerical parent descent is not sufficient. Do not substitute additional depth enumeration for a uniform proof of the remaining class.
