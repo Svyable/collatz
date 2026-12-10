@@ -32,6 +32,17 @@ jobs:
           from pathlib import Path
           log = Path('lean-build.log').read_text()
           required = {
+              'Collatz.GateBirth.compose_max': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.component_eq_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.birth_exists': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.birth_le_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.critical_iff_unpaid': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.critical_iff_split': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.eliminate_rank': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.zero_iff_meet': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.all_descend_iff_meet': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.principia_iff_labels': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.joint_exchange': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.sound': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.complete': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.iff_all_labels': {'propext', 'Classical.choice', 'Quot.sound'},
