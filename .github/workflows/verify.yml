@@ -49,6 +49,23 @@ jobs:
               'Collatz.Scaleup.P1.iter_eq_engine': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.second_meeting_engine': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.recursion_step_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.phase_exists': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.coordinates': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.price_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.gate_exists': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.no_phase_of_three': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.step_double': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.lift_walk': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.normalize_left': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.normalize_right': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.walk_label': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.gate_transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.phase_period': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.phase_bound_sharp': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.one_gate_bridge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGateEngine.step_eq_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGateEngine.walk_eq_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGateEngine.profile_of_inverse_phase': {'propext', 'Classical.choice', 'Quot.sound'},
           }
           for name, allowed in required.items():
               match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
