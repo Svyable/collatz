@@ -124,7 +124,9 @@ theorem slope_pays (h k u v : Nat) (hu : 0 < u)
   omega
 
 /-- Explicit replay of a nontrivial debt-one witness. -/
-theorem debt_one_certificate : TransportCertificate 1 5 91 6 := by decide
+theorem debt_one_certificate : TransportCertificate 1 5 91 6 := by
+  unfold TransportCertificate
+  decide
 
 theorem debt_one_meeting : collatzStep^[10] 191 = collatzStep 273 := by decide
 
