@@ -47,8 +47,12 @@ jobs:
           for name, allowed in required.items():
               match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
               if match is None:
-                  raise SystemExit(f"Missing axiom report for {name}")
-              observed = {x.strip() for x in match.group(1).split(',') if x.strip()}
+                  axiom_free = re.search(re.escape("'" + name + "'") + r" does not depend on any axioms", log)
+                  if axiom_free is None:
+                      raise SystemExit(f"Missing axiom report for {name}")
+                  observed = set()
+              else:
+                  observed = {x.strip() for x in match.group(1).split(',') if x.strip()}
               if not observed.issubset(allowed):
                   raise SystemExit(f"Unexpected axioms for {name}: {observed - allowed}")
               print(name, "axioms:", sorted(observed))
