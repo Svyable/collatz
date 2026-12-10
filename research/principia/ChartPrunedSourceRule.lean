@@ -165,6 +165,7 @@ theorem covered_sound {P : ℕ → Prop}
     (hp : ∀ n, P n ↔ P (shortcutStep n)) (r : RequestRay)
     (hc : covered r = true) (t : ℕ) :
     ∃ y, 0<y ∧ y<source r t ∧ (P (source r t) ↔ P y) := by
+  unfold covered at hc
   have h := of_decide_eq_true hc
   change (r.sourceBase=1936287 ∧ r.sourceStride=995328) ∨
     (r.sourceBase=1435839 ∧ r.sourceStride=995328) ∨
