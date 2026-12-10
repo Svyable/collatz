@@ -32,6 +32,12 @@ jobs:
           from pathlib import Path
           log = Path('lean-build.log').read_text()
           required = {
+              'Collatz.GateBirth.profile_inverse_left': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.profile_inverse_right': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.profile_inverse_at_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.profile_inverse_meet_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.profile_inverse_birth_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateBirth.profile_inverse_rank_gap': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.GateBirth.compose_max': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.GateBirth.component_eq_iff': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.GateBirth.birth_exists': {'propext', 'Classical.choice', 'Quot.sound'},
