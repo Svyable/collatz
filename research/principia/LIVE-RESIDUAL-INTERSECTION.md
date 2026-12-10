@@ -37,3 +37,12 @@ The replay witnesses use only synchronous clocks <=16; the universal criterion p
 New workflow: .github/workflows/principia-adjacent.yml. The finite replay and source digest step have passed; the explicit upstream dependency build and independent Lean extension/axiom audit have not yet completed. Do not promote the new theorem to certified status without successful build logs and transitive axiom output. See run 48489259174. The independently corrected profile214 audit passed at run 48488589546, job 148953563722. Other audit jobs pending at writing.
 
 Next leverage: widen gate-payment criteria beyond S-membership using direct bridge witnesses for the smaller Q, or a different payable gate; measure only overlap with the actual remaining filter. For structural leverage seek an infinite parameterized S-live family, not merely a larger finite scan.
+
+## Initial cofinal-source search (negative)
+
+Tested the restricted mechanism in which both live request sources have simultaneous long INITIAL odd runs. Write the original source on a ray (n,s,k,d) as n+s*(22+32*j-k)/d, and the smaller source on (n',s',k',d') as n'+s'*(2+3*j-k')/d'. For their +1 shifts to be proportional, the respective rational j-offsets must coincide:
+
+    (22*s+d*(n+1)-s*k)/(32*s)
+    = (2*s'+d'*(n'+1)-s'*k')/(3*s').
+
+Among rays with compatible individual linear index congruences, 74 common reduced offsets have 72,101 candidate ordered ray pairs. Restricting to odd denominators and to the j residue modulo 2^16 that would be forced by simultaneous 2^40 divisibility of q*j+p for common offset p/q, and requiring a synchronous adjacent meeting within 16, leaves 9 offsets and 10,581 ordered pairs. None admits the two ray-index congruences together with q*j+p=0 mod 2^40 (CRT). This rules out this narrow odd-denominator proportional-shift mechanism at the tested clock, not every cofinal family or even every long-climb construction. The counts were obtained by exact BigInt arithmetic on the decoded rays; this exploratory sub-search is not part of the CI replay. Next attack: permit short fixed parity prefixes before the long climbs, or use different gate-payment mechanisms. No cofinal live-residual claim.
