@@ -46,7 +46,7 @@ These are infinite arithmetic families; the search depth is finite but each equa
 Lean source: Collatz/Profile214Bridge.lean. Each row explicitly proves all shortcut steps using parity and linear arithmetic.
 The direct certificate uses no induction hypothesis, and the adjacent transport uses only the comparison at k0=2+3j.
 
-The sparse rank is B on S, and 1769481*B outside S. Therefore for a sparse larger parent, the adjacent transport is valid only if the smaller parent is also sparse or satisfies the actual strict rank inequality. A numerical size comparison is insufficient. The theorem profile_of_rank_and_cover keeps this hypothesis explicit.
+The sparse rank is B on S, and 1769481*B outside S. Therefore for a sparse larger parent, the adjacent transport is valid only if the smaller parent is also sparse or satisfies the actual strict rank inequality. A numerical size comparison is insufficient. In fact on this adjacent family, the nonsparse window is impossible: B = 3178 + 4608j, c = 298 + 432j, and 1769481c > B for every j. Thus with B sparse, rank(c) < rank(B) iff c is sparse. The new Lean candidates adjacent_rank_paid_iff and profile_of_sparse_gate_and_cover record exactly this. The theorem profile_of_rank_and_cover keeps this hypothesis explicit.
 Neither direct cell density nor adjacent cell density establishes a reduction of Residual11: the cells may already be paid by upstream test4, or the smaller parent may not be paid.
 Next: prove a source-pinned intersection with S ∩ Residual11 and apply the adapter only when paid. Investigate whether the intersection is empty; if so use the negative result to guide graph search with M2/R2 and parity-deficit transfers.
 The original PP-0008 F termination remains open; see [unsolved-math-lab PR 39](https://github.com/Svyable/unsolved-math-lab/pull/39) and [collatz PR 3](https://github.com/Svyable/collatz/pull/3) for the separate port. No changes to those files or to mAIth's application.
@@ -55,4 +55,4 @@ The original PP-0008 F termination remains open; see [unsolved-math-lab PR 39](h
 
 Run python3 scripts/profile214_affine_search.py for the finite symbolic search; run lake build and lake env lean Collatz/Profile214Bridge.lean for kernel proof replay.
 The dedicated CI checks transitive axioms on the exported bridge theorems.
-For independent upstream audit, run scripts/audit_principia_214.sh in a network-enabled environment with elan and sufficient RAM/disk. It pins the exact commit, compiles both import closures and prints/checks transitive axioms. The script is not itself a build trace.
+For independent upstream audit, run bash scripts/audit_principia_214.sh in a network-enabled environment with elan and sufficient RAM/disk. It pins the exact commit, compiles both import closures and prints/checks transitive axioms. The script is not itself a build trace.
