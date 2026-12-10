@@ -8,8 +8,10 @@ frontier — Lean-certified, component by component.
 Definitions and statement pins are in `Collatz/Engine.lean`. The independently
 checked `Collatz/Certified.lean` proves the exact G-chain pin, the local odd
 meeting identity, and a strict inequality ruling out the naive even-exit
-version of that meeting. The open second-meeting identity, cycle exclusion,
-and divergent-orbit exclusion remain unresolved. See [ENGINE.md](ENGINE.md).
+version of that meeting. The second-meeting and recursive-exit identities are now formally ported
+as conditional equalities in `Collatz/Scaleup/P1.lean`. **Uniform termination
+of the resulting recursion**, exclusion of nontrivial cycles, and exclusion
+of divergent orbits remain unproved. The full conjecture remains open. See [ENGINE.md](ENGINE.md).
 
 ## The engine in one paragraph
 
@@ -21,7 +23,9 @@ meets the trajectory of the strictly smaller `m = (n−1)/2` — so a *least*
 nonterminating origin has `g = 1`. The one-halving chains then collapse by
 valuation into exact closed forms, and the odd-valuation exits bridge to
 smaller origins. What remains is one exit shape: `h` even, `y_k = 2m+1`,
-`g(y_k) = 1` — the second meeting identity. That is the frontier.
+`g(y_k) = 1` — now treated by a conditional meeting/recursion identity.
+The frontier is whether the *iterated* meeting mechanism reaches a smaller
+origin for every relevant positive input; currently it is not proved.
 
 ## First verified partial results
 
@@ -42,6 +46,23 @@ smaller origins. What remains is one exit shape: `h` even, `y_k = 2m+1`,
   with a locally installed Svenbot and Ollama model. Any suggested lemma is
   untrusted until independently formalized and verified. **No model is
   installed or downloaded by the probe.**
+
+## Cell 1 port — conditional M2/R2 (not a Collatz proof)
+
+- `Collatz.Scaleup.P1.second_meeting_engine`: under the stated odd-valuation
+  and exact-factor witness assumptions, the engine's iterates meet `T(m')`.
+- `Collatz.Scaleup.P1.recursion_step_engine`: the even-valuation case returns
+  a new exit `2m'+1`, with no claim that the origin decreases.
+- `Collatz.Scaleup.P1.step_eq_engine` and `iter_eq_engine`: the
+  independently sourced statements agree with our exact `collatzStep` and
+  finite iterations.
+- Reproduction: `python3 scripts/p1_explore_exit.py` and
+  `python3 scripts/p1_iterate_stats.py`, taken from
+  [unsolved-math-lab PR #39](https://github.com/Svyable/unsolved-math-lab/pull/39)
+  at `7ed84a48` and run in CI. The 9,123 reported successful
+  finite F-iteration tests do **not** imply uniform termination.
+- Lean source originally proved under 4.36.0, adapted for this repository's
+  pinned 4.35.0-rc2 toolchain. No universal conjecture assumed.
 
 ## Sources
 

@@ -90,7 +90,7 @@ horizon closes it.
 
 | ID | Piece | Rank | Wave | Status | PR |
 |---|---|---|---|---|---|
-| P1 | Port `EvenExit.lean` (M2/R2, cell 1) into this repo: adapt from Lean 4.36.0 core-only to this repo's rc2 + `Engine.lean` defs (`collatzStep`, `halvingCount`), re-verify build + axioms; port the F-iteration replay (9,123 instances) as a replay script. Source: unsolved-math-lab PR #39, `research/collatz/gap-sweep/cell-1`, `7ed84a4`. | 1 | 1 | OPEN | — |
+| P1 | Conditional M2/R2 with exact factor witnesses and step/iterate adapters to `collatzStep`; source replay 9,123 finite tests. Original source: unsolved-math-lab PR #39 at `7ed84a4`. Does **not** assert uniform F termination or bridge from the Engine's valuation definition without the witness assumptions. | 1 | 1 | **CERTIFIED port** (once CI-green merged) | `research/scaleup/P1` |
 | P2 | Port `SecondBlock.lean` (cell 2, 8 theorems: staircase + `Δ(r,h)` inequality + bottled obstruction) — locate the file in the workspace (no PR exists), verify firsthand, adapt, land. If it cannot be located, report that; do not re-derive. | 2 | 1 | OPEN | — |
 | P3 | Port `Envelope.lean` (cell 3, 8 theorems: trapdoor + `no_tower` + geometric slide) — locate in the workspace (no PR exists), verify firsthand, adapt, land. If it cannot be located, report that; do not re-derive. | 2 | 1 | OPEN | — |
 | P4 | Port `CycleMin.lean` (cell 4, 7 theorems: C1/C2/C4/C5/C6 + the FALSE basin-minimum lemma as a falsification) — source: unsolved-math-lab PR #36, `research/collatz/gap-sweep/cell-4`, `b42e42b`. Adapt and land. | 2 | 1 | OPEN | — |
