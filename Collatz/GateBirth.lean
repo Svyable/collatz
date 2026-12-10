@@ -230,6 +230,82 @@ theorem joint_exchange {ι κ : Type} (F : Family ι) (G : Family κ)
   have hm := (all_descend_iff_meet (joint F G)).mp h
   exact ⟨fun i hi => hm (Sum.inl i) hi, fun j hj => hm (Sum.inr j) hj⟩
 
+/-! Actual cross-family transport, found by affine search. This is
+a zero-budget transport of the comparison itself, not an assertion that
+the inverse gate is already paid at the profile parent's rank. -/
+
+private theorem iter_step {n x y z : ℕ}
+    (h : collatzStep x = y) (k : collatzStep^[n] y = z) :
+    collatzStep^[n+1] x = z := by
+  rw [Function.iterate_succ_apply, h, k]
+
+theorem profile_inverse_left (k : ℕ) :
+    collatzStep^[3] (26 + 384*k) = 10 + 144*k :=
+  iter_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (26 + 384*k) = 13 + 192*k)
+    (iter_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (13 + 192*k) = 20 + 288*k)
+      (iter_step (by unfold collatzStep; split_ifs <;> omega :
+        collatzStep (20 + 288*k) = 10 + 144*k) rfl))
+
+theorem profile_inverse_right (k : ℕ) :
+    collatzStep^[4] (6*(26 + 384*k)+1) = 9*(10 + 144*k)-1 := by
+  rw [show 6*(26+384*k)+1 = 157+2304*k by omega,
+      show 9*(10+144*k)-1 = 89+1296*k by omega]
+  exact iter_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (157 + 2304*k) = 236 + 3456*k)
+    (iter_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (236 + 3456*k) = 118 + 1728*k)
+      (iter_step (by unfold collatzStep; split_ifs <;> omega :
+        collatzStep (118 + 1728*k) = 59 + 864*k)
+        (iter_step (by unfold collatzStep; split_ifs <;> omega :
+          collatzStep (59 + 864*k) = 89 + 1296*k) rfl)))
+
+/-- The profile gate and an inverse gate are the same comparison in
+EVERY quotient of the orbit graph, with no gate expenditure. -/
+theorem profile_inverse_at_iff {ι : Type} (F : Family ι) (N k : ℕ) :
+    At F N (10+144*k) (9*(10+144*k)-1) ↔
+      At F N (26+384*k) (6*(26+384*k)+1) := by
+  have l0 : At F 0 (26+384*k) (10+144*k) :=
+    (zero_iff_meet F _ _).mpr ⟨3, 0, profile_inverse_left k⟩
+  have r0 : At F 0 (6*(26+384*k)+1) (9*(10+144*k)-1) :=
+    (zero_iff_meet F _ _).mpr ⟨4, 0, profile_inverse_right k⟩
+  have l : At F N (26+384*k) (10+144*k) := monotone (Nat.zero_le N) l0
+  have r : At F N (6*(26+384*k)+1) (9*(10+144*k)-1) :=
+    monotone (Nat.zero_le N) r0
+  exact ⟨fun h => Reach.trans l (Reach.trans h (Reach.symm r)),
+    fun h => Reach.trans (Reach.symm l) (Reach.trans h r)⟩
+
+theorem profile_inverse_meet_iff (k : ℕ) :
+    Meet (10+144*k) (9*(10+144*k)-1) ↔
+      Meet (26+384*k) (6*(26+384*k)+1) := by
+  let F := inverseBridge id
+  exact ((zero_iff_meet F _ _).symm.trans
+    (profile_inverse_at_iff F 0 k)).trans (zero_iff_meet F _ _)
+
+/-- Not merely equivalent eventually: their first-connection spectra
+are exactly identical at every budget in every shared gate family. -/
+theorem profile_inverse_birth_iff {ι : Type} (F : Family ι) (N k : ℕ) :
+    Birth F (10+144*k) (9*(10+144*k)-1) N ↔
+      Birth F (26+384*k) (6*(26+384*k)+1) N := by
+  constructor
+  · intro h
+    exact ⟨(profile_inverse_at_iff F N k).mp h.1,
+      fun M hm ht => h.2 M hm ((profile_inverse_at_iff F M k).mpr ht)⟩
+  · intro h
+    exact ⟨(profile_inverse_at_iff F N k).mpr h.1,
+      fun M hm ht => h.2 M hm ((profile_inverse_at_iff F M k).mp ht)⟩
+
+theorem profile_inverse_rank_gap (k : ℕ) :
+    0 < 26+384*k ∧ (26+384*k)%3 = 2 ∧ 10+144*k < 26+384*k := by
+  omega
+
+#print axioms profile_inverse_left
+#print axioms profile_inverse_right
+#print axioms profile_inverse_at_iff
+#print axioms profile_inverse_meet_iff
+#print axioms profile_inverse_birth_iff
+#print axioms profile_inverse_rank_gap
 #print axioms compose_max
 #print axioms component_eq_iff
 #print axioms birth_exists
