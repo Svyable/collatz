@@ -32,6 +32,13 @@ jobs:
           from pathlib import Path
           log = Path('lean-build.log').read_text()
           required = {
+              'Collatz.InverseContractionTower.climbTower': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.gTower': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.companion_eq': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.lower_admissible': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.tower_identities': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.paid_transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.least_parent_reduction': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.sound': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.complete': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.iff_all_labels': {'propext', 'Classical.choice', 'Quot.sound'},
