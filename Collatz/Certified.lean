@@ -50,7 +50,26 @@ theorem odd_shortcut_bridge (m : ℕ) (hm : m % 2 = 1) :
   unfold collatzStep
   split_ifs <;> omega
 
+/-- An obstruction to simply reusing the odd bridge at an even-valuation
+exit. For every odd m, the three-step image of 2m+1 is strictly ABOVE T(m),
+so it cannot equal that target. This does not rule out later meetings or
+other witnesses; it rejects only this proposed immediate identity. -/
+theorem even_exit_naive_bridge_obstruction (m : ℕ) (hm : m % 2 = 1) :
+    collatzStep m < collatzStep^[3] (2 * m + 1) := by
+  change collatzStep m <
+    collatzStep (collatzStep (collatzStep (2 * m + 1)))
+  have h1 : collatzStep (2 * m + 1) = 3 * m + 2 := by
+    unfold collatzStep
+    split_ifs <;> omega
+  have h2 : collatzStep (3 * m + 2) = (9 * m + 7) / 2 := by
+    unfold collatzStep
+    split_ifs <;> omega
+  rw [h1, h2]
+  unfold collatzStep
+  split_ifs <;> omega
+
 end Collatz
 
 #print axioms Collatz.gChainStatement_proved
 #print axioms Collatz.odd_shortcut_bridge
+#print axioms Collatz.even_exit_naive_bridge_obstruction
