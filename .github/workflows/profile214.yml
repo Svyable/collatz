@@ -1,0 +1,46 @@
+name: Verify profile 214 bridge
+on:
+  push:
+    branches: [main]
+    paths: ['Collatz/Profile214Bridge.lean', 'Collatz/Engine.lean', 'scripts/profile214_affine_search.py', '.github/workflows/profile214.yml']
+  pull_request:
+    paths: ['Collatz/Profile214Bridge.lean', 'Collatz/Engine.lean', 'scripts/profile214_affine_search.py', '.github/workflows/profile214.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile214:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - run: lake exe cache get
+      - run: lake build
+      - name: Explicit kernel replay and axiom output
+        run: |
+          set -o pipefail
+          lake env lean Collatz/Profile214Bridge.lean 2>&1 | tee profile214.log
+          ! grep -n 'sorry' Collatz/Profile214Bridge.lean
+      - name: Axiom audit
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('profile214.log').read_text()
+          for short in ['reachesOne_invariant', 'adjacent_covered_sound',
+                        'profile_covered_sound', 'profile_of_adjacent',
+                        'profile_of_rank_and_cover', 'direct_termination_equivalence']:
+              name = 'Collatz.Profile214Bridge.' + short
+              m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if not m:
+                  raise SystemExit('Missing axiom report: ' + name)
+              axioms = {a.strip() for a in m.group(1).split(',') if a.strip()}
+              assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, axioms)
+              print(name, sorted(axioms))
+          PY
+      - run: python3 scripts/profile214_affine_search.py
