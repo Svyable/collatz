@@ -156,3 +156,16 @@ assert.deepEqual(stats,{
 });
 const at64=m=>m&&Math.max(m.i,m.j)<=64;
 console.log(JSON.stringify({stats,collapse64:expanded.filter(r=>at64(r.direct)||(at64(r.adj)&&(r.sparse||at64(r.small))))},null,2));
+
+// Strict CrossPaid witness, outside BOTH the adjacent family and Collapse64.
+const cb=9444682n,cc=7083514n,cu=9n*cb-1n,cv=9n*cc-1n;
+assert.equal(cb,10n+144n*65588n);
+assert.equal(cc,10n+144n*49191n);
+assert(S.has(65588)&&S.has(49191)&&cc<cb);
+assert.equal(65588%32,20);
+assert(residual(65588).residual);
+assert.equal(meeting(cb,cu,64),null);
+assert.deepEqual(meeting(cb,cc,16),{i:6,j:4,z:'1328159'});
+assert.deepEqual(meeting(cu,cv,16),{i:15,j:13,z:'1891070'});
+console.log('CrossPaid strict witness:',{k:65588,earlier:49191,
+  lower:meeting(cb,cc,16),upper:meeting(cu,cv,16)});
