@@ -190,7 +190,7 @@ theorem even_valuation_family (r a k u w d e : ℕ)
     (hs : 7*iter collatzT (3*k) (2*(3^a*w)+1) = 5+16^(r+k)*e) :
     ∃ j : ℕ, 0 < collatzStep^[j] (2^r*u-1) ∧
       collatzStep^[j] (2^r*u-1) < 2^r*u-1 := by
-  have hp : (2:ℕ)^(2*a) = 4^a := by rw [pow_mul] <;> norm_num
+  have hp : (2:ℕ)^(2*a) = 4^a := by simp only [pow_mul, show (2:ℕ)^2 = 4 by decide]
   have h' : 3^(r-1)*u-1 = 2^(2*a)*w := by rw [hp]; exact h
   have hy := recursion_step (s := r) (u' := u) (gm := 2*a) (B := w)
     hr hu (by omega) (by omega) hw h'
