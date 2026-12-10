@@ -151,8 +151,6 @@ theorem row7869_coordinates (t : ℕ) :
   have base : 3584*(64:ℕ)^142 = 127741952+80621568*a := row7869_base
   have fac : 3584*(64:ℕ)^142 = 4096*c := by
     dsimp [c]
-    rw [show 142=141+1 by decide, pow_succ]
-    <;> ring
   have eq : 3584*(64:ℕ)^(142+2187*t) =
       127741952+80621568*(a+c*q) := by
     rw [pow_add, hq]
