@@ -4,6 +4,7 @@ import Collatz.PrincipiaShadow
 import Collatz.Certified
 import Collatz.PrincipiaAdjacent
 import Collatz.PrincipiaGateFree
+import Collatz.DefectRigidity
 import Collatz.Scaleup.P1
 
 /-! Collatz as an exploded engine — certified partial identities, full conjecture open.
