@@ -70,3 +70,37 @@ Check intersection with S and Residual11 before claiming any strict shrink.
 
 Nothing in this note certifies either upstream reduction or uniform termination
 of the PP-0008 iterated bridge.
+
+## Follow-up: sparse transfer falsified; gate-free route (2026-12-10)
+
+PR #6 built successfully, including Collatz.PrincipiaAdjacent, at head
+7fc8b79b3d10af096a6249da951a6af1796b0828. The four printed theorem
+axiom lists contained only propext, Quot.sound and (for the rank gap)
+Classical.choice. [CI run](https://github.com/Svyable/collatz/actions/runs/48488596933).
+PR #6 was squash-merged as ce40174cad26b5c425d64a349523133ae67ecae0.
+
+Independent exact-integer decoding of TriplingMersenneSupport.lean at the
+upstream pinned commit recovered 18,822 rows and matched the published TSV
+SHA-256 43684ded9aca61364c806e8d2e063adb014675841b922bb61547d91ecd30a1e5.
+For j=640, B=2952298 has a live request at zero-based row 1724, t=0,
+source 738075. Its first 20 shortcut steps never drop below the source.
+B0=276778 has exactly one matching request, row 0, t=1921, source 1107111,
+which drops within its bit-length horizon. Thus the proposed unconditional
+membership transfer is false, even in the adjacent covered rays.
+This is an exact computational falsification, not a Lean-certified upstream
+counterexample. Among j<100000, 1842 large parents were sparse, 340 had
+sparse small parents, 1502 did not; on the prior adjacent rays: 40 and 230.
+
+Replacement: direct orbit meeting of original profile endpoints, eliminating
+the smaller gate entirely. At depth 13, 12 disjoint dyadic rays cover 21 of
+8192 residues of j. Two actual sparse large parents in the bounded scan lie
+on those rays: j=17587 (B=81044074) and j=24391 (B=112396906).
+Their Residual11 membership has not been verified. No strict residual
+shrink or novelty relative to upstream is claimed.
+
+Candidate Lean proof module: Collatz/PrincipiaGateFree.lean. Root import
+included. Replay via scripts/principia_gate_free.py with a local copy of
+the pinned upstream TriplingMersenneSupport.lean. The JS exact integer
+replay was executed and hash-checked; the committed Python reimplementation
+has not yet been executed independently. CI and printed axiom audit are
+required before promoting the new Lean proofs.
