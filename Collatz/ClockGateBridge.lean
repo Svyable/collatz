@@ -156,7 +156,9 @@ theorem adjacent_shadow_forces_gate (K : ℕ) :
           BoundedMeet collatzStep K B (9 * c - 1)) := by
   obtain ⟨j, hj⟩ := Collatz.PrincipiaShadow.adjacent_subfamily_no_uniform_meeting K
   refine ⟨j, ?_⟩
-  intro admitted rank h
+  intro admitted rank
+  dsimp only
+  intro h
   rcases rank_first_gate h with hm | hg
   · obtain ⟨a, b, hab, he⟩ := hm
     have he' : collatzStep^[a] (3178 + 4608 * j) =
