@@ -87,7 +87,30 @@ theorem paid_path {P S : ℕ → Prop} (hp : ∀ n, P n ↔ P (collatzStep n))
 def survives (x : ℕ) : Prop :=
   ∀ i ≤ Nat.size x, x ≤ collatzStep^[i] x
 
+structure Certificate where
+  parent : ℕ
+  gates : List ℕ
+  edges : List Edge
+
+def Certificate.check (c : Certificate) : Bool :=
+  c.gates.all (fun g => decide (0<g ∧ g<c.parent)) &&
+    checkPath (fun g => decide (g ∈ c.gates)) c.parent c.edges (9*c.parent-1)
+
+theorem Certificate.sound {P S : ℕ → Prop}
+    (hp : ∀ n, P n ↔ P (collatzStep n)) (c : Certificate)
+    (hs : ∀ g ∈ c.gates, S g)
+    (below : ∀ g, 0<g → S g → g<c.parent → Q P g)
+    (ok : c.check = true) : Q P c.parent := by
+  have both := Bool.and_eq_true.mp ok
+  apply paid_path hp c.parent c.gates c.edges ?_ below both.2
+  intro g hg
+  have bounds : 0<g ∧ g<c.parent :=
+    of_decide_eq_true (List.all_eq_true.mp both.1 g hg)
+  exact ⟨bounds.1, bounds.2, hs g hg⟩
+
 end Collatz.PrincipiaPath
 
 #print axioms Collatz.PrincipiaPath.path_sound
 #print axioms Collatz.PrincipiaPath.paid_path
+
+#print axioms Collatz.PrincipiaPath.Certificate.sound
