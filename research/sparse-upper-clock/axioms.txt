@@ -1,0 +1,4 @@
+'CollatzSparseUpper.climb' depends on axioms: [propext, Quot.sound]
+'CollatzSparseUpper.source_ray' depends on axioms: [propext, Quot.sound]
+'CollatzSparseUpper.sparse_upper_family' depends on axioms: [propext, Quot.sound]
+'CollatzSparseUpper.no_uniform_sparse_forward_clock' depends on axioms: [propext, Quot.sound]
