@@ -101,7 +101,9 @@ theorem Certificate.sound {P S : ℕ → Prop}
     (hs : ∀ g ∈ c.gates, S g)
     (below : ∀ g, 0<g → S g → g<c.parent → Q P g)
     (ok : c.check = true) : Q P c.parent := by
-  have both := Bool.and_eq_true.mp ok
+  have both : c.gates.all (fun g => decide (0<g ∧ g<c.parent)) = true ∧
+      checkPath (fun g => decide (g ∈ c.gates)) c.parent c.edges (9*c.parent-1) = true := by
+    simpa only [Certificate.check, Bool.and_eq_true] using ok
   apply paid_path hp c.parent c.gates c.edges ?_ below both.2
   intro g hg
   have bounds : 0<g ∧ g<c.parent :=
