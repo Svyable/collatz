@@ -432,7 +432,7 @@ theorem iter_eq_engine (k n : Nat) :
   induction k with
   | zero => rfl
   | succ k ih =>
-      rw [iter_succ, ih, step_eq_engine, Function.iterate_succ_apply]
+      rw [iter_succ, ih, step_eq_engine, Function.iterate_succ_apply']
 
 /-- The second-meeting theorem transported to the canonical engine's map.
 The witness decomposition remains an *explicit hypothesis*; this theorem
