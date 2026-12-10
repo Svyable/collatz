@@ -121,3 +121,40 @@ theorem collatz_iff_stepOn_residual13 :
 #print axioms collatz_iff_stepOn_residual13
 
 end CollatzConjecture.PP0008Collapse
+
+namespace CollatzConjecture.PP0008Cross
+open PP0008Collapse
+
+/-- A whole earlier sparse gate can be transported along two ordinary
+orbit meetings, with independent clocks on all four arms. -/
+def CrossPaid (B : ℕ) : Prop :=
+  ∃ c : ℕ, c < B ∧ TriplingMersenneSupport.S c ∧
+    Meet64 B c ∧ Meet64 (9 * B - 1) (9 * c - 1)
+
+theorem cross_paid_step : OneFamilyResidual.StepOn CrossPaid := by
+  intro P hp B pB hS hC below
+  obtain ⟨c, lt, hs, lo, hi⟩ := hC
+  have q := OneFamilyStepBridge.q_of_sparse_below hS hs lt below
+  exact (meet64_label hp lo).trans (q.trans (meet64_label hp hi).symm)
+
+def Residual14 (B : ℕ) : Prop :=
+  PP0008Collapse.Residual13 B ∧ ¬ CrossPaid B
+
+theorem off_residual14 : OneFamilyResidual.StepOn (fun B => ¬ Residual14 B) := by
+  intro P hp B pB hS hoff below
+  by_cases h13 : PP0008Collapse.Residual13 B
+  · have hc : CrossPaid B := by
+      by_contra hn
+      exact hoff ⟨h13, hn⟩
+    exact cross_paid_step P hp B pB hS hc below
+  · exact PP0008Collapse.off_residual13 P hp B pB hS h13 below
+
+theorem collatz_iff_stepOn_residual14 :
+    (∀ n, 0 < n → ReachesOne n) ↔ OneFamilyResidual.StepOn Residual14 :=
+  OneFamilyResidual.collatz_iff_stepOn_residual off_residual14
+
+#print axioms cross_paid_step
+#print axioms off_residual14
+#print axioms collatz_iff_stepOn_residual14
+
+end CollatzConjecture.PP0008Cross
