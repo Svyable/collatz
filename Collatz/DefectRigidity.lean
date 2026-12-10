@@ -5,6 +5,7 @@ import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Ring.Defs
+import Mathlib.Data.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -84,6 +85,8 @@ def varLevel (p : ℕ → Bool) (k : ℕ) : ℕ :=
 def birthLevel (p : ℕ → Bool) (k : ℕ) : ℕ :=
   ∑ n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)), bbirth p n
 
+variable {p : ℕ → Bool}
+
 /-- (a) Local subdivision identity: a parent edge with opposite labels
 produces exactly one nonzero child; an equal-label parent produces
 zero or two, the latter exactly on a birth. -/
@@ -127,7 +130,7 @@ theorem conservation (hp : Invariant p) (k : ℕ) :
     have h2k : 1 ≤ 2 ^ k := by
       induction k with
       | zero => simp
-      | succ k _ => rw [pow_succ']; omega
+      | succ k ih => rw [pow_succ']; omega
     omega
   rw [Finset.sum_congr rfl hlocal, Finset.sum_add_distrib, ← Finset.mul_sum, ← h1]
 
