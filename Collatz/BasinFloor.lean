@@ -102,6 +102,7 @@ theorem floor_eq_iff_all_labels (f : ℕ → ℕ) (x y : ℕ) :
   · intro h
     have hp : Invariant f (fun n => floor f n = floor f x) := by
       intro n
+      change (floor f n = floor f x) ↔ (floor f (f n) = floor f x)
       rw [← floor_step f n]
     exact ((h _ hp).mp rfl).symm
 
