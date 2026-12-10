@@ -1,0 +1,53 @@
+name: Verify proof-space obstruction duality
+on:
+  pull_request:
+    paths:
+      - 'Collatz/ProofObstruction.lean'
+      - 'research/PROOF-OBSTRUCTION.md'
+      - '.github/workflows/proof-obstruction.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Collatz/ProofObstruction.lean'
+      - '.github/workflows/proof-obstruction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - run: lake exe cache get
+      - name: Build and replay
+        run: |
+          set -o pipefail
+          lake --wfail build Collatz.ProofObstruction
+          lake env lean -DwarningAsError=true Collatz/ProofObstruction.lean 2>&1 | tee obstruction.log
+          ! grep -nE '\b(sorry|admit|axiom)\b' Collatz/ProofObstruction.lean
+      - name: Transitive axiom audit
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path("obstruction.log").read_text()
+          names = """sound derives_closed iff_all_closed obstruction_sound complement_obstruction
+          obstruction_iff transport pullback transport_nonderivable join_mono escape_iff
+          obstruction_join cycle_full_coverage_no_proof""".split()
+          for short in names:
+              name = "Collatz.ProofObstruction." + short
+              m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if m:
+                  axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              else:
+                  assert re.search(re.escape("'" + name + "'") + r" does not depend on any axioms", log), name
+                  axioms = set()
+              assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, (name, axioms)
+              print(name, sorted(axioms))
+          PY
