@@ -6,7 +6,7 @@ import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Ring.Defs
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.FieldSimp
@@ -122,8 +122,12 @@ theorem conservation (hp : Invariant p) (k : ℕ) :
     varLevel p (k + 1) = varLevel p k + 2 * birthLevel p k := by
   have h1 : (2 : ℕ) ^ (k + 1) = 2 * 2 ^ k := by rw [pow_succ']
   have h2 : (2 : ℕ) ^ (k + 2) = 2 * 2 ^ (k + 1) := by rw [pow_succ']
+  have hle : 2 ^ k ≤ 2 ^ (k + 1) := by
+    have hpos : 0 < 2 ^ k := by positivity
+    rw [pow_succ']
+    omega
   unfold varLevel birthLevel
-  rw [h1, h2, sum_Ico_two_mul]
+  rw [h1, h2, sum_Ico_two_mul (bdef p) _ _ hle]
   have hlocal : ∀ n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)),
       bdef p (2 * n) + bdef p (2 * n + 1) = bdef p n + 2 * bbirth p n := by
     intro n hn
@@ -460,7 +464,10 @@ theorem collatz_iff_birthEnergy_bounded
       have hZ : birthLevel termInd k = 0 := by
         apply Finset.sum_eq_zero
         intro n hn
-        have hn1 : 1 ≤ n := (Finset.mem_Ico.mp hn).1
+        have hn1 : 1 ≤ n := by
+          have hpos : (0 : ℕ) < 2 ^ k := by positivity
+          have hmem := (Finset.mem_Ico.mp hn).1
+          omega
         have e1 : termInd n = true := by
           unfold termInd
           rw [if_pos (hcoll n hn1)]
