@@ -83,8 +83,16 @@ theorem source_survives (h x : ℕ)
   have reserve : 2*(x+7) ≤ 2^(3*(2*h+1))*7 := by rw [factor]; omega
   intro i hi
   by_cases short : i < 5
-  · interval_cases i <;> simp only [Function.iterate_succ_apply, Function.iterate_zero_apply]
-    all_goals first | omega | change x ≤ x1; omega | change x ≤ x2; omega | change x ≤ x3; omega | change x ≤ x4; omega
+  · interval_cases i
+    · simp
+    · change x ≤ x1
+      omega
+    · change x ≤ x2
+      omega
+    · change x ≤ x3
+      omega
+    · change x ≤ x4
+      omega
   · have rem : i-5 ≤ 3*(2*h+1) := by omega
     have tail := cycle_lower (2*h+1) 7 x (by decide) reserve (i-5) rem
     rw [factor, ← e5] at tail
@@ -111,8 +119,76 @@ theorem row7869_relation (t : ℕ) :
 theorem row4431_relation (t : ℕ) :
     137031274+80621568*t = 162*(845871+497664*t)+172 := by omega
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3000000 in
+private theorem period_eq : ∃ q : ℕ, (64:ℕ)^2187 = 1+19683*q := by
+  refine ⟨64^2187/19683, ?_⟩
+  decide +kernel
+
+private theorem period_multiple (t : ℕ) :
+    ∃ q : ℕ, (64:ℕ)^(2187*t)=1+19683*q := by
+  induction t with
+  | zero => exact ⟨0, by simp⟩
+  | succ t ih =>
+    obtain ⟨q,hq⟩ := ih
+    obtain ⟨p,hp⟩ := period_eq
+    refine ⟨q+p+19683*q*p, ?_⟩
+    rw [Nat.mul_succ, pow_add, hq, hp]
+    ring
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 3000000 in
+private theorem row7869_base :
+    3584*(64:ℕ)^142 = 127741952+80621568*((3584*64^142-127741952)/80621568) := by
+  decide +kernel
+
+theorem row7869_coordinates (t : ℕ) :
+    ∃ u : ℕ,
+      3178+4608*liftIndex 7 (142+2187*t)=127741546+80621568*u := by
+  obtain ⟨q,hq⟩ := period_multiple t
+  let a := (3584*(64:ℕ)^142-127741952)/80621568
+  let c := 56*(64:ℕ)^141
+  have base : 3584*(64:ℕ)^142 = 127741952+80621568*a := row7869_base
+  have fac : 3584*(64:ℕ)^142 = 4096*c := by
+    dsimp [c]
+    rw [show 142=141+1 by decide, pow_succ]
+    ring
+  have eq : 3584*(64:ℕ)^(142+2187*t) =
+      127741952+80621568*(a+c*q) := by
+    rw [pow_add, hq]
+    calc
+      3584*64^142*(1+19683*q) =
+          3584*64^142+19683*(3584*64^142)*q := by ring
+      _ = 127741952+80621568*(a+c*q) := by
+        conv_lhs => arg 1; rw [base]
+        rw [fac]
+        ring
+  have he := lift_index_eq 7 (142+2187*t)
+  exact ⟨a+c*q, by omega⟩
+
+/-- Cofinal obstruction with an actual request-ray witness and full source
+binary-length survival. Upstream row membership is separately hash-pinned. -/
+theorem row7869_cofinal_obstruction (N : ℕ) :
+    ∃ j u : ℕ,
+      3178+4608*j = 127741546+80621568*u ∧
+      (∀ i ≤ Nat.size (788527+497664*u),
+        788527+497664*u ≤ collatzStep^[i] (788527+497664*u)) ∧
+      (∀ i ≤ N, ∀ l ≤ N,
+        collatzStep^[i] (3178+4608*j) ≠
+          collatzStep^[l] (28601+41472*j)) := by
+  let h := 142+2187*N
+  obtain ⟨u,hu⟩ := row7869_coordinates N
+  change 3178+4608*liftIndex 7 h = 127741546+80621568*u at hu
+  have he := lift_index_eq 7 h
+  have rel := row7869_relation u
+  have src : 81*(788527+497664*u)+289 = 1792*64^h := by omega
+  exact ⟨liftIndex 7 h,u,hu,source_survives_size h _ src,
+    adjacent_no_meeting_at_height N h (by dsimp [h]; omega)⟩
+
 end Collatz.PrincipiaSparseShadow
 
 #print axioms Collatz.PrincipiaSparseShadow.source_survives_size
 #print axioms Collatz.PrincipiaSparseShadow.row7869_relation
 #print axioms Collatz.PrincipiaSparseShadow.row4431_relation
+
+#print axioms Collatz.PrincipiaSparseShadow.row7869_cofinal_obstruction
