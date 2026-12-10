@@ -1,4 +1,19 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Interval
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/-! Trimmed imports (deliberate): the full `Mathlib` umbrella cannot be
+loaded inside one ~2h uptime window under the current VM contention, so
+this file imports only the modules its lemmas and tactics need. -/
 
 /-! # Defect rigidity and birth-energy reduction (Backward Method 13)
 
@@ -203,7 +218,7 @@ theorem varEnergy_add_le (hp : Invariant p) (N : ℕ) :
     have hE : varEnergyPartial p (N + 1)
         = varEnergyPartial p N + (varLevel p (N + 1) : ℝ) / (((N + 1 : ℕ) : ℝ)) ^ 2 := by
       unfold varEnergyPartial
-      rw [Finset.sum_Ico_succ_top (show (1 : ℕ) ≤ N + 1 by norm_num)]
+      rw [Finset.sum_Ico_succ_top (show (1 : ℕ) ≤ N + 1 by omega)]
     have hS : birthEnergyPartial p (N + 1)
         = birthEnergyPartial p N + (birthLevel p N : ℝ) / ((N : ℝ) + 1) := by
       unfold birthEnergyPartial
@@ -272,7 +287,7 @@ theorem block_lower (hp : Invariant p) {k : ℕ} (hk : 1 ≤ k)
       mul_nonneg hVinn (sub_nonneg.mpr hsq)]
   calc (1 : ℝ) / 112
       ≤ (varLevel p k : ℝ) / (4 * (k : ℝ)) := by
-        rw [div_le_div_iff₀ (by norm_num : (0 : ℝ) < 112)
+        rw [div_le_div_iff₀ (by positivity : (0 : ℝ) < 112)
           (by positivity : (0 : ℝ) < 4 * (k : ℝ))]
         nlinarith [hV]
     _ = (k : ℝ) * ((varLevel p k : ℝ) / (2 * (k : ℝ)) ^ 2) := by
