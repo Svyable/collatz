@@ -24,3 +24,12 @@ PR #18 already attacks paid comparison graphs; #14/#15/#20 attack rank-paid recu
 4. A reduction is shipped only after its exact theorem and transitive axiom report pass. A residue census is not a universal cover.
 
 The two residue classes are elementary necessary conditions, not evidence of a new globally strict improvement over every existing reduction. Their purpose is to expose a shared invariant and separate a canonical component from the choice of proof-search strategy.
+
+## Symbolic escape-ray extension
+
+Exact coefficient arithmetic found seven uniform rays that eliminate 42 of the 64 initial primitive residue classes modulo 384. Five use ordinary forward descent. Two use unequal-clock coalescence to a strictly smaller starting representative even though the chosen forward trace stays above the original start:
+
+- n=15+64t, m=13+54t: T^6(n)=T(m)=20+81t.
+- n=95+128t, m=71+96t: T^7(n)=T^5(m)=182+243t. This includes n=223+384t, m=167+288t after t→1+3t.
+
+The finite residue mask retains precisely 27, 31, 39, 63, 91, 103, 111, 123, 127, 159, 175, 199, 219, 231, 255, 283, 295, 303, 319, 327, 367, 379 mod 384. The exact candidate theorem collatz_iff_masked_frontier reduces the full conjecture to finding any strictly smaller ordinary component representative on this mask, not to a uniform bounded search. All seven affine ray proofs and the final mask reduction have dedicated axiom checks. Arithmetic traces were checked by exact integer coefficient operations; Lean certification awaits CI. This is a strict refinement of this branch's initial primitive mask only, not a claim of superiority to upstream Profile214 or any known Collatz reduction.

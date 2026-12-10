@@ -228,6 +228,168 @@ theorem gate_free_floor (j : ℕ) (h : Collatz.PrincipiaGateFree.Covered j) :
   intro P hp
   exact Collatz.PrincipiaGateFree.profile_of_covered hp j h
 
+/-- A uniform certificate that an arithmetic ray cannot contain a primitive
+basin representative. The comparison point can lie on an inverse branch. -/
+def EscapeRay (r M : ℕ) : Prop :=
+  ∀ t : ℕ, ∃ m : ℕ, m < r + M*t ∧ Meet collatzStep (r + M*t) m
+
+private theorem ray_step {n x y z : ℕ} (h : collatzStep x = y)
+    (h' : collatzStep^[n] y = z) : collatzStep^[n+1] x = z := by
+  rw [Function.iterate_succ_apply, h, h']
+
+theorem escape_3_mod_16 : EscapeRay 3 16 := by
+  intro t
+  have hl : collatzStep^[4] (3 + 16 * t) = (2 + 9 * t) :=
+    (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (3 + 16 * t) = (5 + 24 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (5 + 24 * t) = (8 + 36 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (8 + 36 * t) = (4 + 18 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (4 + 18 * t) = (2 + 9 * t)) rfl))))
+  have hr : collatzStep^[0] (2 + 9 * t) = (2 + 9 * t) :=
+    rfl
+  exact ⟨2 + 9*t, by omega, 4, 0, hl.trans hr.symm⟩
+
+theorem escape_11_mod_32 : EscapeRay 11 32 := by
+  intro t
+  have hl : collatzStep^[5] (11 + 32 * t) = (10 + 27 * t) :=
+    (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (11 + 32 * t) = (17 + 48 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (17 + 48 * t) = (26 + 72 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (26 + 72 * t) = (13 + 36 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (13 + 36 * t) = (20 + 54 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (20 + 54 * t) = (10 + 27 * t)) rfl)))))
+  have hr : collatzStep^[0] (10 + 27 * t) = (10 + 27 * t) :=
+    rfl
+  exact ⟨10 + 27*t, by omega, 5, 0, hl.trans hr.symm⟩
+
+theorem escape_23_mod_32 : EscapeRay 23 32 := by
+  intro t
+  have hl : collatzStep^[5] (23 + 32 * t) = (20 + 27 * t) :=
+    (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (23 + 32 * t) = (35 + 48 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (35 + 48 * t) = (53 + 72 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (53 + 72 * t) = (80 + 108 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (80 + 108 * t) = (40 + 54 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (40 + 54 * t) = (20 + 27 * t)) rfl)))))
+  have hr : collatzStep^[0] (20 + 27 * t) = (20 + 27 * t) :=
+    rfl
+  exact ⟨20 + 27*t, by omega, 5, 0, hl.trans hr.symm⟩
+
+theorem escape_15_mod_64 : EscapeRay 15 64 := by
+  intro t
+  have hl : collatzStep^[6] (15 + 64 * t) = (20 + 81 * t) :=
+    (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (15 + 64 * t) = (23 + 96 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (23 + 96 * t) = (35 + 144 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (35 + 144 * t) = (53 + 216 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (53 + 216 * t) = (80 + 324 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (80 + 324 * t) = (40 + 162 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (40 + 162 * t) = (20 + 81 * t)) rfl))))))
+  have hr : collatzStep^[1] (13 + 54 * t) = (20 + 81 * t) :=
+    (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (13 + 54 * t) = (20 + 81 * t)) rfl)
+  exact ⟨13 + 54*t, by omega, 6, 1, hl.trans hr.symm⟩
+
+theorem escape_7_mod_128 : EscapeRay 7 128 := by
+  intro t
+  have hl : collatzStep^[7] (7 + 128 * t) = (5 + 81 * t) :=
+    (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (7 + 128 * t) = (11 + 192 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (11 + 192 * t) = (17 + 288 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (17 + 288 * t) = (26 + 432 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (26 + 432 * t) = (13 + 216 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (13 + 216 * t) = (20 + 324 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (20 + 324 * t) = (10 + 162 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (10 + 162 * t) = (5 + 81 * t)) rfl)))))))
+  have hr : collatzStep^[0] (5 + 81 * t) = (5 + 81 * t) :=
+    rfl
+  exact ⟨5 + 81*t, by omega, 7, 0, hl.trans hr.symm⟩
+
+theorem escape_59_mod_128 : EscapeRay 59 128 := by
+  intro t
+  have hl : collatzStep^[7] (59 + 128 * t) = (38 + 81 * t) :=
+    (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (59 + 128 * t) = (89 + 192 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (89 + 192 * t) = (134 + 288 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (134 + 288 * t) = (67 + 144 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (67 + 144 * t) = (101 + 216 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (101 + 216 * t) = (152 + 324 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (152 + 324 * t) = (76 + 162 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (76 + 162 * t) = (38 + 81 * t)) rfl)))))))
+  have hr : collatzStep^[0] (38 + 81 * t) = (38 + 81 * t) :=
+    rfl
+  exact ⟨38 + 81*t, by omega, 7, 0, hl.trans hr.symm⟩
+
+theorem escape_95_mod_128 : EscapeRay 95 128 := by
+  intro t
+  have hl : collatzStep^[7] (95 + 128 * t) = (182 + 243 * t) :=
+    (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (95 + 128 * t) = (143 + 192 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (143 + 192 * t) = (215 + 288 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (215 + 288 * t) = (323 + 432 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (323 + 432 * t) = (485 + 648 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (485 + 648 * t) = (728 + 972 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (728 + 972 * t) = (364 + 486 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (364 + 486 * t) = (182 + 243 * t)) rfl)))))))
+  have hr : collatzStep^[5] (71 + 96 * t) = (182 + 243 * t) :=
+    (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (71 + 96 * t) = (107 + 144 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (107 + 144 * t) = (161 + 216 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (161 + 216 * t) = (242 + 324 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (242 + 324 * t) = (121 + 162 * t)) (ray_step (by unfold collatzStep; split_ifs <;> omega :
+      collatzStep (121 + 162 * t) = (182 + 243 * t)) rfl)))))
+  exact ⟨71 + 96*t, by omega, 7, 5, hl.trans hr.symm⟩
+
+theorem primitive_excludes_ray {r M n : ℕ} (h : Primitive n)
+    (ray : EscapeRay r M) : n % M ≠ r := by
+  intro hr
+  have hn : n = r + M * (n / M) := by
+    rw [← hr]
+    exact (Nat.mod_add_div n M).symm
+  obtain ⟨m, hm, he⟩ := ray (n / M)
+  have hl := floor_le_of_meet he
+  rw [← hn, h.2] at hl
+  rw [← hn] at hm
+  omega
+
+/-- Exact frontier after seven symbolic escape rays, including two that
+use a genuinely smaller inverse-branch start instead of forward descent. -/
+def FrontierMask (n : ℕ) : Prop :=
+  (n % 12 = 3 ∨ n % 12 = 7) ∧
+  n % 16 ≠ 3 ∧ n % 32 ≠ 11 ∧ n % 32 ≠ 23 ∧
+  n % 64 ≠ 15 ∧ n % 128 ≠ 7 ∧ n % 128 ≠ 59 ∧ n % 128 ≠ 95
+
+theorem primitive_mask {n : ℕ} (h : Primitive n) : FrontierMask n :=
+  ⟨primitive_residue h,
+    primitive_excludes_ray h escape_3_mod_16,
+    primitive_excludes_ray h escape_11_mod_32,
+    primitive_excludes_ray h escape_23_mod_32,
+    primitive_excludes_ray h escape_15_mod_64,
+    primitive_excludes_ray h escape_7_mod_128,
+    primitive_excludes_ray h escape_59_mod_128,
+    primitive_excludes_ray h escape_95_mod_128⟩
+
+def MaskedFrontier : Prop :=
+  ∀ n : ℕ, 1 < n → FrontierMask n →
+    ∃ m : ℕ, m < n ∧ Meet collatzStep n m
+
+theorem collatz_iff_masked_frontier : collatzConjecture ↔ MaskedFrontier := by
+  constructor
+  · intro hc n hn _
+    obtain ⟨i, hi⟩ := hc n (by omega)
+    exact ⟨1, hn, i, 0, by simpa using hi⟩
+  · intro hf n hn
+    apply (floor_eq_one_iff_reaches n).mp
+    have hp := floor_pos hn
+    by_contra hne
+    have ht : 1 < floor collatzStep n := by omega
+    have hprim : Primitive (floor collatzStep n) :=
+      ⟨ht, floor_idem collatzStep n⟩
+    obtain ⟨m, hm, he⟩ := hf _ ht (primitive_mask hprim)
+    have hl := floor_le_of_meet he
+    rw [floor_idem] at hl
+    omega
+
 end Collatz.BasinFloor
 
 #print axioms Collatz.BasinFloor.meet_trans
@@ -238,3 +400,12 @@ end Collatz.BasinFloor
 #print axioms Collatz.BasinFloor.collatz_iff_primitive_frontier
 #print axioms Collatz.BasinFloor.profile_floor_iff_labels
 #print axioms Collatz.BasinFloor.gate_free_floor
+#print axioms Collatz.BasinFloor.escape_3_mod_16
+#print axioms Collatz.BasinFloor.escape_11_mod_32
+#print axioms Collatz.BasinFloor.escape_23_mod_32
+#print axioms Collatz.BasinFloor.escape_15_mod_64
+#print axioms Collatz.BasinFloor.escape_7_mod_128
+#print axioms Collatz.BasinFloor.escape_59_mod_128
+#print axioms Collatz.BasinFloor.escape_95_mod_128
+#print axioms Collatz.BasinFloor.primitive_mask
+#print axioms Collatz.BasinFloor.collatz_iff_masked_frontier

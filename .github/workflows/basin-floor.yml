@@ -32,7 +32,7 @@ jobs:
           import re
           from pathlib import Path
           log = Path('basin-floor.log').read_text()
-          for short in ["meet_trans","floor_eq_iff_meet","floor_eq_iff_all_labels","floor_eq_one_iff_reaches","primitive_residue","collatz_iff_primitive_frontier","profile_floor_iff_labels","gate_free_floor"]:
+          for short in ["meet_trans","floor_eq_iff_meet","floor_eq_iff_all_labels","floor_eq_one_iff_reaches","primitive_residue","collatz_iff_primitive_frontier","profile_floor_iff_labels","gate_free_floor","escape_3_mod_16","escape_11_mod_32","escape_23_mod_32","escape_15_mod_64","escape_7_mod_128","escape_59_mod_128","escape_95_mod_128","primitive_mask","collatz_iff_masked_frontier"]:
               name = 'Collatz.BasinFloor.' + short
               m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
               if m:
