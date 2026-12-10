@@ -1,0 +1,4 @@
+'CollatzPaidTail.paid_affine' depends on axioms: [propext]
+'CollatzPaidTail.first_high_forces_second_val_two' depends on axioms: [propext, Quot.sound]
+'CollatzPaidTail.paid_tail' depends on axioms: [propext, Quot.sound]
+'CollatzPaidTail.seed_paid_arms' depends on axioms: [propext, Quot.sound]
