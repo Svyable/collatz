@@ -62,6 +62,8 @@ jobs:
           PY
       - name: Bounded arithmetic regression (not a proof)
         run: python3 scripts/svenbot_gap_probe.py --self-test
+      - name: Replay affine residue discovery (not a proof)
+        run: python3 scripts/profile214_affine_sweep.py --self-test
       - name: No-sorry gate
         run: |
           if grep -rn "sorry" --include="*.lean" --exclude-dir=.lake .; then
