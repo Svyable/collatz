@@ -69,11 +69,7 @@ jobs:
           log=Path('/tmp/axioms.txt').read_text()
           match=re.search(r"'" + re.escape(sys.argv[1]) + r"' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])",log)
           assert match, 'Missing theorem audit'
-          axioms={re.sub(r'\.\{[^{}]*\}
-          assert axioms <= {'propext','Classical.choice','Quot.sound'}, axioms
-          print('Transitive axiom audit passed:', sys.argv[1])
-          PY
-,'',a.strip()) for a in (match.group(2) or '').split(',') if a.strip()}
+          axioms={re.sub(r'\.\{[^{}]*\}$','',a.strip()) for a in (match.group(2) or '').split(',') if a.strip()}
           assert axioms <= {'propext','Classical.choice','Quot.sound'}, axioms
           print('Transitive axiom audit passed:', sys.argv[1])
           PY
