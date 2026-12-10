@@ -1,0 +1,43 @@
+name: Verify row 41 ranked escape
+on:
+  pull_request:
+    paths:
+      - 'Collatz/Row41RankEscape.lean'
+      - 'scripts/mixed_request_ray41.py'
+      - '.github/workflows/row41-escape.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - run: lake exe cache get
+      - run: lake build +Collatz.Engine
+      - name: Kernel and axiom audit
+        run: |
+          set -o pipefail
+          lake env lean --wfail Collatz/Row41RankEscape.lean 2>&1 | tee row41.log
+          ! grep -n 'sorry' Collatz/Row41RankEscape.lean
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('row41.log').read_text()
+          for short in ['row_relation','profile_iff_adjacent','odd_run','even_run','companion_label','inverse_ladder','wallet_low','wallet_inverse','row41_escape']:
+              name = 'Collatz.Row41RankEscape.'+short
+              m = re.search(re.escape("'"+name+"'")+r" (does not depend on any axioms|depends on axioms: \[([^\]]*)\])",log)
+              assert m, name
+              axioms = {a.strip() for a in (m.group(2) or '').split(',') if a.strip()}
+              assert axioms <= {'propext','Classical.choice','Quot.sound'}, (name,axioms)
+          PY
+      - name: Replay exact pinned request table and witness
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/PrincipiaMathOrg/collatz-low-clocks/11eed2df36508618af4ec2a3df933af752e8d6d2/Collatz/Community/Ledger/TriplingMersenneSupport.lean -o /tmp/requests.lean
+          python3 scripts/mixed_request_ray41.py /tmp/requests.lean
