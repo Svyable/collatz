@@ -1,0 +1,5 @@
+'CollatzShadow.head_bound' depends on axioms: [propext, Quot.sound]
+'CollatzShadow.tail_nonnegative' depends on axioms: [propext, Quot.sound]
+'CollatzShadow.slope_payment' depends on axioms: [propext, Quot.sound]
+'CollatzShadow.after_two_halvings' depends on axioms: [propext, Quot.sound]
+233232 guarded shadow path prefixes; 5000 two-halving samples
