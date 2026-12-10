@@ -38,9 +38,12 @@ jobs:
                         'adjacent_rank_paid_iff', 'profile_of_sparse_gate_and_cover']:
               name = 'Collatz.Profile214Bridge.' + short
               m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
-              if not m:
+              if m:
+                  axioms = {a.strip() for a in m.group(1).split(',') if a.strip()}
+              elif re.search(re.escape("'" + name + "'") + r" does not depend on any axioms", log):
+                  axioms = set()
+              else:
                   raise SystemExit('Missing axiom report: ' + name)
-              axioms = {a.strip() for a in m.group(1).split(',') if a.strip()}
               assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, axioms)
               print(name, sorted(axioms))
           PY
