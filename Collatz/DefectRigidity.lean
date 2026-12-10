@@ -1,10 +1,12 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Interval
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Ring.Defs
+import Mathlib.Data.Real.Archimedean
 import Mathlib.Data.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.FieldSimp
@@ -128,9 +130,8 @@ theorem conservation (hp : Invariant p) (k : ℕ) :
     apply local_identity hp
     have hmem := (Finset.mem_Ico.mp hn).1
     have h2k : 1 ≤ 2 ^ k := by
-      induction k with
-      | zero => simp
-      | succ k ih => rw [pow_succ']; omega
+      have hpos : 0 < 2 ^ k := by positivity
+      omega
     omega
   rw [Finset.sum_congr rfl hlocal, Finset.sum_add_distrib, ← Finset.mul_sum, ← h1]
 
@@ -187,7 +188,7 @@ theorem key_coeff_le (N : ℕ) :
   have h1 : ((N : ℝ) + 1) ≠ 0 := ne_of_gt (by positivity)
   have h2 : (((N : ℝ) + 1) + 1) ≠ 0 := ne_of_gt (by positivity)
   have h3 : ((N : ℝ) + 1) ^ 2 ≠ 0 := pow_ne_zero 2 h1
-  rw [div_le_iff₀ (show (0 : ℝ) < (N : ℝ) + 1 by positivity)]
+  rw [le_div_iff₀ (show (0 : ℝ) < (N : ℝ) + 1 by positivity)]
   field_simp
   nlinarith [hN]
 
@@ -232,11 +233,11 @@ theorem varEnergy_add_le (hp : Invariant p) (N : ℕ) :
       rw [Finset.sum_range_succ]
     have hV : (varLevel p (N + 1) : ℝ)
         = 2 * (birthTotal p N + (birthLevel p N : ℝ)) := by
-      rw [varLevel_eq_two_mul_sum_birth hp (N + 1)]
+      have hVnat : varLevel p (N + 1)
+          = 2 * (∑ k ∈ Finset.range N, birthLevel p k + birthLevel p N) := by
+        rw [varLevel_eq_two_mul_sum_birth hp (N + 1), Finset.sum_range_succ]
       unfold birthTotal
-      rw [Finset.sum_range_succ]
-      push_cast
-      ring
+      exact_mod_cast hVnat
     have hCnn : (0 : ℝ) ≤ birthTotal p N := by
       unfold birthTotal
       apply Finset.sum_nonneg
@@ -374,13 +375,13 @@ def collT (n : ℕ) : ℕ := if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
 /-- `n` reaches `1` under iteration of `collT`. -/
 def reachesOne (n : ℕ) : Prop := ∃ t : ℕ, collT^[t] n = 1
 
-/-- Termination indicator: `true` iff `n` reaches `1`. -/
 open Classical in
+/-- Termination indicator: `true` iff `n` reaches `1`. -/
 noncomputable def termInd (n : ℕ) : Bool := if reachesOne n then true else false
 
 theorem reachesOne_of_collT {n : ℕ} (h : reachesOne (collT n)) : reachesOne n := by
   obtain ⟨t, ht⟩ := h
-  exact ⟨t + 1, by rw [Function.iterate_succ_apply']; exact ht⟩
+  exact ⟨t + 1, by rw [Function.iterate_succ_apply]; exact ht⟩
 
 theorem reachesOne_collT {n : ℕ} (h : reachesOne n) : reachesOne (collT n) := by
   obtain ⟨t, ht⟩ := h
@@ -390,7 +391,7 @@ theorem reachesOne_collT {n : ℕ} (h : reachesOne n) : reachesOne (collT n) := 
     subst ht
     exact ⟨1, by decide⟩
   | succ t =>
-    exact ⟨t, by rwa [Function.iterate_succ_apply'] at ht⟩
+    exact ⟨t, by rwa [Function.iterate_succ_apply] at ht⟩
 
 /-- The termination indicator is invariant. -/
 theorem termInd_invariant : Invariant termInd := by
@@ -409,12 +410,15 @@ theorem termInd_invariant : Invariant termInd := by
           simp only [Function.iterate_zero, id_eq] at ht
           omega
         | succ t =>
-          exact ⟨t, by rwa [Function.iterate_succ_apply', hcoll] at ht⟩
+          exact ⟨t, by rwa [Function.iterate_succ_apply, hcoll] at ht⟩
       · intro h
         exact reachesOne_of_collT (by rwa [hcoll])
     unfold termInd
-    by_cases h2 : reachesOne (2 * n) <;> by_cases h1 : reachesOne n <;>
-      simp [h2, h1, hiff.mp h2, hiff.mpr h1]
+    by_cases h2 : reachesOne (2 * n) <;> by_cases h1 : reachesOne n
+    · simp [h2, h1]
+    · exact absurd (hiff.mp h2) h1
+    · exact absurd (hiff.mpr h1) h2
+    · simp [h2, h1]
   · intro n hn
     have hcoll : collT (2 * n + 1) = 3 * n + 2 := by
       unfold collT
@@ -429,12 +433,15 @@ theorem termInd_invariant : Invariant termInd := by
           simp only [Function.iterate_zero, id_eq] at ht
           omega
         | succ t =>
-          exact ⟨t, by rwa [Function.iterate_succ_apply', hcoll] at ht⟩
+          exact ⟨t, by rwa [Function.iterate_succ_apply, hcoll] at ht⟩
       · intro h
         exact reachesOne_of_collT (by rwa [hcoll])
     unfold termInd
-    by_cases h2 : reachesOne (2 * n + 1) <;> by_cases h1 : reachesOne (3 * n + 2) <;>
-      simp [h2, h1, hiff.mp h2, hiff.mpr h1]
+    by_cases h2 : reachesOne (2 * n + 1) <;> by_cases h1 : reachesOne (3 * n + 2)
+    · simp [h2, h1]
+    · exact absurd (hiff.mp h2) h1
+    · exact absurd (hiff.mpr h1) h2
+    · simp [h2, h1]
 
 /-- (d) For the termination indicator, Collatz is equivalent to bounded
 (hence finite) birth energy — conditional on the rigidity lower bound,
@@ -446,25 +453,27 @@ theorem collatz_iff_birthEnergy_bounded
   constructor
   · intro hcoll
     refine ⟨0, fun N => ?_⟩
-    unfold birthEnergyPartial
-    apply Finset.sum_eq_zero
-    intro k _
-    have hZ : birthLevel termInd k = 0 := by
+    have hsum : birthEnergyPartial termInd N = 0 := by
+      unfold birthEnergyPartial
       apply Finset.sum_eq_zero
-      intro n hn
-      have hn1 : 1 ≤ n := (Finset.mem_Ico.mp hn).1
-      have e1 : termInd n = true := by
-        unfold termInd
-        rw [if_pos (hcoll n hn1)]
-      have e2 : termInd (n + 1) = true := by
-        unfold termInd
-        rw [if_pos (hcoll (n + 1) (by omega))]
-      have e3 : termInd (3 * n + 2) = true := by
-        unfold termInd
-        rw [if_pos (hcoll (3 * n + 2) (by omega))]
-      unfold bbirth
-      simp [e1, e2, e3]
-    simp [hZ]
+      intro k _
+      have hZ : birthLevel termInd k = 0 := by
+        apply Finset.sum_eq_zero
+        intro n hn
+        have hn1 : 1 ≤ n := (Finset.mem_Ico.mp hn).1
+        have e1 : termInd n = true := by
+          unfold termInd
+          rw [if_pos (hcoll n hn1)]
+        have e2 : termInd (n + 1) = true := by
+          unfold termInd
+          rw [if_pos (hcoll (n + 1) (by omega))]
+        have e3 : termInd (3 * n + 2) = true := by
+          unfold termInd
+          rw [if_pos (hcoll (3 * n + 2) (by omega))]
+        unfold bbirth
+        simp [e1, e2, e3]
+      simp [hZ]
+    simp [hsum]
   · intro hB
     have hconst := const_of_birthEnergy_bounded termInd_invariant hrig hB
     intro n hn
