@@ -1,0 +1,7 @@
+'CollatzDetourChooser.even_debt_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDetourChooser.odd_debt_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDetourChooser.tail_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDetourChooser.long_tail_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDetourChooser.runN_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDetourChooser.chart_branch4_detour' depends on axioms: [propext, Quot.sound]
+detour-chooser: 20 route-1 rows; 5000 gate cross-checks; 1000 branch-4 replays; 15 live wins verified; 2/14 one-halving; 8/54 residual11
