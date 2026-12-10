@@ -50,8 +50,9 @@ jobs:
           import re
           from pathlib import Path
           log=Path('/tmp/bridge-axioms.txt').read_text()
-          for name in ['adjacent_paid_step','off_residual12','collatz_iff_stepOn_residual12']:
-              full='CollatzConjecture.PP0008Adjacent.'+name
+          for group,names in [('PP0008Adjacent',['adjacent_paid_step','off_residual12','collatz_iff_stepOn_residual12']),('PP0008Collapse',['meet64_label','collapse64_step','off_residual13','collatz_iff_stepOn_residual13'])]:
+            for name in names:
+              full='CollatzConjecture.'+group+'.'+name
               match=re.search(r"'" + re.escape(full) + r"' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])",log)
               assert match, f'Missing audit {full}'
               axioms={a.strip() for a in (match.group(2) or '').split(',') if a.strip()}
