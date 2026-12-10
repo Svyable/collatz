@@ -1,3 +1,4 @@
+import Collatz.FrontierExcursion
 import Collatz.Engine
 import Collatz.PaidConnectivity
 import Collatz.PrincipiaShadow
