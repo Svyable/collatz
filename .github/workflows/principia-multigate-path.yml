@@ -1,0 +1,62 @@
+name: Verify pinned multi-gate path
+on:
+  pull_request:
+    paths:
+      - 'research/principia/MultiGatePath.lean'
+      - 'research/principia/replay-multigate-path.cjs'
+      - '.github/workflows/principia-multigate-path.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch immutable upstream
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/PrincipiaMathOrg/collatz-low-clocks.git
+          git -C upstream fetch --depth=1 origin 11eed2df36508618af4ec2a3df933af752e8d6d2
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 11eed2df36508618af4ec2a3df933af752e8d6d2
+      - name: Replay finite new-coverage witnesses and source digest
+        run: node research/principia/replay-multigate-path.cjs upstream/Collatz/Community/Ledger/TriplingMersenneSupport.lean
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.0.0/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build explicit pinned dependencies
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lake-manifest.json
+          lake build +Collatz.Community.Ledger.OneFamilyStepBridge
+      - name: Kernel replay and transitive axiom audit
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          cp ../research/principia/MultiGatePath.lean MultiGatePath.lean
+          lake env lean MultiGatePath.lean 2>&1 | tee /tmp/multigate-path.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('/tmp/multigate-path.log').read_text()
+          for short in ['path_sound', 'covered_step', 'collatz_iff_stepOn_multigate',
+                        'root_sparse', 'witness_path', 'symbolic_ray_covered']:
+              name = 'CollatzConjecture.MultiGatePath.' + short
+              m = re.search(re.escape("'" + name + "'") + r" (does not depend on any axioms|depends on axioms: \[([^\]]*)\])", log)
+              assert m, 'Missing axiom report: ' + name
+              axioms = {a.strip() for a in (m.group(2) or '').split(',') if a.strip()}
+              assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, axioms)
+              print(name, sorted(axioms))
+          PY
