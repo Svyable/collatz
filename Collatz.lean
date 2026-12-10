@@ -1,5 +1,6 @@
 import Collatz.Engine
 import Collatz.PaidConnectivity
+import Collatz.RankedElimination
 import Collatz.PrincipiaShadow
 import Collatz.Certified
 import Collatz.PrincipiaAdjacent
