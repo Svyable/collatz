@@ -24,3 +24,30 @@ For the base B, D=25 and floor(B/196609)=101. No endpoint forward iterate up to 
 ## Status
 
 Lean candidate in Collatz/PrincipiaPaidGates.lean and independent Python replay in scripts/principia_paid_gates.py. CI certification and execution of committed replay pending. The underlying search and pointwise residual check ran in exact integer arithmetic. Next: certify the strict point against the upstream definitions, develop a reusable sparse-gate path checker, and search cofinal affine refinements of the joint survival condition.
+
+## Expanded graph and reusable certificate engine
+
+Search depth 18, maximum B=20,000,000: 27,198 sparse parents, 950,051
+distinct nodes, 12 orbit-only connections and 23 gate-dependent connections
+before insertion of the current gate. All 23 gate-dependent connections
+reject the existing forward, bank and full-horizon inverse acceptance tests
+and fail the Class11 index congruence. The depth counts edges added per arm,
+not the length of extracted routes. All route certificates use smaller
+sparse gates only; no circular proof dependency.
+
+Committed:
+- Collatz/PrincipiaPath.lean: executable meet/up/down checker, general
+  soundness, strict gate rank checks and adapter to PaidConnectivity.
+- Collatz/PrincipiaPathExamples.lean: all 23 certificates and decidable checks.
+- research/principia-paid-paths.json: 23 paths, 73 source-coordinate witnesses
+  (with repetitions across certificates), 123 compressed edges.
+- scripts/replay_principia_paths.py: independent replay against hash-pinned
+  upstream table, including exact finite inverse exclusion.
+
+After committing the JSON, a separate BigInt replay fetched that exact file,
+decoded the upstream rows and checked every source coordinate, survival
+prefix, gate orientation, rank inequality, orbit intersection, final
+endpoint and residual exclusion: 23/23 passed (73 witnesses, 123 edges).
+Python replay is committed but has not been independently run. Lean CI
+must pass before calling the new formal theorems certified. The point
+residual exclusions have not yet been integrated into upstream Lean.
