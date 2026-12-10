@@ -16,3 +16,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 research/kill-ledger-1-16-81/replay.py
+      - run: node research/kill-ledger-1-16-81/replay.mjs

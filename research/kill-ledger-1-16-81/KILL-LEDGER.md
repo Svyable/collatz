@@ -4,11 +4,10 @@ Built on PR #41 (`research/fresh-branch-inverse`, head `ac09c85`). No clock
 census is rerun: every entry below is a pinned counterexample, a uniform
 bound, or a congruence obstruction, with targeted exact replay only.
 
-*Numbering note.* The task intro labels its three tests `1, 16, 81`: pin the
-given input, kill a whole detour class, and test the Residual11 frontier.
-In the enumerated list the frontier test is items 71–80, while enumerated
-item 81 is an arithmetic off-by-one check. Both readings of `81` are covered
-below (§81-Residual and §81-arithmetic) so no claim rests on the numbering.
+*Numbering note.* Item 81 of the task is the Residual11 intersection test
+(the first entry of the 81–90 block). The short `E^jO^s` arithmetic audit at
+the end is an extra boundary check of the exact shortcut, not a second
+reading of item 81.
 
 ## Pinned vocabulary
 
@@ -62,7 +61,8 @@ Other pinned inputs do win through `p` (e.g. item 16's branch). Note the
 preimage of `p` exists, not freshness.
 
 **Verification:** written proof (finite orbit table) + exact arithmetic
-replay (`replay.py`, job 1). Not Lean.
+replay in two independent implementations (`replay.py` job 1, and the
+Node/BigInt forward-orbit walk in `replay.mjs`). Not Lean.
 
 ## Item 16 — the whole two-run family `E^jO^s` ruled out on one live branch
 
@@ -101,7 +101,8 @@ exact arithmetic replay of the `j_s` table and the 15-letter witness.
 Replay also runs the `s=6,7` least-`j` cases by *sequential* `E`/`O`
 simulation (each `O` legality-asserted at the moment of use) and checks
 equality with the closed form — an independent implementation of the
-endpoint, not the same formula twice.
+endpoint, not the same formula twice. `replay.mjs` repeats the least-`j`
+search with JavaScript BigInt and its own `O`-legality checks.
 The `239`/`167` progression itself is already Lean-certified in PR #41
 (`fixed_input_detour`); the new two-run exclusion is not Lean.
 
@@ -145,8 +146,8 @@ at `11eed2d` — `TriplingOneFamilySparseRequests.sparse_profile`
 `TriplingSparsePivotWallet.sparse_index` (`S c ⇒ c = B (c/144)`, with
 `B k = 10 + 144k`), plus `OneFamilyResidual.StepOn` requiring `S B`
 (source inspection at the pinned commit, re-verified for this ledger,
-not kernel re-audited here) + exact arithmetic replay of the residues.
-Not Lean.
+not kernel re-audited here) + exact arithmetic replay of the residues in
+both `replay.py` and `replay.mjs`. Not Lean.
 
 ## Item 81 (enumerated) — `E^jO^s` exponent off-by-one: three false formulas killed
 
@@ -185,7 +186,8 @@ searching `j` modulo `3^s` or `2·3^s`, or iterating `range(2·3^(s−1))` at
 
 **Verification:** written proof (shifted-coordinate induction) + exact
 replay: sequential-vs-closed-form agreement on the boundary set above
-and on `q=2429`, `s≤5` (`j=0`) and `s=6,7` (`j=162,648`). Not Lean.
+and on `q=2429`, `s≤5` (`j=0`) and `s=6,7` (`j=162,648`), in both
+`replay.py` and `replay.mjs`. Not Lean.
 
 ## Ledger summary
 
@@ -196,4 +198,5 @@ and on `q=2429`, `s≤5` (`j=0`) and `s=6,7` (`j=162,648`). Not Lean.
 | 81 (intro) | some PR #41 chart meets `S∩Residual11` | **false** | live `n≡3 (mod 4)` vs `S⇒n≡10 (mod 144)`; charts `≡139, 95 (mod 144)` | written (pinned upstream lemma) + replay |
 | 81 (enum.) | `m+1=(2^j q+1)/3^s`; period `3^s`/`2·3^s`; period formula at `s=0` | **false** | `q=2,j=0,s=1`: true `m=1`, false `m=0`; legal `j=0,2,4` (period 2); `s=0`: all `j` legal | written (shifted-coordinate induction) + replay |
 
-Replay: `python3 research/kill-ledger-1-16-81/replay.py`.
+Replay: `python3 research/kill-ledger-1-16-81/replay.py` and
+`node research/kill-ledger-1-16-81/replay.mjs`.
