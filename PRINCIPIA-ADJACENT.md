@@ -152,3 +152,55 @@ the obstruction to the sparse residual. Formal certification pending CI.
 Next target: show a rank-paid bridge that escapes the negative-shadow
 cylinders, or prove uniform termination of an adaptive transport with a
 well-founded rank. Merely increasing a fixed parity-depth is inadequate.
+
+## Cofinal sparse-shadow obstruction (2026-12-10)
+
+PR #16 passed CI and was squash-merged at 244ff069d51f961cff3fc74af77853cbce62cb13.
+[CI](https://github.com/Svyable/collatz/actions/runs/48492881058) printed
+standard axioms for the shadow lemma and obstruction theorems.
+
+The new result is stronger: the obstruction survives the actual sparse filter
+in the adjacent subfamily. At the pinned Principia source commit, decoded
+zero-based request rows 7869 and 4431 are respectively
+(sourceBase,sourceStride,parentBase,parentStride)
+(788527,497664,127741546,80621568) and
+(845871,497664,137031274,80621568).
+Both satisfy B=162*x+172. Put U=64^h, B=3584*U-406,
+j=7*(U-1)/9 and x=(1792*U-289)/81.
+For h=142+2187*t (row 7869) or h=241+2187*t (row 4431), t>=0,
+the parent is on the stated row with nonnegative integer cofactor:
+80621568=4096*19683, 64^2187=1 mod 19683, and B+406 is divisible
+by 4096. Direct base congruences hold for h=142 and h=241. Increasing
+h by 2187 preserves the parent congruence and positivity.
+
+Exact source trace:
+81*x+289=1792*U.
+For the first four steps, 81*T^i(x)+c_i=a_i*U, where
+(c_i,a_i)=(393,2688),(549,4032),(783,6048),(1134,9072).
+Their input parities are odd, odd, odd, odd. The fifth input is even,
+and T^5(x)=56*U-7. For any integer a>=1, the following exact block
+holds: 8*a-7 -> 12*a-10 -> 6*a-5 -> 9*a-7.
+At step 5, 56*U=7*2^(6*h+3). Therefore at least 2*h+1 whole
+blocks follow. Block starts grow by replacing a by 9*a/8 while the
+available binary precision lasts. The minimum within each block is
+at least half its starting shifted magnitude minus 7, hence >=
+28*U-7 > x (for these U). The first five steps likewise do not
+decrease below x. Since x<32*U, Nat.size x<=6*h+5. The prescribed
+prefix covers 6*h+8 steps. This proves survival at the exact
+binary-length horizon for every member of both exponent progressions.
+
+The existing shadow proof shows that for any N with N+13<=6*h,
+neither profile arm can meet the other at clocks <=N. Thus taking
+h=142+2187*N proves no uniform bounded forward-meeting cover even
+on S in this adjacent subfamily. The proof of S combines the row
+identity from the pinned upstream table with the survival and coordinate
+lemmas; the new local Lean theorem is explicitly a row-witness theorem,
+not a recompile of the entire upstream table.
+
+At the two base heights h=142 and 241 (864 and 1458 parent bits), both
+endpoint forward-wallet tests and both two-block inverse-bank tests
+reject in an exact-integer replay. Their k mod19683 are 16668 and 6822,
+so neither satisfies the Class11 index congruence. Full binary-horizon
+inverse search has NOT been exhausted, and Residual4/Residual11
+membership remains undetermined. No rank-paid escape found yet.
+New Lean formalization pending CI; no universal Collatz proof claimed.
