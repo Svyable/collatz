@@ -5,6 +5,7 @@ import Collatz.Certified
 import Collatz.PrincipiaAdjacent
 import Collatz.PrincipiaGateFree
 import Collatz.Scaleup.P1
+import Collatz.FixedPointTransport
 
 /-! Collatz as an exploded engine — certified partial identities, full conjecture open.
 
