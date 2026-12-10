@@ -1,6 +1,6 @@
 import Mathlib
 
-/-- The exploded engine: definitions and statement pins for the Collatz
+/-! The exploded engine: definitions and statement pins for the Collatz
 conjecture, decomposed by component (see ENGINE.md).
 
 Everything in this file is a DEFINITION or a statement PIN (a `Prop`-valued
