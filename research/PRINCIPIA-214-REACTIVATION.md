@@ -34,6 +34,18 @@ lake build +Collatz.Community.Ledger.OneFamilyNormalForm
 ```
 For each target use a fresh audit file importing that module and #check @CollatzConjecture.<module>.<theorem>, #print axioms CollatzConjecture.<module>.<theorem>. Allow only standard propext, Classical.choice, Quot.sound, reject sorryAx and every other axiom. The independent GitHub Actions matrix https://github.com/Svyable/collatz/actions/runs/48488172656 executes these steps from the exact source checkout, including the pinned manifest, and checks the named theorems. The full build and its dependency closure/axiom result were not yet observed at writing. Upstream PR #8 says its ordinary CI only builds collatz_conjecture_of_remainingLowClocks and its imports; do not substitute that CI status for these explicit targets.
 
+### Independent audit checkpoint (2026-12-10 UTC)
+
+Observed the target-specific logs of run [48488172656](https://github.com/Svyable/collatz/actions/runs/48488172656), not merely the upstream CI badge.
+
+| Target | Explicit build | Named theorem axiom output | Gate |
+|---|---|---|---|
+| [Profile214](https://github.com/Svyable/collatz/actions/runs/48488172656/job/148952167663) | Passed | propext, Classical.choice, Quot.sound | Automated parser failed on line breaks and universe suffixes |
+| [Adjacent](https://github.com/Svyable/collatz/actions/runs/48488172656/job/148952168004) | Passed | propext, Classical.choice, Quot.sound | Automated parser failed on universe suffixes |
+| [Residual11 StepOn](https://github.com/Svyable/collatz/actions/runs/48488172656/job/148952168223) | Failed | Not reached | Unverified; failure cause not established from available logs |
+
+The first two named theorems have independent kernel-build and standard-axiom evidence; the matrix itself did not pass. The branch already disables universe printing and strips whitespace and universe suffixes before applying the unchanged strict whitelist. Re-run the matrix at the new head. The third target requires an actual successful build and named transitive audit before using the equivalence as a certified reduction. Do not infer that a failed build refutes the mathematical statement.
+
 ## Adjacent bridge attack
 
 OneFamilyNormalForm.adjacent (at pinned upstream revision) reduces the gate at B=3178+4608j to P(4525+6561j) ↔ P(4526+6561j), **provided** Q holds at Bsmall=298+432j. Bsmall<B always. However the sparse rank is not numerical rank off S. Only if S(Bsmall) has been proved may the sparse below hypothesis immediately pay Q(Bsmall); otherwise a separate argument must establish it. No rank import or automatic smaller-number inference.
