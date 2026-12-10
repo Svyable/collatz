@@ -170,11 +170,59 @@ theorem bridge_from_exit (r k u y d e t : ℕ) (hr : 2 ≤ r) (hu : 0 < u)
   change 0 < x ∧ x < 2^r*u-1
   exact ⟨hh.1, by omega⟩
 
+private theorem three_le_four_pow (a : ℕ) : (3:ℕ)^a ≤ 4^a := by
+  induction a with
+  | zero => decide
+  | succ a ih => rw [pow_succ,pow_succ]; omega
+
+private theorem exit_factor (a : ℕ) (ha : 1 ≤ a) : 4*3^a ≤ 3*4^a := by
+  obtain ⟨b,rfl⟩ : ∃ b, a=b+1 := ⟨a-1,by omega⟩
+  rw [pow_succ,pow_succ]
+  have h := three_le_four_pow b
+  omega
+
+/-- Apply the previously verified even-valuation collapse, then a compensated
+run. No assumption of uniform termination of recursive exits is used. -/
+theorem even_valuation_family (r a k u w d e : ℕ)
+    (hr : 2 ≤ r) (ha : 1 ≤ a) (hu : u%2=1) (hw : w%2=1)
+    (h : 3^(r-1)*u-1 = 4^a*w)
+    (hg : (2*(3^a*w)+1)+5 = 8^k*d)
+    (hs : 7*iter collatzT (3*k) (2*(3^a*w)+1) = 5+16^(r+k)*e) :
+    ∃ j : ℕ, 0 < collatzStep^[j] (2^r*u-1) ∧
+      collatzStep^[j] (2^r*u-1) < 2^r*u-1 := by
+  have hp : (2:ℕ)^(2*a) = 4^a := by rw [pow_mul]; norm_num
+  have h' : 3^(r-1)*u-1 = 2^(2*a)*w := by rw [hp]; exact h
+  have hy := recursion_step (s := r) (u' := u) (gm := 2*a) (B := w)
+    hr hu (by omega) (by omega) hw h'
+  have he : (2*a-2)/2+1 = a := by omega
+  rw [he] at hy
+  have hbase : 3^(r-1)*u = 4^a*w+1 := by
+    have hh := witness_pos (s := r) (u' := u) (gm := 2*a) (B := w) (by omega) h'
+    rw [hp] at hh
+    exact hh
+  have hpow : (3:ℕ)^r = 3*3^(r-1) := by
+    calc
+      _ = 3^((r-1)+1) := by rw [show r-1+1 = r by omega]
+      _ = _ := pow_succ_eq 3 (r-1)
+  have h3 : 3^r*u = 3*(4^a*w+1) := by
+    rw [hpow, Nat.mul_assoc, hbase]
+  have hfactor : 4*(3^a*w) ≤ 3*(4^a*w) := by
+    calc
+      _ = (4*3^a)*w := by ring
+      _ ≤ (3*4^a)*w := Nat.mul_le_mul_right w (exit_factor a ha)
+      _ = _ := by ring
+  have hsize : 2*(2*(3^a*w)+1) ≤ 3^r*u := by rw [h3]; omega
+  obtain ⟨j,hj,hsmall⟩ := bridge_from_exit r k u (2*(3^a*w)+1) d e
+    (r+1+2*((2*a-2)/2)) hr (by omega) hy hsize hg hs
+  rw [iter_eq_engine] at hj hsmall
+  exact ⟨j,hj,hsmall⟩
+
 #print axioms grow_block
 #print axioms shrink_block
 #print axioms grow_run
 #print axioms shrink_run
 #print axioms compensated_run
 #print axioms bridge_from_exit
+#print axioms even_valuation_family
 
 end Collatz.OneHalvingDelayed
