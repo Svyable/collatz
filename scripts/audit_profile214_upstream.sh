@@ -5,6 +5,18 @@ expected=11eed2df36508618af4ec2a3df933af752e8d6d2
 [[ "$(git rev-parse HEAD)" == "$expected" ]]
 [[ -z "$(git status --porcelain --untracked-files=no)" ]]
 lake exe cache get
+# The seeded build cache is built from a nearby commit (ce35c04), and neither
+# audited module changed between it and the pinned commit — so their oleans
+# would come straight from the cache. Lake traces content hashes, so `touch`
+# would NOT force a rebuild: delete the two modules' build artifacts so the
+# exact reductions pinned here are elaborated fresh and the axiom audit reads
+# fresh oleans. Dependencies stay cached (same trust basis as the pinned
+# source checkout itself); any that differ from the cache rebuild from source.
+if [[ -d .lake/build ]]; then
+  for module in OneFamilyReduction OneFamilyStepBridge; do
+    find .lake/build -name "$module.*" -delete
+  done
+fi
 for module in OneFamilyReduction OneFamilyStepBridge; do
   lake build "+Collatz.Community.Ledger.$module"
 done
