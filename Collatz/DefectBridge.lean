@@ -139,7 +139,7 @@ private theorem mid_product {P : ℕ → Prop} (hp : Invariant P)
     ∀ c : ℕ, 0 < a → 0 < c → c % 2 = 1 → c % 3 = 0 →
       Mid P (a*c-1) := by
   induction a using Nat.strong_induction_on with
-  | h a ih =>
+  | _ a ih =>
     intro c ha hc hc2 hc3
     by_cases he : a % 2 = 0
     · let b := a/2
@@ -153,9 +153,8 @@ private theorem mid_product {P : ℕ → Prop} (hp : Invariant P)
       rw [hnext]
       exact ih b hba (3*c) hb (by omega) (by omega) (by omega)
     · have h2 : (a*c) % 2 = 1 := by
-        rw [Nat.mul_mod, show a % 2 = 1 by omega, hc2]
-        decide
-      have h3 : (a*c) % 3 = 0 := by rw [Nat.mul_mod, hc3]; simp
+        rw [Nat.mul_mod, show a % 2 = 1 by omega, hc2] <;> decide
+      have h3 : (a*c) % 3 = 0 := by rw [Nat.mul_mod, hc3] <;> simp
       exact odd_end hp hg (a*c) (Nat.mul_pos ha hc) h2 h3
 
 /-- No uniform bound on the odd-run length is assumed. -/
@@ -176,7 +175,7 @@ theorem all_of_bridge {P : ℕ → Prop} (hp : Invariant P) (h1 : P 1)
     ∀ n, 0 < n → P n := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | _ n ih =>
     intro hn
     by_cases hbase : n = 1
     · simpa only [hbase] using h1
@@ -247,7 +246,7 @@ theorem all_through_of_multiplication {P : ℕ → Prop} (hp : Invariant P)
     ∀ n, 0 < n → n ≤ N → P n := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | _ n ih =>
     intro hn hN
     by_cases hbase : n = 1
     · simpa only [hbase] using h1
