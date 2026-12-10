@@ -55,7 +55,7 @@ theorem grow_run (k y d : ℕ) (h : y+5 = 8^k*d) :
     iter collatzT (3*k) y + 5 = 9^k*d ∧
       2^k * iter collatzT (3*k) y ≤ 3^k*y := by
   induction k generalizing y d with
-  | zero => simp [iter] at h ⊢; exact h
+  | zero => simpa [iter] using h
   | succ k ih =>
     have he : y+5 = 8*(8^k*d) := by rw [h, pow_succ]; ring
     have hb := grow_block y (by omega)
@@ -84,7 +84,7 @@ theorem shrink_run (l y d : ℕ) (h : 7*y = 5+16^l*d) :
     7 * iter collatzT (4*l) y = 5+9^l*d ∧
       3^l * iter collatzT (4*l) y ≤ 2^l*y := by
   induction l generalizing y d with
-  | zero => simp [iter] at h ⊢; exact h
+  | zero => simpa [iter] using h
   | succ l ih =>
     have he : 7*y = 5+16*(16^l*d) := by rw [h,pow_succ]; ring
     have hm : y % 16 = 3 := by omega
@@ -190,7 +190,7 @@ theorem even_valuation_family (r a k u w d e : ℕ)
     (hs : 7*iter collatzT (3*k) (2*(3^a*w)+1) = 5+16^(r+k)*e) :
     ∃ j : ℕ, 0 < collatzStep^[j] (2^r*u-1) ∧
       collatzStep^[j] (2^r*u-1) < 2^r*u-1 := by
-  have hp : (2:ℕ)^(2*a) = 4^a := by rw [pow_mul]; norm_num
+  have hp : (2:ℕ)^(2*a) = 4^a := by rw [pow_mul] <;> norm_num
   have h' : 3^(r-1)*u-1 = 2^(2*a)*w := by rw [hp]; exact h
   have hy := recursion_step (s := r) (u' := u) (gm := 2*a) (B := w)
     hr hu (by omega) (by omega) hw h'
