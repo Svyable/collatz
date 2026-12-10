@@ -1,0 +1,7 @@
+'SparseUpperResidual.no_wallet_ancestor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseUpperResidual.no_upper_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseUpperResidual.upper_no_forward' does not depend on any axioms
+'SparseUpperResidual.arithmetic_pin' does not depend on any axioms
+'SparseUpperResidual.sparse_source_survives' does not depend on any axioms
+'SparseUpperResidual.first_parent_long_pay' does not depend on any axioms
+'SparseUpperResidual.lower_arm_paid_progression' depends on axioms: [propext, Quot.sound]
