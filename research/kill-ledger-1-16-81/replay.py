@@ -25,6 +25,25 @@ def O(x):
     return (2 * x - 1) // 3
 
 
+def seq_EjOs(q, j, s):
+    """Endpoint of E^j O^s applied sequentially, or None if any O is
+    illegal at the moment of application. Independent of the closed form."""
+    x = q * 2**j
+    for _ in range(s):
+        if x % 3 != 2:
+            return None
+        x = (2 * x - 1) // 3
+    return x
+
+
+def closed_EjOs(q, j, s):
+    """m from m+1 = 2^s (2^j q + 1) / 3^s when divisible, else None."""
+    num = (2**j * q + 1) * 2**s
+    if num % 3**s:
+        return None
+    return num // 3**s - 1
+
+
 def live_params(n):
     """(r, u) if n = 2^r u-1 is live (r>=2, u odd, 3^r u == 3 mod 4), else None."""
     v, r = n + 1, 0
@@ -92,6 +111,10 @@ for s in range(1, 8):
     assert (2**j * q + 1) * 2**s > n * 3**s, f"s={s} unexpectedly wins"
     if s in expected_m_small:
         assert (2**j * q + 1) * 2**s // 3**s - 1 == expected_m_small[s]
+# Sequential cross-check (independent of the closed form) for s=6,7 and s<=5.
+for s in range(1, 8):
+    j = expected_j[s]
+    assert seq_EjOs(q, j, s) == closed_EjOs(q, j, s) > n
 # s >= 8: legality forces m+1 >= 2^s >= 256 > 239 >= m+1 if m < n.
 assert 2**8 > n
 print("job16: E^jO^s loses for all s (j_s=0 s<=5; 162,648 at s=6,7; 2^s bound s>=8);"
@@ -109,6 +132,32 @@ assert 10 % 4 == 2 and 3 % 4 != 10 % 4
 # Every live source is 3 mod 4 because 4 | 2^r for r >= 2 (finite sanity;
 # the proof in the ledger is symbolic in r).
 assert all((2**r) % 4 == 0 for r in range(2, 65))
-print("job81: chart residues mod144 = 139, 95; live == 3 (mod 4) vs sparse == 2 (mod 4)")
+print("job81-residual: chart residues mod144 = 139, 95; live == 3 (mod 4) "
+      "vs sparse == 2 (mod 4)")
+
+# ---------------------------------------------------------------- job 81 (enumerated)
+# (a) Dropping the 2^s factor: smallest legal q=2, j=0, s=1 gives m=1, not 0.
+assert seq_EjOs(2, 0, 1) == 1 == closed_EjOs(2, 0, 1)
+assert (2**0 * 2 + 1) // 3 - 1 == 0  # the false formula's phantom m=0
+# (b) Period is 2*3^(s-1), not 3^s or 2*3^s: q=2, s=1 is legal exactly for even j.
+assert [j for j in range(6) if seq_EjOs(2, j, 1) is not None] == [0, 2, 4]
+assert [seq_EjOs(2, j, 1) for j in (0, 2, 4)] == [1, 5, 21]
+# (c) s=0 degenerate case: every j legal, endpoint 2^j q, least j=0; j=s=0 identity.
+assert [seq_EjOs(2, j, 0) for j in range(3)] == [2, 4, 8]
+assert seq_EjOs(7, 0, 0) == 7
+# j=0, s>=1 boundary: q=2, s=2 fails at the second O (x1=1, not 2 mod 3).
+assert seq_EjOs(2, 0, 2) is None and closed_EjOs(2, 0, 2) is None
+# 3 | q: no legal j at any s>=1 in the first period (checked s=1..3, q=3,6).
+for qq in (3, 6):
+    for s in (1, 2, 3):
+        assert all(seq_EjOs(qq, j, s) is None for j in range(2 * 3 ** (s - 1)))
+# Sequential == closed form on the full targeted boundary set (no census claim;
+# the ledger's proof is the shifted-coordinate induction).
+for qq in range(1, 13):
+    for j in range(5):
+        for s in range(4):
+            assert seq_EjOs(qq, j, s) == closed_EjOs(qq, j, s)
+print("job81-arithmetic: 2^s factor, period 2*3^(s-1), and s=0 case pinned "
+      "by q=2 witnesses; sequential==closed on boundary set")
 
 print("kill-ledger replay OK")
