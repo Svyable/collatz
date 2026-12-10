@@ -1,0 +1,60 @@
+name: Principia adjacent paid bridge
+on:
+  push:
+    branches: [research/principia-profile214-audit-11eed2df]
+    paths:
+      - 'research/principia/**'
+      - '.github/workflows/principia-adjacent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay-and-lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch exact upstream
+        run: |
+          set -euo pipefail
+          git init upstream
+          cd upstream
+          git remote add origin https://github.com/PrincipiaMathOrg/collatz-low-clocks.git
+          git fetch --depth=1 origin 11eed2df36508618af4ec2a3df933af752e8d6d2
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = 11eed2df36508618af4ec2a3df933af752e8d6d2
+      - name: Replay live residual and verify decoded request digest
+        run: node research/principia/replay-live-residual.cjs upstream/Collatz/Community/Ledger/TriplingMersenneSupport.lean
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.0.0/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build both upstream dependencies
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lake-manifest.json
+          lake build +Collatz.Community.Ledger.OneFamilyStepBridge +Collatz.Community.Ledger.OneFamilyNormalForm
+      - name: Build independent extension and audit final theorem
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          cp ../research/principia/AdjacentPaid.lean AdjacentPaid.lean
+          lake env lean AdjacentPaid.lean 2>&1 | tee /tmp/bridge-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path('/tmp/bridge-axioms.txt').read_text()
+          for name in ['adjacent_paid_step','off_residual12','collatz_iff_stepOn_residual12']:
+              full='CollatzConjecture.PP0008Adjacent.'+name
+              match=re.search(r"'" + re.escape(full) + r"' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])",log)
+              assert match, f'Missing audit {full}'
+              axioms={a.strip() for a in (match.group(2) or '').split(',') if a.strip()}
+              assert axioms <= {'propext','Classical.choice','Quot.sound'}, axioms
+              print('Transitive axiom audit passed:',full)
+          PY
