@@ -647,9 +647,7 @@ theorem witness_not_pruned_sparse : ¬ S' witnessB := by
   change r ∈ paperRequests.filter (fun r => !covered r) at mem
   obtain ⟨raw,keep⟩ := List.mem_filter.mp mem
   have hhit : hit r = true := by
-    unfold hit
-    rw [keep,live]
-    rfl
+    exact Bool.and_eq_true.mpr ⟨keep,live⟩
   rw [canonical_hit_false raw] at hhit
   contradiction
 
