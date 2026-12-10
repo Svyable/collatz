@@ -1,0 +1,27 @@
+name: Verify sharp one-halving compensation
+on:
+  pull_request:
+    paths:
+      - 'research/sharp-compensation/**'
+      - '.github/workflows/sharp-compensation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+          use-mathlib-cache: false
+      - name: Replay standalone certificates
+        run: |
+          set -o pipefail
+          cd research/sharp-compensation
+          { lean -DwarningAsError=true Compensation.lean && python3 replay.py; } | tee /tmp/compensation-check.log
+          diff -u lean-audit.txt /tmp/compensation-check.log
