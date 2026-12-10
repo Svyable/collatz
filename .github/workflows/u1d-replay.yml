@@ -1,0 +1,26 @@
+name: U1d exact family regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/u1d_unbounded_first_meeting.py'
+      - 'research/scaleup/U1D.md'
+      - '.github/workflows/u1d-replay.yml'
+  pull_request:
+    paths:
+      - 'scripts/u1d_unbounded_first_meeting.py'
+      - 'research/scaleup/U1D.md'
+      - '.github/workflows/u1d-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-bounded-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Exact arithmetic and orbit matching
+        run: python3 scripts/u1d_unbounded_first_meeting.py --self-test --k-max 24
