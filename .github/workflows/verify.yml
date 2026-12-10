@@ -32,6 +32,14 @@ jobs:
           from pathlib import Path
           log = Path('lean-build.log').read_text()
           required = {
+              'Collatz.OrbitGateQuotient.path_sound': set(),
+              'Collatz.OrbitGateQuotient.path_complete': set(),
+              'Collatz.OrbitGateQuotient.iff_projected_path': set(),
+              'Collatz.OrbitGateQuotient.first_crossing': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.OrbitGateQuotient.original_crossing': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.BasinGateQuotient.reach_iff_floor_path': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.BasinGateQuotient.rank_comparison_iff_floor_path': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.BasinGateQuotient.rank_gate_crossing': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.sound': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.complete': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.iff_all_labels': {'propext', 'Classical.choice', 'Quot.sound'},
