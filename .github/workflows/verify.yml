@@ -23,7 +23,30 @@ jobs:
       - name: Build
         run: |
           lake exe cache get
-          lake build
+          set -o pipefail
+          lake build 2>&1 | tee lean-build.log
+      - name: Standard axiom audit for certified partial theorems
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('lean-build.log').read_text()
+          required = {
+              'Collatz.gChainStatement_proved': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.odd_shortcut_bridge': {'propext', 'Quot.sound'},
+              'Collatz.even_exit_naive_bridge_obstruction': {'propext', 'Quot.sound'},
+          }
+          for name, allowed in required.items():
+              match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if match is None:
+                  raise SystemExit(f"Missing axiom report for {name}")
+              observed = {x.strip() for x in match.group(1).split(',') if x.strip()}
+              if not observed.issubset(allowed):
+                  raise SystemExit(f"Unexpected axioms for {name}: {observed - allowed}")
+              print(name, "axioms:", sorted(observed))
+          PY
+      - name: Bounded arithmetic regression (not a proof)
+        run: python3 scripts/svenbot_gap_probe.py --self-test
       - name: No-sorry gate
         run: |
           if grep -rn "sorry" --include="*.lean" --exclude-dir=.lake .; then

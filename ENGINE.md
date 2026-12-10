@@ -6,8 +6,10 @@ repo: a component is **certified** only when its Lean proof has exit 0, zero
 sorry, standard axioms only, and a certification trace on a PR. Everything
 else is marked exactly as it stands.
 
-**Current repo status: scaffold.** Definitions and statement pins live in
-`Collatz/Engine.lean`. No component is proved in this repo yet.
+**Current repo status: certified partial identities, conjecture open.**
+The core definitions and pins are in `Collatz/Engine.lean`. Independent
+formal proofs are in `Collatz/Certified.lean`. The central even-exit
+second-meeting, full cycle and divergence obligations are not discharged.
 
 ## Dependency graph
 
@@ -49,7 +51,7 @@ Source: PP-0008, `Svyable/postprint` PR #12
 |---|---|---|---|
 | Arbitrary-climb identity | `g ≥ 2`, `m = (n−1)/2`: `T^{r+2}(n) = T^{r+1}(m) = (3^r·u − 1)/4` | `6cce04ff` | Written + replayed (65,536 checks). **Lean certification in progress** |
 | Chain collapse | `g = 1`, `r ≥ 2`, `h = v₂(3^{r−1}u − 1)`, `3^{r−1}u − 1 = 2^h·w`: `T^{r+1+2j}(n) = 1 + 3^{j+1}·2^{h−1−2j}·w` | `723090fa` | Written + replayed (24,003 checks). **Lean certification in progress** |
-| G-chain compression | `G(x) = (9x+5)/8`, `G^ℓ(x)+5 = (9/8)^ℓ·(x+5)`, `ℓ = ⌊(v₂(x+5) − 1)/3⌋` | `723090fa` | Written + replayed (4,096 two-block checks). **Lean certification in progress** |
+| G-chain compression | `G(x) = (9x+5)/8`, `G^ℓ(x)+5 = (9/8)^ℓ·(x+5)` | `723090fa` (proposed) | **CERTIFIED**: exact `gChainStatement` in `Collatz/Certified.lean`; the purported maximal-chain-length formula is a separate, unproved claim |
 
 Net effect: the entire `g ≥ 2` class is eliminated as a possible *least*
 nonterminating origin, without requiring forward descent; the `g = 1` chains
@@ -68,6 +70,24 @@ The strategic advance is from individual residue elimination toward exact
 chain compression and symbolic exit coalescence. The remaining objective is
 to close the even-valuation exit, not to enumerate more already-covered
 profiles.
+
+### Certified local meeting/no-go lemmas
+
+- `Collatz.odd_shortcut_bridge` proves
+  `T³(4m+1)=T(m)` **for every odd `m`**, without assuming
+  convergence. This is the local bridge identity only, NOT the
+  full `oddMeetingStatement` pin involving `r,u,h,k`.
+- `Collatz.even_exit_naive_bridge_obstruction` proves
+  `T(m)<T³(2m+1)` **for every odd `m`**. The tempting substitution
+  `4m+1 → 2m+1` is therefore impossible for this *particular*
+  three-step target, though a later meeting could still exist.
+- All three proved theorems have a successful Lean 4.35.0-rc2
+  build and `#print axioms` audit showing only `propext`,
+  `Classical.choice`, and `Quot.sound` as applicable.
+  The source line of truth is the current CI run attached to the PR.
+- `scripts/svenbot_gap_probe.py` provides bounded arithmetic
+  falsification/regression and an **opt-in** local Svenbot proposal
+  stage. A model suggestion is never a proof or certificate.
 
 ## 4. Minimality
 
@@ -135,6 +155,7 @@ PP-0008 release is never touched.
 | Port | Source | Status |
 |---|---|---|
 | Core engine defs + statement pins | this scaffold | ✅ Landed (scaffold commit) |
+| G-chain identity, local odd bridge and even-exit naive no-go | `Collatz/Certified.lean` | ✅ Lean-certified partial theorems; exact G-chain pin discharged |
 | Arbitrary-climb coalescence identity | `6cce04ff` | ⏳ Awaiting certification trace |
 | Chain-collapse identity | `723090fa` | ⏳ Awaiting certification trace |
 | G-chain compression | `723090fa` | ⏳ Awaiting certification trace |
