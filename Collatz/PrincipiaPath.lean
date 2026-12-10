@@ -1,0 +1,93 @@
+import Collatz.Engine
+
+/-! A small certificate checker for rank-paid paths. Search is untrusted.
+A meet edge must check the two actual iterates. A gate edge must check
+its endpoint orientation and be funded by the supplied paid predicate.
+The soundness theorem never assumes that an unpaid comparison holds. -/
+
+namespace Collatz.PrincipiaPath
+
+def Q (P : ℕ → Prop) (c : ℕ) : Prop := P c ↔ P (9*c-1)
+
+inductive Edge where
+  | meet (target leftClock rightClock : ℕ)
+  | up (parent : ℕ)
+  | down (parent : ℕ)
+deriving Repr
+
+def Edge.dest : Edge → ℕ
+  | .meet y _ _ => y
+  | .up c => 9*c-1
+  | .down c => c
+
+def Edge.check (paid : ℕ → Bool) (x : ℕ) : Edge → Bool
+  | .meet y i j => decide (collatzStep^[i] x = collatzStep^[j] y)
+  | .up c => decide (x=c) && paid c
+  | .down c => decide (x=9*c-1) && paid c
+
+def checkPath (paid : ℕ → Bool) : ℕ → List Edge → ℕ → Bool
+  | x, [], y => decide (x=y)
+  | x, e::es, y => e.check paid x && checkPath paid e.dest es y
+
+private theorem label {P : ℕ → Prop} (hp : ∀ n, P n ↔ P (collatzStep n))
+    (i x : ℕ) : P x ↔ P (collatzStep^[i] x) := by
+  induction i generalizing x with
+  | zero => rfl
+  | succ i ih =>
+    rw [Function.iterate_succ_apply]
+    exact (hp x).trans (ih _)
+
+theorem edge_sound {P : ℕ → Prop} (hp : ∀ n, P n ↔ P (collatzStep n))
+    {paid : ℕ → Bool} (fund : ∀ c, paid c = true → Q P c)
+    {x : ℕ} {e : Edge} (ok : e.check paid x = true) : P x ↔ P e.dest := by
+  cases e with
+  | meet y i j =>
+    have h : collatzStep^[i] x = collatzStep^[j] y := by
+      simpa [Edge.check] using ok
+    change P x ↔ P y
+    have hx := label hp i x
+    rw [h] at hx
+    exact hx.trans (label hp j y).symm
+  | up c =>
+    simp only [Edge.check, Bool.and_eq_true, decide_eq_true_eq] at ok
+    change P x ↔ P (9*c-1)
+    rw [ok.1]
+    exact fund c ok.2
+  | down c =>
+    simp only [Edge.check, Bool.and_eq_true, decide_eq_true_eq] at ok
+    change P x ↔ P c
+    rw [ok.1]
+    exact (fund c ok.2).symm
+
+theorem path_sound {P : ℕ → Prop} (hp : ∀ n, P n ↔ P (collatzStep n))
+    {paid : ℕ → Bool} (fund : ∀ c, paid c = true → Q P c)
+    (es : List Edge) {x y : ℕ} (ok : checkPath paid x es y = true) : P x ↔ P y := by
+  induction es generalizing x with
+  | nil =>
+    have eq : x=y := by simpa [checkPath] using ok
+    rw [eq]
+  | cons e es ih =>
+    simp only [checkPath, Bool.and_eq_true] at ok
+    exact (edge_sound hp fund ok.1).trans (ih ok.2)
+
+/-- A certificate may use exactly the supplied lower sparse gates. -/
+theorem paid_path {P S : ℕ → Prop} (hp : ∀ n, P n ↔ P (collatzStep n))
+    (B : ℕ) (gates : List ℕ) (es : List Edge)
+    (eligible : ∀ c ∈ gates, 0<c ∧ c<B ∧ S c)
+    (below : ∀ c, 0<c → S c → c<B → Q P c)
+    (ok : checkPath (fun c => decide (c ∈ gates)) B es (9*B-1) = true) :
+    Q P B := by
+  apply path_sound hp ?_ es ok
+  intro c hc
+  have mem : c ∈ gates := of_decide_eq_true hc
+  obtain ⟨pos,lt,hit⟩ := eligible c mem
+  exact below c pos hit lt
+
+/-- Explicit source-coordinate witness, independent of upstream data loading. -/
+def survives (x : ℕ) : Prop :=
+  ∀ i ≤ Nat.size x, x ≤ collatzStep^[i] x
+
+end Collatz.PrincipiaPath
+
+#print axioms Collatz.PrincipiaPath.path_sound
+#print axioms Collatz.PrincipiaPath.paid_path
