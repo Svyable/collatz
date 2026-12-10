@@ -1,0 +1,35 @@
+name: Backward M1 contingency replay (computational evidence)
+on:
+  pull_request:
+    paths:
+      - scripts/backward_m1_contingency.py
+      - scripts/principia_gate_free.py
+      - research/backward-m1-survivors.tsv
+      - research/backward-m1-contingency-results.*
+      - .github/workflows/backward-m1-contingency.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch pinned upstream ray table (read-only)
+        run: |
+          curl -sL -o /tmp/TriplingMersenneSupport.lean \
+            https://raw.githubusercontent.com/PrincipiaMathOrg/collatz-low-clocks/11eed2df36508618af4ec2a3df933af752e8d6d2/Collatz/Community/Ledger/TriplingMersenneSupport.lean
+      - name: Replay contingency test (all 222 survivors)
+        run: python3 scripts/backward_m1_contingency.py /tmp/TriplingMersenneSupport.lean
+      - name: Committed results must match the fresh replay
+        run: |
+          git diff --exit-code -- \
+            research/backward-m1-contingency-results.tsv \
+            research/backward-m1-contingency-results.md
+# This is a computational-evidence replay, not a Lean proof: it re-verifies
+# the survivor list by exact recomputation and re-runs the BlockingSource /
+# request-frontier contingency test at all 222 survivors.  It exits nonzero
+# on any mismatch.  No Lean files are added by this change.
