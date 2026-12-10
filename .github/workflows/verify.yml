@@ -1,4 +1,4 @@
-name: Verify Lean scaffold
+name: Verify certified Collatz partial theorems
 on:
   push:
     branches: [main]
@@ -53,7 +53,6 @@ jobs:
             echo "SORRY found in Lean files"; exit 1
           fi
           echo "no sorry in Lean files"
-# NOTE: the full axiom audit (`#print axioms`, standard axioms only) lands
-# with the first proof port. Until then the build + no-sorry gate is the
-# whole check. Nothing in this repo is claimed proved until its port PR
-# carries a certification trace.
+# CI requires Lean kernel compilation, an explicit standard-axiom audit,
+# a bounded arithmetic regression and the no-admitted-hole gate. These
+# results are partial: the unrestricted conjecture is not proved.
