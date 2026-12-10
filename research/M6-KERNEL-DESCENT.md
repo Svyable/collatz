@@ -1,0 +1,7 @@
+# M6 — kernel descent certificate port
+
+Source: [PR #22, exact table](https://github.com/Svyable/collatz/blob/ecca12b91358c2df7407d1c8574cfad8814dc304/research/backward-m6-certificates.tsv). Independent exact BigInt replay on 2026-12-10 verified all 222 unique rows: B=3178+4608j, both shortcut iterates, positivity, and 196609*u <= B on each arm. Maximum listed clock: 213. No sparse membership or Residual11 membership checked in this replay.
+
+The local theorem candidate `comparison_of_valid` proves a precise transfer rule: for any shortcut-invariant predicate P, if every positive x with 196609*x <= B already satisfies P(x) iff P(1), two finite descent witnesses from B and 9B-1 suffice for P(B) iff P(9B-1). The 222 closed arithmetic certificate candidates use kernel `decide`, not a trusted external computation. A dedicated CI job compiles this isolated module and checks the generic theorem and all 222 transitive axiom reports. This avoids editing the root import or common workflow while other PRs are in flight.
+
+**Status: candidate Lean proofs until exact CI and axiom replay pass.** The conditional theorem is not upstream StepOn, and the 222 rows are not a certified exhaustive cover of any sparse residual. No uniform descent bound and no universal Collatz claim. Next: adapt the generic payment premise to the independently compiled upstream Below/labels lemma, and separately certify admission and the coverage boundary. Source rows may be reproduced from PR #22; no claim of independently reproducing that PR's survivor enumeration.
