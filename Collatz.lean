@@ -1,5 +1,6 @@
 import Collatz.Engine
 import Collatz.PrincipiaPaidGates
+import Collatz.PrincipiaPathExamples
 import Collatz.PaidConnectivity
 import Collatz.PrincipiaShadow
 import Collatz.Certified
