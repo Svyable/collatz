@@ -1,0 +1,57 @@
+name: Clock gate bridge kernel audit
+on:
+  pull_request:
+    paths:
+      - 'Collatz/ClockGateBridge.lean'
+      - 'Collatz/PaidConnectivity.lean'
+      - 'Collatz/PrincipiaShadow.lean'
+      - 'Collatz/Engine.lean'
+      - '.github/workflows/clock-gate-bridge.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Collatz/ClockGateBridge.lean'
+      - 'Collatz/PaidConnectivity.lean'
+      - 'Collatz/PrincipiaShadow.lean'
+      - 'Collatz/Engine.lean'
+      - '.github/workflows/clock-gate-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clock-gate-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - run: lake exe cache get
+      - run: lake build Collatz.PaidConnectivity Collatz.PrincipiaShadow
+      - name: Check exact module and transitive axioms
+        run: |
+          set -o pipefail
+          lake env lean -DwarningAsError=true Collatz/ClockGateBridge.lean 2>&1 | tee clock-gate.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          src = Path('Collatz/ClockGateBridge.lean').read_text()
+          assert not re.search(r'\b(?:sorry|admit|axiom)\b', src)
+          log = Path('clock-gate.log').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for short in ('meet_add', 'reach_iff_clock', 'first_gate_or_meet',
+                        'rank_first_gate', 'adjacent_shadow_forces_gate'):
+              name = 'Collatz.ClockGateBridge.' + short
+              m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+              elif "'" + name + "' does not depend on any axioms" in log:
+                  actual = set()
+              else:
+                  raise SystemExit('Missing axiom report: ' + name)
+              assert actual <= allowed, (name, actual)
+              print(name, sorted(actual))
+          PY
