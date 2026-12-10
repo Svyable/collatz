@@ -1,5 +1,6 @@
 import Collatz.Engine
 import Collatz.Certified
+import Collatz.PrincipiaAdjacent
 
 /-! Collatz as an exploded engine — scaffold only.
 
