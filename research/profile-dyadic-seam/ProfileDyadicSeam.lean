@@ -108,6 +108,9 @@ affine source, not by sampling finitely many members of that ray.
 -/
 namespace Collatz.ProfileDyadicSeam
 
+set_option maxRecDepth 16000
+set_option maxHeartbeats 4000000
+
 structure DropRow where
   rowIndex : ℕ
   source0 : ℕ
