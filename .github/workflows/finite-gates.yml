@@ -1,0 +1,44 @@
+name: Verify finite gate trap duality
+on:
+  pull_request:
+    paths: ['Collatz/FiniteGate.lean', 'lean-toolchain', '.github/workflows/finite-gates.yml']
+  push:
+    branches: [main]
+    paths: ['Collatz/FiniteGate.lean', 'lean-toolchain', '.github/workflows/finite-gates.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Standalone kernel replay
+        run: |
+          set -o pipefail
+          lean -DautoImplicit=false -DrelaxedAutoImplicit=false Collatz/FiniteGate.lean 2>&1 | tee finite-gates.log
+          ! grep -n 'sorry' Collatz/FiniteGate.lean
+      - name: Audit all declarations
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('finite-gates.log').read_text()
+          for short in ['sound','disjoint','unproved_trap','not_proved_iff_trap','all_proved_iff_no_trap','label_transport','self_loop_unproved','self_loop_with_exit']:
+              name = 'Collatz.FiniteGate.' + short
+              match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if match:
+                  axioms = {a.strip() for a in match.group(1).split(',') if a.strip()}
+              elif re.search(re.escape("'" + name + "'") + r" does not depend on any axioms", log):
+                  axioms = set()
+              else:
+                  raise SystemExit('Missing axiom report: ' + name)
+              assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, axioms)
+              print(name, sorted(axioms))
+          PY
