@@ -7,6 +7,7 @@ import Collatz.Certified
 import Collatz.PrincipiaAdjacent
 import Collatz.PrincipiaGateFree
 import Collatz.Scaleup.P1
+import Collatz.DeepSeam
 
 /-! Collatz as an exploded engine — certified partial identities, full conjecture open.
 
