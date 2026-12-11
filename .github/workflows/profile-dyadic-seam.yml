@@ -50,3 +50,33 @@ jobs:
                   assert title + ' does not depend on any axioms' in log, title
               print(title, 'verified')
           PY
+      - name: Check exhaustive ray linkage against pinned Lean definitions
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          src=research/profile-dyadic-seam
+          pin=pinned-principia/Collatz
+          python3 "$src/generate_link.py" \
+            "$pin/Community/Ledger/TriplingMersenneSupport.lean" \
+            "$pin/Community/Ledger/TriplingOneFamilySparseRequests.lean" \
+            "$pin/Ledger/MixedResiduesMore.lean" "$work"
+          cp "$src/"{ProfileDyadicSeam,LinkCore,LinkAssembly}.lean "$work"
+          export LEAN_PATH="$(lake env printenv LEAN_PATH):$work"
+          cd "$work"
+          for f in ProfileDyadicSeam PinnedSparse PinnedTable LinkCore LinkAssembly; do
+            lean -DwarningAsError=true -o "$f.olean" "$f.lean"
+          done
+          printf '%s\n' SeamBatch*.lean | xargs -P2 -n1 sh -c \
+            'lean -DwarningAsError=true -o "${0%.lean}.olean" "$0"'
+          lean -DwarningAsError=true SeamCertificate.lean 2>&1 | tee link.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path("link.log").read_text()
+          m = re.search(r"'pinned_exclusion' depends on axioms: \[([^\]]*)\]", log)
+          if m:
+              assert {a.strip() for a in m[1].split(",")} <= {"propext", "Classical.choice", "Quot.sound"}
+          else:
+              assert "'pinned_exclusion' does not depend on any axioms" in log
+          print("pinned_exclusion: exhaustive table linkage verified")
+          PY
