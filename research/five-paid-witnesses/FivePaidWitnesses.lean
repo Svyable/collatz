@@ -48,7 +48,9 @@ theorem Row.toPaidPath {b c : ℕ} {S : ℕ → Prop} [DecidablePred S]
   have hpay : Paid profile (rankOf S) b c (9 * c - 1) := by
     refine ⟨row.anchorPos, row.anchorProfile, ?_, rfl⟩
     have hr := self_le_rankOf (S := S) b
-    have hrc : rankOf S c = c := if_pos hc
+    have hrc : rankOf S c = c := by
+      unfold rankOf
+      split <;> simp_all
     rw [hrc]
     exact row.anchorLt.trans_le hr
   exact Reach.trans (meetPath row.left)
