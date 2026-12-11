@@ -82,58 +82,60 @@ theorem stepon_dischargedFin :
   intro P hp B _hB _hS hD below
   unfold Collatz.StepOnGlue.DischargedFin
     Collatz.StepOnGlue.Paid47 Collatz.StepOnGlue.GateFree2 at hD
-  simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil,
-    or_false] at hD
-  rcases hD with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact PaidCerts.q_paid_j21285 hp below
-  · exact PaidCerts.q_paid_j24069 hp below
-  · exact PaidCerts.q_paid_j29061 hp below
-  · exact PaidCerts.q_paid_j6648 hp below
-  · exact PaidCerts.q_paid_j60792 hp below
-  · exact PaidCerts.q_paid_j47529 hp below
-  · exact PaidCerts.q_paid_j50752 hp below
-  · exact PaidCerts.q_paid_j78400 hp below
-  · exact PaidCerts.q_paid_j3393 hp below
-  · exact PaidCerts.q_paid_j8577 hp below
-  · exact PaidCerts.q_paid_j31681 hp below
-  · exact PaidCerts.q_paid_j32769 hp below
-  · exact PaidCerts.q_paid_j33921 hp below
-  · exact PaidCerts.q_paid_j54273 hp below
-  · exact PaidCerts.q_paid_j65025 hp below
-  · exact PaidCerts.q_paid_j75009 hp below
-  · exact PaidCerts.q_paid_j83073 hp below
-  · exact PaidCerts.q_paid_j93889 hp below
-  · exact PaidCerts.q_paid_j101889 hp below
-  · exact PaidCerts.q_paid_j109441 hp below
-  · exact PaidCerts.q_paid_j2800 hp below
-  · exact PaidCerts.q_paid_j23536 hp below
-  · exact PaidCerts.q_paid_j26096 hp below
-  · exact PaidCerts.q_paid_j26992 hp below
-  · exact PaidCerts.q_paid_j58096 hp below
-  · exact PaidCerts.q_paid_j92656 hp below
-  · exact PaidCerts.q_paid_j106992 hp below
-  · exact PaidCerts.q_paid_j120304 hp below
-  · exact PaidCerts.q_paid_j217072 hp below
-  · exact PaidCerts.q_paid_j220528 hp below
-  · exact PaidCerts.q_paid_j26128 hp below
-  · exact PaidCerts.q_paid_j67600 hp below
-  · exact PaidCerts.q_paid_j155664 hp below
-  · exact PaidCerts.q_paid_j233488 hp below
-  · exact PaidCerts.q_paid_j261136 hp below
-  · exact PaidCerts.q_paid_j288784 hp below
-  · exact PaidCerts.q_paid_j344080 hp below
-  · exact PaidCerts.q_paid_j399376 hp below
-  · exact PaidCerts.q_paid_j21750 hp below
-  · exact PaidCerts.q_paid_j57846 hp below
-  · exact PaidCerts.q_paid_j218358 hp below
-  · exact PaidCerts.q_paid_j261366 hp below
-  · exact PaidCerts.q_paid_j310518 hp below
-  · exact PaidCerts.q_paid_j35569 hp below
-  · exact PaidCerts.q_paid_j208881 hp below
-  · exact PaidCerts.q_paid_j383473 hp below
-  · exact PaidCerts.q_paid_j421105 hp below
-  · exact PaidCerts.q_gatefree_g17587 hp below
-  · exact PaidCerts.q_gatefree_g24391 hp below
+  rcases hD with hD | hD
+  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hD
+    rcases hD with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact PaidCerts.q_paid_j21285 hp below
+    · exact PaidCerts.q_paid_j24069 hp below
+    · exact PaidCerts.q_paid_j29061 hp below
+    · exact PaidCerts.q_paid_j6648 hp below
+    · exact PaidCerts.q_paid_j60792 hp below
+    · exact PaidCerts.q_paid_j47529 hp below
+    · exact PaidCerts.q_paid_j50752 hp below
+    · exact PaidCerts.q_paid_j78400 hp below
+    · exact PaidCerts.q_paid_j3393 hp below
+    · exact PaidCerts.q_paid_j8577 hp below
+    · exact PaidCerts.q_paid_j31681 hp below
+    · exact PaidCerts.q_paid_j32769 hp below
+    · exact PaidCerts.q_paid_j33921 hp below
+    · exact PaidCerts.q_paid_j54273 hp below
+    · exact PaidCerts.q_paid_j65025 hp below
+    · exact PaidCerts.q_paid_j75009 hp below
+    · exact PaidCerts.q_paid_j83073 hp below
+    · exact PaidCerts.q_paid_j93889 hp below
+    · exact PaidCerts.q_paid_j101889 hp below
+    · exact PaidCerts.q_paid_j109441 hp below
+    · exact PaidCerts.q_paid_j2800 hp below
+    · exact PaidCerts.q_paid_j23536 hp below
+    · exact PaidCerts.q_paid_j26096 hp below
+    · exact PaidCerts.q_paid_j26992 hp below
+    · exact PaidCerts.q_paid_j58096 hp below
+    · exact PaidCerts.q_paid_j92656 hp below
+    · exact PaidCerts.q_paid_j106992 hp below
+    · exact PaidCerts.q_paid_j120304 hp below
+    · exact PaidCerts.q_paid_j217072 hp below
+    · exact PaidCerts.q_paid_j220528 hp below
+    · exact PaidCerts.q_paid_j26128 hp below
+    · exact PaidCerts.q_paid_j67600 hp below
+    · exact PaidCerts.q_paid_j155664 hp below
+    · exact PaidCerts.q_paid_j233488 hp below
+    · exact PaidCerts.q_paid_j261136 hp below
+    · exact PaidCerts.q_paid_j288784 hp below
+    · exact PaidCerts.q_paid_j344080 hp below
+    · exact PaidCerts.q_paid_j399376 hp below
+    · exact PaidCerts.q_paid_j21750 hp below
+    · exact PaidCerts.q_paid_j57846 hp below
+    · exact PaidCerts.q_paid_j218358 hp below
+    · exact PaidCerts.q_paid_j261366 hp below
+    · exact PaidCerts.q_paid_j310518 hp below
+    · exact PaidCerts.q_paid_j35569 hp below
+    · exact PaidCerts.q_paid_j208881 hp below
+    · exact PaidCerts.q_paid_j383473 hp below
+    · exact PaidCerts.q_paid_j421105 hp below
+  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hD
+    rcases hD with rfl | rfl
+    · exact PaidCerts.q_gatefree_g17587 hp below
+    · exact PaidCerts.q_gatefree_g24391 hp below
 
 end PaidCerts
 
