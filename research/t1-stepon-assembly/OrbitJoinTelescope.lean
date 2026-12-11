@@ -53,18 +53,21 @@ def stackOffset : List Int → Int
 
 /-- List telescope: a stack's total offset depends only on its
 endpoint valuations. -/
-theorem stackOffset_telescope :
-    ∀ (e : Int) (rest : List Int),
-      stackOffset (e :: rest) =
-        (match rest.getLast? with | some l => l | none => e) - e
-  | _, [] => by simp [stackOffset]
-  | e, [f] => by simp [stackOffset, clockOffset]
-  | e, f :: g :: rest => by
-      have ih := stackOffset_telescope f (g :: rest)
-      simp only [stackOffset, clockOffset]
-      rw [ih]
-      simp [List.getLast?_cons_cons]
-      omega
+theorem stackOffset_telescope (e : Int) (rest : List Int) :
+    stackOffset (e :: rest) = (rest.getLast?.getD e) - e := by
+  induction rest generalizing e with
+  | nil => simp [stackOffset]
+  | cons f rest ih =>
+      cases rest with
+      | nil => simp [stackOffset, clockOffset]
+      | cons g rest =>
+          have ihf := ih (e := f)
+          show clockOffset e f + stackOffset (f :: g :: rest) = _
+          rw [ihf]
+          have hlast : (f :: g :: rest).getLast? = (g :: rest).getLast? := rfl
+          rw [hlast]
+          unfold clockOffset
+          omega
 
 /-- No net asynchrony from pure orbit joins: any stack returning to
 its starting stride valuation has total clock offset zero,
@@ -84,8 +87,8 @@ def pathRank : List Nat → Nat
 not raise the minimax cost. -/
 theorem pathRank_cons_le {r : Nat} {rest : List Nat}
     (h : r ≤ pathRank rest) :
-    pathRank (r :: rest) = pathRank rest := by
-  unfold pathRank; omega
+    pathRank (r :: rest) = pathRank rest :=
+  max_eq_right h
 
 /-- The minimax cost bounds every anchor rank on the path. -/
 theorem le_pathRank {r : Nat} {rest : List Nat} (h : r ∈ rest) :
@@ -95,8 +98,8 @@ theorem le_pathRank {r : Nat} {rest : List Nat} (h : r ∈ rest) :
   | cons a t ih =>
       unfold pathRank
       rcases List.mem_cons.mp h with rfl | h
-      · omega
-      · have := ih h; omega
+      · exact Nat.le_max_left _ _
+      · exact Nat.le_trans (ih h) (Nat.le_max_right _ _)
 
 end OrbitJoin
 
