@@ -16,6 +16,7 @@ The conjecture is decomposed into its engine components in `Collatz/Engine.lean`
 exact adapters to `collatzStep`. These do not prove uniform F termination.
 The Principia modules certify partial affine identities only. They do not
 import a universal Collatz proof or certify the upstream sparse reduction.
+import Collatz.DeepSeam
 See ENGINE.md for the proof boundary and remaining obligations. -/
 
 /-- Scaffold marker: the first real content lands with the first certified port. -/
