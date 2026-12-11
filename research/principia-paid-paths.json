@@ -1,0 +1,1421 @@
+{
+  "source_commit": "11eed2df36508618af4ec2a3df933af752e8d6d2",
+  "source_digest": "43684ded9aca61364c806e8d2e063adb014675841b922bb61547d91ecd30a1e5",
+  "search": {
+    "max_parent": 20000000,
+    "forward_depth": 18,
+    "nodes": 950051,
+    "total": 27198,
+    "plain": 12,
+    "gated": 23,
+    "strict": 23
+  },
+  "certificates": [
+    {
+      "parent": 1643338,
+      "gates": [
+        1316170
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 1316170,
+          "left": 17,
+          "right": 4,
+          "meeting": 246782
+        },
+        {
+          "kind": "up",
+          "parent": 1316170
+        },
+        {
+          "kind": "meet",
+          "target": 14790041,
+          "left": 13,
+          "right": 26,
+          "meeting": 117125
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 1643338,
+          "row": 3,
+          "cofactor": 4,
+          "source": 77031
+        },
+        {
+          "parent": 1316170,
+          "row": 1,
+          "cofactor": 16,
+          "source": 123391
+        }
+      ]
+    },
+    {
+      "parent": 2376586,
+      "gates": [
+        1306,
+        59482
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 1306,
+          "left": 44,
+          "right": 14,
+          "meeting": 20
+        },
+        {
+          "kind": "up",
+          "parent": 1306
+        },
+        {
+          "kind": "meet",
+          "target": 59482,
+          "left": 18,
+          "right": 14,
+          "meeting": 2648
+        },
+        {
+          "kind": "up",
+          "parent": 59482
+        },
+        {
+          "kind": "meet",
+          "target": 21389273,
+          "left": 0,
+          "right": 18,
+          "meeting": 535337
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 2376586,
+          "row": 38,
+          "cofactor": 3,
+          "source": 167103
+        },
+        {
+          "parent": 1306,
+          "row": 0,
+          "cofactor": 8,
+          "source": 5223
+        },
+        {
+          "parent": 59482,
+          "row": 0,
+          "cofactor": 412,
+          "source": 237927
+        }
+      ]
+    },
+    {
+      "parent": 2823706,
+      "gates": [
+        7354,
+        52714,
+        65818,
+        1306,
+        1908154
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 66185,
+          "left": 28,
+          "right": 21,
+          "meeting": 5591
+        },
+        {
+          "kind": "down",
+          "parent": 7354
+        },
+        {
+          "kind": "meet",
+          "target": 52714,
+          "left": 14,
+          "right": 20,
+          "meeting": 110
+        },
+        {
+          "kind": "up",
+          "parent": 52714
+        },
+        {
+          "kind": "meet",
+          "target": 592361,
+          "left": 3,
+          "right": 16,
+          "meeting": 533729
+        },
+        {
+          "kind": "down",
+          "parent": 65818
+        },
+        {
+          "kind": "meet",
+          "target": 1306,
+          "left": 16,
+          "right": 4,
+          "meeting": 245
+        },
+        {
+          "kind": "up",
+          "parent": 1306
+        },
+        {
+          "kind": "meet",
+          "target": 1908154,
+          "left": 25,
+          "right": 26,
+          "meeting": 560
+        },
+        {
+          "kind": "up",
+          "parent": 1908154
+        },
+        {
+          "kind": "meet",
+          "target": 25413353,
+          "left": 0,
+          "right": 18,
+          "meeting": 17173385
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 2823706,
+          "row": 0,
+          "cofactor": 19608,
+          "source": 11294823
+        },
+        {
+          "parent": 7354,
+          "row": 0,
+          "cofactor": 50,
+          "source": 29415
+        },
+        {
+          "parent": 52714,
+          "row": 0,
+          "cofactor": 365,
+          "source": 210855
+        },
+        {
+          "parent": 65818,
+          "row": 0,
+          "cofactor": 456,
+          "source": 263271
+        },
+        {
+          "parent": 1306,
+          "row": 0,
+          "cofactor": 8,
+          "source": 5223
+        },
+        {
+          "parent": 1908154,
+          "row": 0,
+          "cofactor": 13250,
+          "source": 7632615
+        }
+      ]
+    },
+    {
+      "parent": 4379194,
+      "gates": [
+        3117610
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 3117610,
+          "left": 18,
+          "right": 8,
+          "meeting": 109604
+        },
+        {
+          "kind": "up",
+          "parent": 3117610
+        },
+        {
+          "kind": "meet",
+          "target": 39412745,
+          "left": 0,
+          "right": 10,
+          "meeting": 28058489
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 4379194,
+          "row": 0,
+          "cofactor": 30410,
+          "source": 17516775
+        },
+        {
+          "parent": 3117610,
+          "row": 10141,
+          "cofactor": 0,
+          "source": 584551
+        }
+      ]
+    },
+    {
+      "parent": 7555546,
+      "gates": [
+        159562,
+        3610,
+        2795194
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 159562,
+          "left": 27,
+          "right": 4,
+          "meeting": 29918
+        },
+        {
+          "kind": "up",
+          "parent": 159562
+        },
+        {
+          "kind": "meet",
+          "target": 32489,
+          "left": 44,
+          "right": 37,
+          "meeting": 11
+        },
+        {
+          "kind": "down",
+          "parent": 3610
+        },
+        {
+          "kind": "meet",
+          "target": 2795194,
+          "left": 17,
+          "right": 25,
+          "meeting": 1640
+        },
+        {
+          "kind": "up",
+          "parent": 2795194
+        },
+        {
+          "kind": "meet",
+          "target": 67999913,
+          "left": 16,
+          "right": 0,
+          "meeting": 67999913
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 7555546,
+          "row": 0,
+          "cofactor": 52468,
+          "source": 30222183
+        },
+        {
+          "parent": 159562,
+          "row": 8,
+          "cofactor": 0,
+          "source": 14959
+        },
+        {
+          "parent": 3610,
+          "row": 0,
+          "cofactor": 24,
+          "source": 14439
+        },
+        {
+          "parent": 2795194,
+          "row": 0,
+          "cofactor": 19410,
+          "source": 11180775
+        }
+      ]
+    },
+    {
+      "parent": 8453530,
+      "gates": [
+        28954,
+        3610,
+        1306
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 260585,
+          "left": 18,
+          "right": 32,
+          "meeting": 23510
+        },
+        {
+          "kind": "down",
+          "parent": 28954
+        },
+        {
+          "kind": "meet",
+          "target": 3610,
+          "left": 12,
+          "right": 9,
+          "meeting": 191
+        },
+        {
+          "kind": "up",
+          "parent": 3610
+        },
+        {
+          "kind": "meet",
+          "target": 1306,
+          "left": 41,
+          "right": 14,
+          "meeting": 20
+        },
+        {
+          "kind": "up",
+          "parent": 1306
+        },
+        {
+          "kind": "meet",
+          "target": 76081769,
+          "left": 5,
+          "right": 24,
+          "meeting": 29753
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 8453530,
+          "row": 8379,
+          "cofactor": 9,
+          "source": 5009499
+        },
+        {
+          "parent": 28954,
+          "row": 0,
+          "cofactor": 200,
+          "source": 115815
+        },
+        {
+          "parent": 3610,
+          "row": 0,
+          "cofactor": 24,
+          "source": 14439
+        },
+        {
+          "parent": 1306,
+          "row": 0,
+          "cofactor": 8,
+          "source": 5223
+        }
+      ]
+    },
+    {
+      "parent": 9097786,
+      "gates": [
+        6476842
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 6476842,
+          "left": 18,
+          "right": 8,
+          "meeting": 227702
+        },
+        {
+          "kind": "up",
+          "parent": 6476842
+        },
+        {
+          "kind": "meet",
+          "target": 81880073,
+          "left": 0,
+          "right": 10,
+          "meeting": 58291577
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 9097786,
+          "row": 0,
+          "cofactor": 63178,
+          "source": 36391143
+        },
+        {
+          "parent": 6476842,
+          "row": 0,
+          "cofactor": 44977,
+          "source": 25907367
+        }
+      ]
+    },
+    {
+      "parent": 9444682,
+      "gates": [
+        7083514
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 7083514,
+          "left": 6,
+          "right": 4,
+          "meeting": 1328159
+        },
+        {
+          "kind": "up",
+          "parent": 7083514
+        },
+        {
+          "kind": "meet",
+          "target": 85002137,
+          "left": 13,
+          "right": 15,
+          "meeting": 1891070
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 9444682,
+          "row": 7,
+          "cofactor": 63,
+          "source": 885439
+        },
+        {
+          "parent": 7083514,
+          "row": 183,
+          "cofactor": 6,
+          "source": 621871
+        }
+      ]
+    },
+    {
+      "parent": 11084122,
+      "gates": [
+        52714,
+        65818,
+        153946
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 52714,
+          "left": 48,
+          "right": 26,
+          "meeting": 47
+        },
+        {
+          "kind": "up",
+          "parent": 52714
+        },
+        {
+          "kind": "meet",
+          "target": 592361,
+          "left": 3,
+          "right": 16,
+          "meeting": 533729
+        },
+        {
+          "kind": "down",
+          "parent": 65818
+        },
+        {
+          "kind": "meet",
+          "target": 153946,
+          "left": 26,
+          "right": 48,
+          "meeting": 20
+        },
+        {
+          "kind": "up",
+          "parent": 153946
+        },
+        {
+          "kind": "meet",
+          "target": 99757097,
+          "left": 14,
+          "right": 17,
+          "meeting": 4993487
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 11084122,
+          "row": 9684,
+          "cofactor": 36,
+          "source": 18704455
+        },
+        {
+          "parent": 52714,
+          "row": 0,
+          "cofactor": 365,
+          "source": 210855
+        },
+        {
+          "parent": 65818,
+          "row": 0,
+          "cofactor": 456,
+          "source": 263271
+        },
+        {
+          "parent": 153946,
+          "row": 0,
+          "cofactor": 1068,
+          "source": 615783
+        }
+      ]
+    },
+    {
+      "parent": 12905578,
+      "gates": [
+        1209898
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 1209898,
+          "left": 5,
+          "right": 0,
+          "meeting": 1209898
+        },
+        {
+          "kind": "up",
+          "parent": 1209898
+        },
+        {
+          "kind": "meet",
+          "target": 116150201,
+          "left": 11,
+          "right": 16,
+          "meeting": 11628137
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 12905578,
+          "row": 1724,
+          "cofactor": 5,
+          "source": 3226395
+        },
+        {
+          "parent": 1209898,
+          "row": 0,
+          "cofactor": 8401,
+          "source": 4839591
+        }
+      ]
+    },
+    {
+      "parent": 13482010,
+      "gates": [
+        3791818,
+        1349722,
+        11375434
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 3791818,
+          "left": 9,
+          "right": 4,
+          "meeting": 710966
+        },
+        {
+          "kind": "up",
+          "parent": 3791818
+        },
+        {
+          "kind": "meet",
+          "target": 1349722,
+          "left": 16,
+          "right": 5,
+          "meeting": 379610
+        },
+        {
+          "kind": "up",
+          "parent": 1349722
+        },
+        {
+          "kind": "meet",
+          "target": 102378905,
+          "left": 3,
+          "right": 14,
+          "meeting": 13665935
+        },
+        {
+          "kind": "down",
+          "parent": 11375434
+        },
+        {
+          "kind": "meet",
+          "target": 121338089,
+          "left": 12,
+          "right": 17,
+          "meeting": 2024585
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 13482010,
+          "row": 8798,
+          "cofactor": 15,
+          "source": 7989339
+        },
+        {
+          "parent": 3791818,
+          "row": 212,
+          "cofactor": 1,
+          "source": 355483
+        },
+        {
+          "parent": 1349722,
+          "row": 4,
+          "cofactor": 37,
+          "source": 533223
+        },
+        {
+          "parent": 11375434,
+          "row": 3,
+          "cofactor": 37,
+          "source": 533223
+        }
+      ]
+    },
+    {
+      "parent": 14168746,
+      "gates": [
+        97066,
+        11674,
+        5673898
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 873593,
+          "left": 15,
+          "right": 30,
+          "meeting": 11675
+        },
+        {
+          "kind": "down",
+          "parent": 97066
+        },
+        {
+          "kind": "meet",
+          "target": 11674,
+          "left": 17,
+          "right": 22,
+          "meeting": 20
+        },
+        {
+          "kind": "up",
+          "parent": 11674
+        },
+        {
+          "kind": "meet",
+          "target": 5673898,
+          "left": 21,
+          "right": 22,
+          "meeting": 8876
+        },
+        {
+          "kind": "up",
+          "parent": 5673898
+        },
+        {
+          "kind": "meet",
+          "target": 127518713,
+          "left": 3,
+          "right": 17,
+          "meeting": 57448217
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 14168746,
+          "row": 12365,
+          "cofactor": 9,
+          "source": 5313279
+        },
+        {
+          "parent": 97066,
+          "row": 0,
+          "cofactor": 673,
+          "source": 388263
+        },
+        {
+          "parent": 11674,
+          "row": 0,
+          "cofactor": 80,
+          "source": 46695
+        },
+        {
+          "parent": 5673898,
+          "row": 0,
+          "cofactor": 39401,
+          "source": 22695591
+        }
+      ]
+    },
+    {
+      "parent": 14553658,
+      "gates": [
+        118810,
+        126874,
+        10360954
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 118810,
+          "left": 67,
+          "right": 22,
+          "meeting": 62
+        },
+        {
+          "kind": "up",
+          "parent": 118810
+        },
+        {
+          "kind": "meet",
+          "target": 1141865,
+          "left": 11,
+          "right": 0,
+          "meeting": 1141865
+        },
+        {
+          "kind": "down",
+          "parent": 126874
+        },
+        {
+          "kind": "meet",
+          "target": 10360954,
+          "left": 29,
+          "right": 29,
+          "meeting": 380
+        },
+        {
+          "kind": "up",
+          "parent": 10360954
+        },
+        {
+          "kind": "meet",
+          "target": 130982921,
+          "left": 0,
+          "right": 10,
+          "meeting": 93248585
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 14553658,
+          "row": 0,
+          "cofactor": 101066,
+          "source": 58214631
+        },
+        {
+          "parent": 118810,
+          "row": 0,
+          "cofactor": 824,
+          "source": 475239
+        },
+        {
+          "parent": 126874,
+          "row": 0,
+          "cofactor": 880,
+          "source": 507495
+        },
+        {
+          "parent": 10360954,
+          "row": 0,
+          "cofactor": 71950,
+          "source": 41443815
+        }
+      ]
+    },
+    {
+      "parent": 14751082,
+      "gates": [
+        7001002
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 7001002,
+          "left": 21,
+          "right": 12,
+          "meeting": 138449
+        },
+        {
+          "kind": "up",
+          "parent": 7001002
+        },
+        {
+          "kind": "meet",
+          "target": 132759737,
+          "left": 0,
+          "right": 9,
+          "meeting": 63009017
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 14751082,
+          "row": 5747,
+          "cofactor": 43,
+          "source": 22126623
+        },
+        {
+          "parent": 7001002,
+          "row": 0,
+          "cofactor": 48617,
+          "source": 28004007
+        }
+      ]
+    },
+    {
+      "parent": 14914378,
+      "gates": [
+        9942922,
+        154,
+        1769626
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 89486297,
+          "left": 11,
+          "right": 12,
+          "meeting": 1769627
+        },
+        {
+          "kind": "down",
+          "parent": 9942922
+        },
+        {
+          "kind": "meet",
+          "target": 154,
+          "left": 35,
+          "right": 0,
+          "meeting": 154
+        },
+        {
+          "kind": "up",
+          "parent": 154
+        },
+        {
+          "kind": "meet",
+          "target": 1769626,
+          "left": 17,
+          "right": 40,
+          "meeting": 209
+        },
+        {
+          "kind": "up",
+          "parent": 1769626
+        },
+        {
+          "kind": "meet",
+          "target": 134229401,
+          "left": 3,
+          "right": 14,
+          "meeting": 17917463
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 14914378,
+          "row": 3,
+          "cofactor": 49,
+          "source": 699111
+        },
+        {
+          "parent": 9942922,
+          "row": 76,
+          "cofactor": 4,
+          "source": 466075
+        },
+        {
+          "parent": 154,
+          "row": 0,
+          "cofactor": 0,
+          "source": 615
+        },
+        {
+          "parent": 1769626,
+          "row": 4,
+          "cofactor": 49,
+          "source": 699111
+        }
+      ]
+    },
+    {
+      "parent": 15241978,
+      "gates": [
+        14467978
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 14467978,
+          "left": 12,
+          "right": 4,
+          "meeting": 2712746
+        },
+        {
+          "kind": "up",
+          "parent": 14467978
+        },
+        {
+          "kind": "meet",
+          "target": 137177801,
+          "left": 10,
+          "right": 18,
+          "meeting": 3433319
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 15241978,
+          "row": 852,
+          "cofactor": 17,
+          "source": 9032283
+        },
+        {
+          "parent": 14467978,
+          "row": 39,
+          "cofactor": 23,
+          "source": 1017279
+        }
+      ]
+    },
+    {
+      "parent": 15638122,
+      "gates": [
+        1466074
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 1466074,
+          "left": 5,
+          "right": 0,
+          "meeting": 1466074
+        },
+        {
+          "kind": "up",
+          "parent": 1466074
+        },
+        {
+          "kind": "meet",
+          "target": 140743097,
+          "left": 10,
+          "right": 15,
+          "meeting": 28180406
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 15638122,
+          "row": 10560,
+          "cofactor": 11,
+          "source": 6178023
+        },
+        {
+          "parent": 1466074,
+          "row": 0,
+          "cofactor": 10180,
+          "source": 5864295
+        }
+      ]
+    },
+    {
+      "parent": 16175674,
+      "gates": [
+        11515690
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 11515690,
+          "left": 18,
+          "right": 8,
+          "meeting": 404849
+        },
+        {
+          "kind": "up",
+          "parent": 11515690
+        },
+        {
+          "kind": "meet",
+          "target": 145581065,
+          "left": 0,
+          "right": 10,
+          "meeting": 103641209
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 16175674,
+          "row": 0,
+          "cofactor": 112330,
+          "source": 64702695
+        },
+        {
+          "parent": 11515690,
+          "row": 0,
+          "cofactor": 79969,
+          "source": 46062759
+        }
+      ]
+    },
+    {
+      "parent": 16378570,
+      "gates": [
+        118810,
+        126874,
+        614890
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 118810,
+          "left": 64,
+          "right": 22,
+          "meeting": 62
+        },
+        {
+          "kind": "up",
+          "parent": 118810
+        },
+        {
+          "kind": "meet",
+          "target": 1141865,
+          "left": 11,
+          "right": 0,
+          "meeting": 1141865
+        },
+        {
+          "kind": "down",
+          "parent": 126874
+        },
+        {
+          "kind": "meet",
+          "target": 614890,
+          "left": 29,
+          "right": 17,
+          "meeting": 380
+        },
+        {
+          "kind": "up",
+          "parent": 614890
+        },
+        {
+          "kind": "meet",
+          "target": 147407129,
+          "left": 3,
+          "right": 22,
+          "meeting": 6225761
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 16378570,
+          "row": 148,
+          "cofactor": 4,
+          "source": 454959
+        },
+        {
+          "parent": 118810,
+          "row": 0,
+          "cofactor": 824,
+          "source": 475239
+        },
+        {
+          "parent": 126874,
+          "row": 0,
+          "cofactor": 880,
+          "source": 507495
+        },
+        {
+          "parent": 614890,
+          "row": 0,
+          "cofactor": 4269,
+          "source": 2459559
+        }
+      ]
+    },
+    {
+      "parent": 16634314,
+      "gates": [
+        5192362,
+        65818,
+        52714,
+        4440826
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 46731257,
+          "left": 7,
+          "right": 18,
+          "meeting": 3508802
+        },
+        {
+          "kind": "down",
+          "parent": 5192362
+        },
+        {
+          "kind": "meet",
+          "target": 65818,
+          "left": 61,
+          "right": 26,
+          "meeting": 20
+        },
+        {
+          "kind": "up",
+          "parent": 65818
+        },
+        {
+          "kind": "meet",
+          "target": 474425,
+          "left": 16,
+          "right": 3,
+          "meeting": 533729
+        },
+        {
+          "kind": "down",
+          "parent": 52714
+        },
+        {
+          "kind": "meet",
+          "target": 4440826,
+          "left": 37,
+          "right": 37,
+          "meeting": 155
+        },
+        {
+          "kind": "up",
+          "parent": 4440826
+        },
+        {
+          "kind": "meet",
+          "target": 149708825,
+          "left": 0,
+          "right": 13,
+          "meeting": 39967433
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 16634314,
+          "row": 60,
+          "cofactor": 6,
+          "source": 292399
+        },
+        {
+          "parent": 5192362,
+          "row": 14032,
+          "cofactor": 6,
+          "source": 3894271
+        },
+        {
+          "parent": 65818,
+          "row": 0,
+          "cofactor": 456,
+          "source": 263271
+        },
+        {
+          "parent": 52714,
+          "row": 0,
+          "cofactor": 365,
+          "source": 210855
+        },
+        {
+          "parent": 4440826,
+          "row": 59,
+          "cofactor": 6,
+          "source": 292399
+        }
+      ]
+    },
+    {
+      "parent": 17655418,
+      "gates": [
+        15693706,
+        298,
+        2356714
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 141243353,
+          "left": 9,
+          "right": 12,
+          "meeting": 2793143
+        },
+        {
+          "kind": "down",
+          "parent": 15693706
+        },
+        {
+          "kind": "meet",
+          "target": 2681,
+          "left": 25,
+          "right": 22,
+          "meeting": 341
+        },
+        {
+          "kind": "down",
+          "parent": 298
+        },
+        {
+          "kind": "meet",
+          "target": 2356714,
+          "left": 4,
+          "right": 36,
+          "meeting": 56
+        },
+        {
+          "kind": "up",
+          "parent": 2356714
+        },
+        {
+          "kind": "meet",
+          "target": 158898761,
+          "left": 0,
+          "right": 14,
+          "meeting": 21210425
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 17655418,
+          "row": 487,
+          "cofactor": 0,
+          "source": 931047
+        },
+        {
+          "parent": 15693706,
+          "row": 31,
+          "cofactor": 25,
+          "source": 1103463
+        },
+        {
+          "parent": 298,
+          "row": 0,
+          "cofactor": 1,
+          "source": 1191
+        },
+        {
+          "parent": 2356714,
+          "row": 488,
+          "cofactor": 0,
+          "source": 931047
+        }
+      ]
+    },
+    {
+      "parent": 18534970,
+      "gates": [
+        13195306
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 13195306,
+          "left": 18,
+          "right": 8,
+          "meeting": 463898
+        },
+        {
+          "kind": "up",
+          "parent": 13195306
+        },
+        {
+          "kind": "meet",
+          "target": 166814729,
+          "left": 0,
+          "right": 10,
+          "meeting": 118757753
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 18534970,
+          "row": 0,
+          "cofactor": 128714,
+          "source": 74139879
+        },
+        {
+          "parent": 13195306,
+          "row": 0,
+          "cofactor": 91633,
+          "source": 52781223
+        }
+      ]
+    },
+    {
+      "parent": 19917514,
+      "gates": [
+        4201354,
+        6302026
+      ],
+      "edges": [
+        {
+          "kind": "meet",
+          "target": 4201354,
+          "left": 11,
+          "right": 4,
+          "meeting": 787754
+        },
+        {
+          "kind": "up",
+          "parent": 4201354
+        },
+        {
+          "kind": "meet",
+          "target": 6302026,
+          "left": 13,
+          "right": 12,
+          "meeting": 1121627
+        },
+        {
+          "kind": "up",
+          "parent": 6302026
+        },
+        {
+          "kind": "meet",
+          "target": 179257625,
+          "left": 3,
+          "right": 11,
+          "meeting": 63808013
+        }
+      ],
+      "witnesses": [
+        {
+          "parent": 19917514,
+          "row": 88,
+          "cofactor": 5,
+          "source": 553263
+        },
+        {
+          "parent": 4201354,
+          "row": 35,
+          "cofactor": 6,
+          "source": 295407
+        },
+        {
+          "parent": 6302026,
+          "row": 87,
+          "cofactor": 5,
+          "source": 553263
+        }
+      ]
+    }
+  ]
+}
