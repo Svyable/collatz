@@ -32,6 +32,47 @@ jobs:
           from pathlib import Path
           log = Path('lean-build.log').read_text()
           required = {
+              'Collatz.ParentGateAtlas.transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.one_gate_path': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_6_29': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_6_59': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_7_16': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_7_76': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_7_103': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_7_107': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_7_109': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_11': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_44': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_48': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_64': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_128': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_162': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_199': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_205': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_219': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_224': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_232': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.covered_reduces': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.gates_of_residual': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.collatz_iff_residual': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.covered_count': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.covered_residues_distinct': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.covered_iff_ray_residue': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.covered_iff_index': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.ordinary_sound': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.sound': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.complete': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.iff_all_implications': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.last_gate': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.wallet_collapse': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.outside_target_necessary': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.ninefold_price_ordinary': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.lower_target_in_wallet': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.price_wallet_iff_smaller_orbit': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.lower_respects_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.ordinary_iter': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.collatz_iff_price_wallets': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.collatz_iff_source_paths': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.DefectBridge.mid_odd_transport': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.DefectBridge.mid_two': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.DefectBridge.mid_four': {'propext', 'Classical.choice', 'Quot.sound'},
@@ -80,6 +121,8 @@ jobs:
                   raise SystemExit(f"Unexpected axioms for {name}: {observed - allowed}")
               print(name, "axioms:", sorted(observed))
           PY
+      - name: Exact parent-gate affine search replay
+        run: python3 scripts/parent_gate_atlas_replay.py
       - name: Bounded arithmetic regression (not a proof)
         run: python3 scripts/svenbot_gap_probe.py --self-test
       - name: Source-pinned even-exit replay (finite, not a universal proof)
