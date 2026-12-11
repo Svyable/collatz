@@ -105,8 +105,8 @@ def checks():
 
     # Each compatible source is y+d*t. Parity and affine slope are exact
     # for all t until the increment would be odd.
-    compatible, max_clock = 0, 0
-    for row in rays:
+    compatible, max_clock, leaves = 0, 0, []
+    for i, row in enumerate(rays):
         data = reduced_ray(row, 144*2**50)
         if data is None:
             continue
@@ -119,11 +119,26 @@ def checks():
             x = T(x)
             if 0 < x < y and gain <= d:
                 max_clock = max(max_clock,h)
+                z, rem = divmod(d, 2**h)
+                assert rem == 0
+                leaves.append((i,y,z,h))
                 break
         else:
             raise AssertionError("ray is not excluded")
     assert (compatible,max_clock) == (317,64)
+    spec = Path(__file__).with_name("ProfileDyadicSeam.lean").read_text()
+    lean_rows = [tuple(map(int, m)) for m in re.findall(r"⟨(\d+), (\d+), (\d+), (\d+)⟩", spec)]
+    assert lean_rows == leaves
     print("317 compatible ray families excluded, all other rays incompatible with k=0 mod 2^50")
+
+    # Sharpness in S, not a claim about Residual11.
+    q = 1_094_571
+    b = 10 + 144*2**49*q
+    s,v,c,d = rays[18551]
+    t, rem = divmod(b-c,d)
+    assert rem == 0 and t == 3_478_403_210_138_013
+    assert live(s+v*t)
+    print("2^49 is not enough: pinned ray 18551 supplies a live source")
 
 if __name__ == "__main__":
     checks()

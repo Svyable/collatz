@@ -40,7 +40,7 @@ jobs:
           s = Path('research/profile-dyadic-seam/ProfileDyadicSeam.lean').read_text()
           assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b', s)
           log = Path('witnesses.log').read_text()
-          for short in 'affine_iterate seam_twenty affine_source_drop deep_eighty_nine deep_wallet'.split():
+          for short in 'affine_iterate seam_twenty affine_source_drop deep_eighty_nine deep_wallet dropRows_checked dropRows_sound sharp_row_coordinates sharp_source_no_drop'.split():
               title = "'Collatz.ProfileDyadicSeam." + short + "'"
               m = re.search(re.escape(title) + r' depends on axioms: \[([^\]]*)\]', log)
               if m:
