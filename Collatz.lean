@@ -1,5 +1,7 @@
 import Collatz.Engine
 import Collatz.DefectBridge
+import Collatz.DirectedPriceWallet
+import Collatz.ParentGateAtlas
 import Collatz.PaidConnectivity
 import Collatz.RankedElimination
 import Collatz.PrincipiaShadow
