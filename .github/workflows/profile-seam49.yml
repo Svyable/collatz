@@ -1,0 +1,47 @@
+name: Verify the Profile214 seam first-drop split
+on:
+  pull_request:
+    paths:
+      - 'research/profile-seam49/**'
+      - '.github/workflows/profile-seam49.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - run: lake exe cache get
+      - run: lake --wfail build Collatz.Engine
+      - name: Replay the three infinite-family theorems
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          cp research/profile-dyadic-seam/ProfileDyadicSeam.lean research/profile-seam49/Seam49Front.lean "$work"
+          export LEAN_PATH="$(lake env printenv LEAN_PATH):$work"
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+          cd "$work"
+          lean -DwarningAsError=true -o ProfileDyadicSeam.olean ProfileDyadicSeam.lean
+          lean -DwarningAsError=true Seam49Front.lean 2>&1 | tee seam49.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('Seam49Front.lean').read_text()
+          assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b', text)
+          log = Path('seam49.log').read_text()
+          for s in ('odd_first', 'zero_mod_four_first', 'two_mod_four_no_drop'):
+              name = "'Collatz.Seam49Front." + s + "'"
+              m = re.search(re.escape(name) + r' depends on axioms: \[([^\]]*)\]', log)
+              if m:
+                  assert {x.strip() for x in m[1].split(',')} <= {'propext', 'Classical.choice', 'Quot.sound'}, name
+              else:
+                  assert name + ' does not depend on any axioms' in log, name
+              print(name, 'verified')
+          PY
