@@ -151,6 +151,7 @@ theorem escape_283 : BasinFloor.EscapeRay 283 12288 := by
     uniform_of_trace (i := 3) (by decide)
   have h' := uniform_substitute (uniform_of_valid valid319) 0 9
   have hs : Smaller (⟨283,12288⟩ : Ray) (substitute cert319.smaller 0 9) := by
+    unfold Smaller
     decide
   exact contract_escape (transport_contract h h' hs)
 
@@ -159,6 +160,7 @@ theorem escape_795 : BasinFloor.EscapeRay 795 12288 := by
     uniform_of_trace (i := 3) (by decide)
   have h' := uniform_substitute (uniform_of_valid valid895) 0 9
   have hs : Smaller (⟨795,12288⟩ : Ray) (substitute cert895.smaller 0 9) := by
+    unfold Smaller
     decide
   exact contract_escape (transport_contract h h' hs)
 
@@ -167,6 +169,7 @@ theorem escape_2331 : BasinFloor.EscapeRay 2331 12288 := by
     uniform_of_trace (i := 3) (by decide)
   have h' := uniform_substitute (uniform_of_valid valid1087) 1 9
   have hs : Smaller (⟨2331,12288⟩ : Ray) (substitute cert1087.smaller 1 9) := by
+    unfold Smaller
     decide
   exact contract_escape (transport_contract h h' hs)
 
@@ -175,6 +178,7 @@ theorem escape_4891 : BasinFloor.EscapeRay 4891 12288 := by
     uniform_of_trace (i := 3) (by decide)
   have h' := uniform_substitute (uniform_of_valid valid895) 3 9
   have hs : Smaller (⟨4891,12288⟩ : Ray) (substitute cert895.smaller 3 9) := by
+    unfold Smaller
     decide
   exact contract_escape (transport_contract h h' hs)
 
@@ -183,6 +187,7 @@ theorem escape_6427 : BasinFloor.EscapeRay 6427 12288 := by
     uniform_of_trace (i := 3) (by decide)
   have h' := uniform_substitute (uniform_of_valid valid1087) 4 9
   have hs : Smaller (⟨6427,12288⟩ : Ray) (substitute cert1087.smaller 4 9) := by
+    unfold Smaller
     decide
   exact contract_escape (transport_contract h h' hs)
 
@@ -191,6 +196,7 @@ theorem escape_8475 : BasinFloor.EscapeRay 8475 12288 := by
     uniform_of_trace (i := 3) (by decide)
   have h' := uniform_substitute (uniform_of_valid valid319) 6 9
   have hs : Smaller (⟨8475,12288⟩ : Ray) (substitute cert319.smaller 6 9) := by
+    unfold Smaller
     decide
   exact contract_escape (transport_contract h h' hs)
 
