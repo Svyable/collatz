@@ -9,6 +9,9 @@ particular, the wallet implication does not assert sparse membership.
 
 namespace Collatz.ProfileDyadicSeam
 
+set_option maxRecDepth 16000
+set_option maxHeartbeats 4000000
+
 def gain : ℕ → ℕ → ℕ
   | 0, _ => 1
   | j + 1, x => (if x % 2 = 0 then 1 else 3) * gain j (collatzStep x)
@@ -18,7 +21,7 @@ private theorem step_add_even (x d : ℕ) :
       collatzStep x + (if x % 2 = 0 then 1 else 3) * d := by
   have h : (x + 2 * d) % 2 = x % 2 := by omega
   by_cases hx : x % 2 = 0 <;>
-    simp only [collatzStep, h, hx, if_true, if_false] <;> omega
+    simp only [collatzStep, h, hx, ite_true, ite_false] <;> omega
 
 /-- A dyadic cylinder follows one word, with the common numerator gain. -/
 theorem affine_iterate (j x d : ℕ) :
@@ -48,7 +51,7 @@ theorem seam_twenty (q : ℕ) :
       show gain 20 10 = 3 ^ 9 by decide]
     ring
   · rw [show 9 * parent q - 1 = 89 + 2 ^ 20 * (81 * q)
-        by unfold parent; norm_num <;> omega,
+        by unfold parent; norm_num; omega,
       affine_iterate, show collatzStep^[20] 89 = 2 by decide,
       show gain 20 89 = 3 ^ 9 by decide]
     ring
@@ -77,7 +80,7 @@ theorem deep_eighty_nine (q : ℕ) :
       show gain 89 10 = 3 ^ 43 by decide]
     ring
   · rw [show 9 * deepParent q - 1 = 89 + 2 ^ 89 * (81 * q)
-        by unfold deepParent; norm_num <;> omega,
+        by unfold deepParent; norm_num; omega,
       affine_iterate, show collatzStep^[89] 89 = 1 by decide,
       show gain 89 89 = 3 ^ 43 by decide]
     ring
@@ -89,7 +92,7 @@ theorem deep_wallet {q : ℕ} (hq : 0 < q) :
   obtain ⟨hl, hr⟩ := deep_eighty_nine q
   rw [hl, hr]
   unfold deepParent
-  norm_num <;> omega
+  norm_num; omega
 
 end Collatz.ProfileDyadicSeam
 
