@@ -1,0 +1,45 @@
+name: Verify periodic orbit obstruction
+on:
+  pull_request:
+    paths: ['Collatz/ResidueObstruction.lean', 'Collatz/FiniteGate.lean', 'lean-toolchain', '.github/workflows/residue-obstruction.yml']
+  push:
+    branches: [main]
+    paths: ['Collatz/ResidueObstruction.lean', 'Collatz/FiniteGate.lean', 'lean-toolchain', '.github/workflows/residue-obstruction.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Standalone kernel replay
+        run: |
+          set -o pipefail
+          lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o Collatz/FiniteGate.olean Collatz/FiniteGate.lean
+          LEAN_PATH=. lean -DautoImplicit=false -DrelaxedAutoImplicit=false Collatz/ResidueObstruction.lean 2>&1 | tee residue.log
+          ! grep -n 'sorry' Collatz/ResidueObstruction.lean
+      - name: Audit all declarations
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('residue.log').read_text()
+          for short in ['double_label','odd_label','period_mul','triple_label','halve_period','third_period','coprime_period_one','periodic_invariant_constant','no_periodic_separation','positive_periodic_constant','orbit_trap_invariant','orbit_trap_excludes_one','periodic_orbit_trap_no_positive','periodic_engine_trap_no_positive']:
+              name = 'Collatz.ResidueObstruction.' + short
+              match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if match:
+                  axioms = {a.strip() for a in match.group(1).split(',') if a.strip()}
+              elif re.search(re.escape("'" + name + "'") + r" does not depend on any axioms", log):
+                  axioms = set()
+              else:
+                  raise SystemExit('Missing axiom report: ' + name)
+              assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, axioms)
+              print(name, sorted(axioms))
+          PY
