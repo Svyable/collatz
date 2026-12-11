@@ -1,0 +1,43 @@
+name: Verify finite M1 direct profile certificates
+on:
+  pull_request:
+    paths:
+      - 'research/m1-direct-profile/**'
+      - '.github/workflows/m1-direct-profile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - run: python3 research/m1-direct-profile/replay.py
+      - run: lake exe cache get
+      - run: lake --wfail build Collatz.Engine
+      - name: Check exact Lean witnesses and audit axioms
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true research/m1-direct-profile/M1DirectProfile.lean 2>&1 | tee witnesses.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('research/m1-direct-profile/FivePaidWitnesses.lean').read_text()
+          assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b', s)
+          log = Path('witnesses.log').read_text()
+          for short in 'all_rows_checked reachesOne_both profile_of_mem'.split():
+              title = "'Collatz.M1Direct." + short + "'"
+              m = re.search(re.escape(title) + r' depends on axioms: \[([^\]]*)\]', log)
+              if m:
+                  assert {x.strip() for x in m[1].split(',') if x.strip()} <= {
+                      'propext', 'Classical.choice', 'Quot.sound'}
+              else:
+                  assert title + ' does not depend on any axioms' in log, title
+              print(title, 'verified')
+          PY
