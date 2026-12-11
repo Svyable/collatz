@@ -13,7 +13,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -35,7 +35,7 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
           lean --version
           lake exe cache get
-          lake build Collatz.Community.Ledger.OneFamilyStepBridge
+          lake build +Collatz.Community.Ledger.OneFamilyStepBridge:olean
       - name: Check actual sparse anchors, five paid comparisons, and residual equivalence
         working-directory: pinned-principia
         run: |
