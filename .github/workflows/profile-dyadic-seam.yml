@@ -62,12 +62,13 @@ jobs:
             "$pin/Ledger/MixedResiduesMore.lean" "$work"
           cp "$src/"{ProfileDyadicSeam,LinkCore,LinkAssembly}.lean "$work"
           export LEAN_PATH="$(lake env printenv LEAN_PATH):$work"
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
           cd "$work"
           for f in ProfileDyadicSeam PinnedSparse PinnedTable LinkCore LinkAssembly; do
             lean -DwarningAsError=true -o "$f.olean" "$f.lean"
           done
-          printf '%s\n' SeamBatch*.lean | xargs -P2 -n1 sh -c \
-            'lean -DwarningAsError=true -o "${0%.lean}.olean" "$0"'
+          printf '%s\n' SeamBatch*.lean | xargs -P1 -n1 sh -c \
+            'lean -j 1 -DwarningAsError=true -o "${0%.lean}.olean" "$0"'
           lean -DwarningAsError=true SeamCertificate.lean 2>&1 | tee link.log
           python3 - <<'PY'
           from pathlib import Path
