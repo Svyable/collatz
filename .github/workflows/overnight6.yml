@@ -1,0 +1,25 @@
+name: Overnight6 gate-free + Lemma D core + arm-2
+on:
+  pull_request:
+    paths:
+      - 'research/overnight6/**'
+      - '.github/workflows/overnight6.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  overnight6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Verify overnight6 packet
+        run: bash research/overnight6/verify.sh
