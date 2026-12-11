@@ -1,0 +1,51 @@
+name: Verify live-parent fingerprint collision
+on:
+  pull_request:
+    paths:
+      - 'Collatz/LiveParentFingerprint.lean'
+      - 'research/live-parent-fingerprint-check.py'
+      - '.github/workflows/live-parent-fingerprint.yml'
+  push:
+    branches: [main, research/live-parent-fingerprint-collision-20261210]
+    paths:
+      - 'Collatz/LiveParentFingerprint.lean'
+      - 'research/live-parent-fingerprint-check.py'
+      - '.github/workflows/live-parent-fingerprint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fingerprint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - run: python3 research/live-parent-fingerprint-check.py
+      - name: Build and replay
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake --wfail build Collatz.LiveParentFingerprint
+          lake env lean -DwarningAsError=true Collatz/LiveParentFingerprint.lean | tee fingerprint.log
+      - name: Named axiom audit
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path("fingerprint.log").read_text()
+          for short in "four_live_sources repeated_difference no_difference_decoder reconstruct_affine".split():
+              name="Collatz.LiveParentFingerprint."+short
+              m=re.search(re.escape("'"+name+"'")+r" depends on axioms: \[([^\]]*)\]",log)
+              if m:
+                  axs={a.strip() for a in m.group(1).split(",") if a.strip()}
+              else:
+                  assert re.search(re.escape("'"+name+"'")+r" does not depend on any axioms",log),name
+                  axs=set()
+              assert axs<={"propext","Classical.choice","Quot.sound"},(name,axs)
+              print(name,sorted(axs))
+          PY
