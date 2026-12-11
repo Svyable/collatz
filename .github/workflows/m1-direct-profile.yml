@@ -28,7 +28,7 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          s = Path('research/m1-direct-profile/FivePaidWitnesses.lean').read_text()
+          s = Path('research/m1-direct-profile/M1DirectProfile.lean').read_text()
           assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b', s)
           log = Path('witnesses.log').read_text()
           for short in 'all_rows_checked reachesOne_both profile_of_mem'.split():
