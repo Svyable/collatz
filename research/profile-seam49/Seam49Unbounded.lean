@@ -52,7 +52,7 @@ private theorem odd_step (k u : ℕ) (hu : 0 < u) :
   rw [he]
   unfold collatzStep
   have ho : (2*(2^k*u)-1)%2 ≠ 0 := by omega
-  rw [if_neg ho, show 2^k*(3*u) = 3*(2^k*u) by ring]
+  rw [ite_eq_right ho, show 2^k*(3*u) = 3*(2^k*u) by ring]
   omega
 
 private theorem odd_prefix (l u i : ℕ) (hu : 0 < u) (hi : i ≤ l) :
