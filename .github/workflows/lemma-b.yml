@@ -1,0 +1,45 @@
+name: Verify Lemma B witness blocker
+on:
+  pull_request:
+    paths: ['Collatz/LemmaB.lean', 'lean-toolchain', '.github/workflows/lemma-b.yml']
+  push:
+    branches: [main]
+    paths: ['Collatz/LemmaB.lean', 'lean-toolchain', '.github/workflows/lemma-b.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Standalone kernel replay
+        run: |
+          set -o pipefail
+          lean -DwarningAsError=true Collatz/LemmaB.lean 2>&1 | tee lemma-b.log
+          ! grep -nE '\bsorry\b|\badmit\b|\bnative_decide\b' Collatz/LemmaB.lean
+      - name: Audit named declarations
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('lemma-b.log').read_text()
+          for short in ['lemmaB_witness_blocks_finite_refinement',
+                        'no_refinement_of_witness']:
+              name = 'Collatz.LemmaB.' + short
+              match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if match:
+                  axioms = {a.strip() for a in match.group(1).split(',') if a.strip()}
+              elif re.search(re.escape("'" + name + "'") + r" does not depend on any axioms", log):
+                  axioms = set()
+              else:
+                  raise SystemExit(f'missing axiom report for {name}')
+              assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, axioms)
+              print(name, sorted(axioms))
+          PY
