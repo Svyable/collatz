@@ -1,0 +1,61 @@
+name: Verify five paid comparisons against pinned Principia
+on:
+  pull_request:
+    paths:
+      - 'research/five-pinned-sparse/**'
+      - '.github/workflows/five-pinned-sparse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: PrincipiaMathOrg/collatz-low-clocks
+          ref: 11eed2df36508618af4ec2a3df933af752e8d6d2
+          path: pinned-principia
+          persist-credentials: false
+      - name: Build the pinned StepOn dependency closure
+        working-directory: pinned-principia
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 11eed2df36508618af4ec2a3df933af752e8d6d2
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+          lean --version
+          lake exe cache get
+          lake build Collatz.Community.Ledger.OneFamilyStepBridge
+      - name: Check actual sparse anchors, five paid comparisons, and residual equivalence
+        working-directory: pinned-principia
+        run: |
+          set -euo pipefail
+          cp ../research/five-pinned-sparse/FivePinnedSparse.lean ./FivePinnedSparse.lean
+          LEAN_PATH="$(lake env printenv LEAN_PATH)" lean -DwarningAsError=true FivePinnedSparse.lean | tee "$RUNNER_TEMP/five-pinned-axioms.txt"
+          python3 - "$RUNNER_TEMP/five-pinned-axioms.txt" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          log = Path(sys.argv[1]).read_text()
+          required = {"stepOnCovered", "collatz_iff_without_five"}
+          required.update(f"anchor{i}_sparse" for i in range(1, 6))
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name in required:
+              key = f"'CollatzConjecture.DotFiveSparse.{name}'"
+              m = re.search(re.escape(key) + r" depends on axioms: \[([^\]]*)\]", log)
+              if m:
+                  assert set(filter(None, map(str.strip, m.group(1).split(",")))) <= allowed, key
+              else:
+                  assert key + " does not depend on any axioms" in log, key
+          PY
