@@ -19,4 +19,5 @@ lean -DwarningAsError=true OrbitJoinTelescope.lean | tee OrbitJoinTelescope-buil
 ! grep -rnE 'sorry|admit|native_decide' CertJ*.lean CertG*.lean \
     T1Assembly.lean OrbitJoinTelescope.lean
 python3 anchor_minimax.py
+python3 anchor222/anchor222.py
 echo "T1-STEPON-ASSEMBLY VERIFY OK"
