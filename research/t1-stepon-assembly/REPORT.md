@@ -107,3 +107,58 @@ all 49), then `StepOn S R_newFin` recursion: pinned-residual
 anchor recursion + affine rule for a whole family. Lemma D final
 assembly and the `2/3 mod 8` arm-2 invariant remain the other
 open gates.
+
+## Front-4 follow-up (2026-12-11, stacked on this packet)
+
+1. **Telescope per-join input formalized (Lean, core-only).**
+   `OrbitJoin.join_balance` / `join_clock_offset`: an exact join of
+   affine rays `aᵢ + 2^{eᵢ}·s·t` (`s` odd) in cross-multiplied
+   parity-word landing form, equal for all `t`, forces
+   `q₁ + e₂ = q₂ + e₁` (clock offset = stride-valuation
+   difference), via coefficient extraction at `t = 0, 1` and
+   2-adic valuation uniqueness (`pow_two_mul_odd_inj`). Axioms
+   `[propext, Quot.sound]`. Remaining per-word check: a concrete
+   parity word lands in that form (same shape as `iterStep` rays).
+   `stackOffset_telescope` was fixed independently on the #87
+   branch (getLast? case split + `omega` endpoint arithmetic);
+   this packet adds the per-join section on top of that fix.
+2. **Anchor minimax on the pinned residual 222 (computational,
+   exact counts; `anchor222/anchor222.py`, model pinned in its
+   docstring: alternating join/paid, cap-48 legs, anchors
+   `c ≡ 10 (mod 144)`, `S(c)`, `c < B` strict, cost = max anchor).**
+   - `S(B) = 222/222`, canonical affine anchor `S(b₀) = 0/222`:
+     the `b₀ = 298 + 432j` rule fails license on every survivor.
+   - Exact over all anchors `c < B`: direct **5/222**,
+     ≤1 anchor **44/222**, ≤2 anchors **117/222**, union
+     **121/222**.
+   - Exact model obstruction: **35/222** have no S anchor joining
+     the `9B−1` ball within 48 steps and are not direct — no
+     alternating cap-48 path of any length in this model. This
+     kills cap-48 anchor recursion for those rows; it is not a
+     Residual11 statement (other licenses — non-Profile214
+     anchors, non-S `V(c) < B`, gate-free rays, longer clocks —
+     are outside the model).
+   - Affine rule search: no single-anchor affine rule
+     `c = αj + β` supports ≥3 survivors in any progression
+     family (max support 2). A whole-family affine anchor rule
+     reproducing winning paths does not exist at ≤1 anchor;
+     multi-anchor affine paths are not ruled out.
+   - Universe-restricted recursive minimax (`k < 200000`,
+     37,414 anchors): **104/222** solved incl. direct, by
+     #anchors {0:5, 1:9, 2:13, 3:15, 4:32, 5:15, 6:12, 7:1,
+     8:1, 13:1}; 118 none-in-universe (not an obstruction).
+     Exact ≤2 already beats the universe at ≤1 (44 vs 9):
+     universe restriction is the binding constraint, not depth.
+   - Example recomputed: `339562` has a single-anchor win
+     `c = 2170` (joins 407, 71), minimax 2170 — the dispatch
+     2-anchor path via 170938/11386 is not optimal in this model.
+   - Census counts direct 2989 / ≤1 3415 / recursive 3452 still
+     not reproduced (direct under cap-48 shortcut balls is 2846);
+     convention remains unpinned upstream.
+3. **Next flip:** for the 35 obstructed + 66 exact-≤2 failures,
+   the lever is clock/license, not more anchors: pin whether
+   cap 48 scales with `B`, admit non-Profile214 `c ≡ 1 (mod 9)`
+   S anchors, or use the Adjacent/gate-free rays as paid edges.
+   Exact ≤3 via layered target scans is feasible (one scan pass
+   per layer) if a count is wanted; minimax-exact recursion over
+   all `c < B` is not yet feasible.
