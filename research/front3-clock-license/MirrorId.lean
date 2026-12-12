@@ -145,7 +145,11 @@ end Mirror
 /-! ## Step and descent-test identification -/
 
 theorem even_iff_mod (n : Nat) : (∃ r, n = r + r) ↔ n % 2 = 0 := by
-  omega
+  constructor
+  · rintro ⟨r, rfl⟩
+    omega
+  · intro h
+    exact ⟨n / 2, by omega⟩
 
 theorem step_eq (n : Nat) : Up.shortcutStep n = step n := rfl
 
@@ -171,8 +175,6 @@ theorem survives_eq (n : Nat) :
     Mirror.survives n = !Up.drops n (Nat.log2 n + 1) n := by
   unfold Mirror.survives Mirror.drops
   rw [drops_eq (Nat.log2 n + 1) n n]
-  have hfuel : Nat.log2 n + 2 = Nat.log2 n + 1 + 1 := by omega
-  rw [hfuel]
 
 /-! ## Sparse-set identification on the profile -/
 
@@ -181,9 +183,13 @@ private theorem rayHits_false_of_gt {r : Nat × Nat × Nat × Nat} {c : Nat}
   unfold Mirror.rayHits
   rw [List.any_eq_false]
   intro t _
-  simp only [Bool.and_eq_false_iff, beq_iff_eq]
-  left
-  omega
+  show ((c == r.2.2.1 + r.2.2.2 * t) &&
+    Mirror.survives (r.1 + r.2.1 * t)) = false
+  cases hbeq : (c == r.2.2.1 + r.2.2.2 * t) with
+  | false => simp
+  | true =>
+      have hct : c = r.2.2.1 + r.2.2.2 * t := beq_iff_eq.mp hbeq
+      omega
 
 private theorem liveRay_eq_rayHits {r : Nat × Nat × Nat × Nat} {c : Nat}
     (hd : 0 < r.2.2.2) (hc : c % 144 = 10) :
@@ -191,7 +197,7 @@ private theorem liveRay_eq_rayHits {r : Nat × Nat × Nat × Nat} {c : Nat}
   by_cases hb : r.2.2.1 ≤ c
   · have hguard : 0 < r.2.2.2 ∧ r.2.2.1 ≤ c ∧ c % 144 = 10 :=
       ⟨hd, hb, hc⟩
-    set t0 := (c - r.2.2.1) / r.2.2.2 with ht0
+    generalize ht0 : (c - r.2.2.1) / r.2.2.2 = t0
     by_cases heq : r.2.2.1 + r.2.2.2 * t0 = c
     · have hhit : Mirror.rayHits r c =
           Mirror.survives (r.1 + r.2.1 * t0) := by
@@ -205,7 +211,7 @@ private theorem liveRay_eq_rayHits {r : Nat × Nat × Nat × Nat} {c : Nat}
           obtain ⟨hct, hsurv⟩ := h2
           have hsub : c - r.2.2.1 = r.2.2.2 * t := by omega
           have htt : t = t0 := by
-            rw [ht0, hsub]
+            rw [← ht0, hsub]
             exact (Nat.mul_div_cancel_left t hd).symm
           rwa [htt] at hsurv
         · intro hsurv
@@ -216,27 +222,31 @@ private theorem liveRay_eq_rayHits {r : Nat × Nat × Nat × Nat} {c : Nat}
           exact ⟨heq.symm, hsurv⟩
       rw [hhit, survives_eq]
       unfold Up.liveRay
-      simp [hguard, ← ht0, heq]
+      simp [hguard, ht0, heq]
     · have hmiss : Mirror.rayHits r c = false := by
         unfold Mirror.rayHits
         rw [List.any_eq_false]
         intro t _
-        simp only [Bool.and_eq_false_iff, beq_iff_eq]
-        left
-        intro hct
-        apply heq
-        have hsub : c - r.2.2.1 = r.2.2.2 * t := by omega
-        have htt : t = t0 := by
-          rw [ht0, hsub]
-          exact (Nat.mul_div_cancel_left t hd).symm
-        omega
+        show ((c == r.2.2.1 + r.2.2.2 * t) &&
+          Mirror.survives (r.1 + r.2.1 * t)) = false
+        cases hbeq : (c == r.2.2.1 + r.2.2.2 * t) with
+        | false => simp
+        | true =>
+            have hct : c = r.2.2.1 + r.2.2.2 * t := beq_iff_eq.mp hbeq
+            exfalso
+            apply heq
+            have hsub : c - r.2.2.1 = r.2.2.2 * t := by omega
+            have htt : t = t0 := by
+              rw [← ht0, hsub]
+              exact (Nat.mul_div_cancel_left t hd).symm
+            omega
       rw [hmiss]
       unfold Up.liveRay
-      simp [hguard, ← ht0, heq]
+      simp [hguard, ht0, heq]
   · have hguard : ¬ (0 < r.2.2.2 ∧ r.2.2.1 ≤ c ∧ c % 144 = 10) := by
       omega
     unfold Up.liveRay
-    rw [if_neg hguard]
+    rw [ite_eq_right hguard]
     exact (rayHits_false_of_gt (by omega)).symm
 
 /-- On the profile `c % 144 = 10`, upstream sparse membership and
@@ -253,7 +263,7 @@ theorem sparse_eq_inS {rays : List (Nat × Nat × Nat × Nat)} {c : Nat}
       intro hd
       show (Up.liveRay r c || Up.sparse rest c) =
         (Mirror.rayHits r c || Mirror.inS rest c)
-      rw [liveRay_eq_rayHits (hd r (List.mem_cons_self r rest)) hc,
+      rw [liveRay_eq_rayHits (hd r List.mem_cons_self) hc,
         ih (fun r' hr' => hd r' (List.mem_cons_of_mem r hr'))]
 
 theorem sparse_profile {rays : List (Nat × Nat × Nat × Nat)} {c : Nat}
@@ -283,8 +293,10 @@ theorem inS_profile {rays : List (Nat × Nat × Nat × Nat)} {c : Nat}
   simp only [Bool.and_eq_true, beq_iff_eq] at h2
   obtain ⟨hceq, _⟩ := h2
   obtain ⟨hb, hd⟩ := hcong r hr
-  obtain ⟨b', hb'⟩ : ∃ b', r.2.2.1 = 10 + 144 * b' := by omega
-  obtain ⟨d', hd'⟩ : ∃ d', r.2.2.2 = 144 * d' := by omega
+  obtain ⟨b', hb'⟩ : ∃ b', r.2.2.1 = 10 + 144 * b' :=
+    ⟨r.2.2.1 / 144, by omega⟩
+  obtain ⟨d', hd'⟩ : ∃ d', r.2.2.2 = 144 * d' :=
+    ⟨r.2.2.2 / 144, by omega⟩
   have hmul : r.2.2.2 * t = 144 * (d' * t) := by
     rw [hd', Nat.mul_assoc]
   generalize d' * t = u at hmul
@@ -298,11 +310,10 @@ theorem V_eq_rank {rays : List (Nat × Nat × Nat × Nat)}
   by_cases h : Mirror.S rays c
   · have h' : Up.sparse rays c = true := (hS c).mp h
     unfold Mirror.V Up.rank
-    rw [if_pos h, if_pos h']
+    split <;> split <;> simp_all
   · have h' : ¬ Up.sparse rays c = true := fun hh => h ((hS c).mpr hh)
     unfold Mirror.V Up.rank
-    rw [if_neg h, if_neg h']
-    omega
+    split <;> split <;> simp_all <;> omega
 
 /-- `Below` identification at a sparse parent: upstream
 `W c < W B` is mirror `V c < B` once `W = V` pointwise and
