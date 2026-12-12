@@ -7,7 +7,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -154,7 +154,7 @@ theorem varLevel_eq_two_mul_sum_birth (hp : Invariant p) (k : ℕ) :
       simp only [zero_add]
       have h21 : p 2 = p 1 := hp.even 1 le_rfl
       unfold bdef
-      rw [if_pos h21.symm]
+      rw [ite_eq_left h21.symm]
     simp [hV0]
   | succ k ih =>
     rw [conservation hp k, ih, Finset.sum_range_succ]
@@ -362,7 +362,7 @@ theorem const_of_birthEnergy_bounded (hp : Invariant p)
     (hB : ∃ C : ℝ, ∀ N : ℕ, birthEnergyPartial p N ≤ C) :
     ∀ a b : ℕ, p a = p b := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨C, hC⟩ := hB
   obtain ⟨m, hm⟩ := exists_nat_gt (4 * C * 112)
   have hm112 : 4 * C < (m : ℝ) / 112 := by
@@ -403,7 +403,7 @@ theorem termInd_invariant : Invariant termInd := by
   · intro n hn
     have hcoll : collT (2 * n) = n := by
       unfold collT
-      rw [if_pos (by omega : (2 * n) % 2 = 0)]
+      rw [ite_eq_left (by omega : (2 * n) % 2 = 0)]
       omega
     have hiff : reachesOne (2 * n) ↔ reachesOne n := by
       constructor
@@ -426,7 +426,7 @@ theorem termInd_invariant : Invariant termInd := by
   · intro n hn
     have hcoll : collT (2 * n + 1) = 3 * n + 2 := by
       unfold collT
-      rw [if_neg (by omega : ¬ (2 * n + 1) % 2 = 0)]
+      rw [ite_eq_right (by omega : ¬ (2 * n + 1) % 2 = 0)]
       omega
     have hiff : reachesOne (2 * n + 1) ↔ reachesOne (3 * n + 2) := by
       constructor
@@ -470,13 +470,13 @@ theorem collatz_iff_birthEnergy_bounded
           omega
         have e1 : termInd n = true := by
           unfold termInd
-          rw [if_pos (hcoll n hn1)]
+          rw [ite_eq_left (hcoll n hn1)]
         have e2 : termInd (n + 1) = true := by
           unfold termInd
-          rw [if_pos (hcoll (n + 1) (by omega))]
+          rw [ite_eq_left (hcoll (n + 1) (by omega))]
         have e3 : termInd (3 * n + 2) = true := by
           unfold termInd
-          rw [if_pos (hcoll (3 * n + 2) (by omega))]
+          rw [ite_eq_left (hcoll (3 * n + 2) (by omega))]
         unfold bbirth
         simp [e1, e2, e3]
       simp [hZ]
@@ -486,14 +486,14 @@ theorem collatz_iff_birthEnergy_bounded
     intro n hn
     have h1 : termInd 1 = true := by
       unfold termInd
-      rw [if_pos ⟨0, rfl⟩]
+      rw [ite_eq_left ⟨0, rfl⟩]
     have hEq : termInd n = termInd 1 := hconst n 1
     rw [h1] at hEq
     by_cases hr : reachesOne n
     · exact hr
     · exfalso
       unfold termInd at hEq
-      rw [if_neg hr] at hEq
+      rw [ite_eq_right hr] at hEq
       exact Bool.false_ne_true hEq
 
 #print axioms DefectRigidity.conservation
