@@ -8,6 +8,7 @@ import Collatz.PrincipiaShadow
 import Collatz.Certified
 import Collatz.PrincipiaAdjacent
 import Collatz.PrincipiaGateFree
+import Collatz.DefectRigidity
 import Collatz.Scaleup.P1
 import Collatz.DeepSeam
 

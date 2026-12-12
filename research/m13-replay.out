@@ -1,0 +1,12 @@
+q 7 H 57
+q 53 H 221
+q 665 H 2367
+PR26 replay: inverse steps 4332 birth patterns 256
+random-label trials: 60, K=9
+conservation violations: 0
+transport-bound violations: 0
+max Z_k / max(1,V_k) = 6/1 (trial 16, level 6, Z=6, V=0)
+level k=3: max ternary multiplicity = 8 = 2^k (every n in the level covers i = 2^(k+1)-1)
+level k=6: max ternary multiplicity = 64 = 2^k (every n in the level covers i = 2^(k+1)-1)
+level k=9: max ternary multiplicity = 512 = 2^k (every n in the level covers i = 2^(k+1)-1)
+M13 replay OK

@@ -107,6 +107,11 @@ jobs:
               'Collatz.Scaleup.P1.iter_eq_engine': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.second_meeting_engine': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.recursion_step_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'DefectRigidity.conservation': {'propext', 'Classical.choice', 'Quot.sound'},
+              'DefectRigidity.varLevel_eq_two_mul_sum_birth': {'propext', 'Classical.choice', 'Quot.sound'},
+              'DefectRigidity.varEnergy_le_four_mul_birthEnergy': {'propext', 'Classical.choice', 'Quot.sound'},
+              'DefectRigidity.const_of_birthEnergy_bounded': {'propext', 'Classical.choice', 'Quot.sound'},
+              'DefectRigidity.collatz_iff_birthEnergy_bounded': {'propext', 'Classical.choice', 'Quot.sound'},
           }
           for name, allowed in required.items():
               match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
