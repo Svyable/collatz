@@ -1,0 +1,15 @@
+self-test OK: F and E0 match all hand-computed values
+replay N=200000: 99999 F-steps, 50001 E0-steps, 150000 edges
+backward BFS from 1 (N=200000): 93469 nodes reached, max depth 26, deepest node 97855
+  longest chain: 97855 <- 48927 <- 46443 <- 19593 <- 12399 <- 75417 <- 28281 <- 11931 <- 19113 <- 7167 <- 103335 <- 36783 <- 23277 <- 5819 <- 3273 <- 1227 <- 345 <- 129 <- 27 <- 111 <- 159 <- 303 <- 81 <- 15 <- 7 <- 3 <- 1
+LIN: best min-gap 0 at coef (a,b,c,d)=(0.0, 0.0, 0.0, 0.0) admissible=True
+   smallest killer: F1-lemmaA edge 3 -> 1 (gap -0)
+   best ADMISSIBLE min-gap 0 at (0.0, 0.0, 0.0, 0.0); killer F1-lemmaA 3 -> 1
+LOG: best min-gap 0 at coef (a,b,c,d)=(0.0, 0.0, 0.0, 0.0) admissible=True
+   smallest killer: F1-lemmaA edge 3 -> 1 (gap -0)
+   best ADMISSIBLE min-gap 0 at (0.0, 0.0, 0.0, 0.0); killer F1-lemmaA 3 -> 1
+Mersenne LemmaA chain gaps (LIN a=1,b=c=d=0): [-2, -8, -32, -128, -512, -2048]
+U1d M2 chain gaps (LIN a=-1,b=c=d=0): [-20324, -11760440814, -6253912595385304, -3323601669769698261794, -1766298260954932255492558284]
+U1d ratios m'/n: [12.2, 1578.2, 204765.4, 26567562.5, 3447043942.2]
+Mersenne gaps (LOG a=1,b=c=d=0): [-1.585, -1.1, -1.023, -1.006, -1.001, -1.0]
+U1d gaps (LOG a=-1,b=c=d=0): [-3.606, -10.624, -17.644, -24.663, -31.683]

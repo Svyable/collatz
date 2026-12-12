@@ -147,7 +147,7 @@ theorem positive_periodic_constant {P : Nat → Prop}
     intro n
     by_cases hn : n = 0
     · subst n
-      simp [Q, show m ≠ 0 by omega]
+      simp [Q]
     · have ht : n+m ≠ 0 := by omega
       simpa [Q, hn, ht] using hp n (by omega)
   simpa [Q, show x ≠ 0 by omega, show y ≠ 0 by omega] using

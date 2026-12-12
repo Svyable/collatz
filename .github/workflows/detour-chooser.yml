@@ -1,0 +1,26 @@
+name: Verify detour-chooser
+on:
+  pull_request:
+    paths:
+      - 'research/detour-chooser/**'
+      - '.github/workflows/detour-chooser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+          use-mathlib-cache: false
+      - run: |
+          set -o pipefail
+          cd research/detour-chooser
+          { lean -DwarningAsError=true DetourGate.lean && python3 audit.py; } | tee /tmp/detour-chooser.log
+          diff -u lean-audit.txt /tmp/detour-chooser.log

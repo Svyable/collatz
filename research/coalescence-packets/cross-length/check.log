@@ -1,0 +1,4 @@
+'CrossLength.scaled' depends on axioms: [propext, Quot.sound]
+'CrossLength.surplus_one_no_even' depends on axioms: [propext, Quot.sound]
+'CrossLength.unequal_clock_cylinder' depends on axioms: [propext, Quot.sound]
+1200 envelope cross-checks; 10000 exact cylinder samples

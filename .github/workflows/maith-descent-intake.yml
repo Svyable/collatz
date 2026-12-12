@@ -1,0 +1,68 @@
+name: mAIth descent candidate intake
+on:
+  pull_request:
+    paths:
+      - 'scripts/maith_descent_intake.py'
+      - 'scripts/test_maith_descent_intake.py'
+      - 'research/maith-intake/**'
+      - '.github/workflows/maith-descent-intake.yml'
+      - 'Collatz/PrincipiaDescent.lean'
+      - 'Collatz/Engine.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+    inputs:
+      parameter:
+        description: Canonical Profile214 k (up to 30 digits)
+        required: true
+        type: string
+        default: '20502'
+      max_steps:
+        description: Shortcut step cap (0 to 2000)
+        required: true
+        type: string
+        default: '500'
+permissions:
+  contents: read
+jobs:
+  intake:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test exact schema and reject forged input
+        run: python3 scripts/test_maith_descent_intake.py
+      - name: Reconstruct candidate
+        id: candidate
+        env:
+          EVENT: ${{ github.event_name }}
+          PARAMETER: ${{ inputs.parameter }}
+          CAP: ${{ inputs.max_steps }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            python3 scripts/maith_descent_intake.py prepare --candidate research/maith-intake/candidate-20502.json --out intake-output --github-output "$GITHUB_OUTPUT"
+          else
+            python3 scripts/maith_descent_intake.py prepare --parameter="$PARAMETER" --cap="$CAP" --out intake-output --github-output "$GITHUB_OUTPUT"
+          fi
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        if: steps.candidate.outputs.found == 'true'
+        with:
+          build: false
+      - name: Kernel check fixed arithmetic and conditional theorem
+        if: steps.candidate.outputs.found == 'true'
+        run: |
+          set -o pipefail
+          lake exe cache get
+          lake build Collatz.PrincipiaDescent
+          lake env lean intake-output/Candidate.lean 2>&1 | tee intake-output/lean.log
+      - name: Check transitive axioms and produce receipt
+        run: python3 scripts/maith_descent_intake.py receipt --out intake-output
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: maith-descent-intake-${{ github.run_id }}
+          path: intake-output/
+          if-no-files-found: error

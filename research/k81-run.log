@@ -1,0 +1,13 @@
+decoded 18822 rays, SHA-256 verified
+calibration OK: 269 live / 47 paid / 222 survivors
+total arms to test: 127826
+modular filter done: 115657 exact modular misses; 12169 APs S-scanned; 4264140 total S-hits
+M31 sweep built
+replay done: 2477 distinct B values evaluated
+lazy-bank validation OK on 2477 B values
+atlas36 {'HIT': 9, 'n_res11_hits': 9, 'MISS-MODULAR': 63}
+m1 {'MISS-MODULAR': 2, 'HIT': 1, 'n_res11_hits': 1}
+m10 {'MISS-MODULAR': 115510, 'HIT': 11949, 'n_res11_hits': 11949, 'MISS-WINDOW-TRUNCATED': 87}
+pr36 {'HIT': 98, 'n_res11_hits': 98, 'MISS-WINDOW-EXHAUSTED': 25}
+pr41 {'MISS-MODULAR': 82}
+wrote /home/hatch/workspace/collatz/backward-k81/research/backward-k81-results.json
