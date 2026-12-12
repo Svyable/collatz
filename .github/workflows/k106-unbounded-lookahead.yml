@@ -1,0 +1,29 @@
+name: K106 unbounded lookahead replay
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/backward-k106-unbounded-lookahead/**'
+      - '.github/workflows/k106-unbounded-lookahead.yml'
+  pull_request:
+    paths:
+      - 'research/backward-k106-unbounded-lookahead/**'
+      - '.github/workflows/k106-unbounded-lookahead.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Exact arithmetic replay (CRT family, no detour within B, exact D)
+        run: python3 research/backward-k106-unbounded-lookahead/replay.py
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Build Lean slice (core only, no Mathlib)
+        run: lean research/backward-k106-unbounded-lookahead/K106.lean
