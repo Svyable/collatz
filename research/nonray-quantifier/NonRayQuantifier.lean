@@ -34,6 +34,15 @@ theorem two_residue_falsifier :
     exact Bool.false_ne_true hf
 
 /-- Positive control: monotone P + finite residues uniformizes (max clock). -/
+theorem lift_mono {P : Bool → Nat → Prop}
+    (hmono : ∀ r k, P r k → P r (k + 1)) (r : Bool) (k : Nat) (h : P r k) :
+    ∀ d, P r (k + d)
+  | 0 => by simpa using h
+  | d + 1 => by
+      have := lift_mono hmono r k h d
+      have h2 := hmono r (k + d) this
+      rwa [show k + (d + 1) = (k + d) + 1 from by omega]
+
 theorem uniformize_mono {P : Bool → Nat → Prop}
     (hmono : ∀ r k, P r k → P r (k + 1)) (h : ∀ r, ∃ k, P r k) :
     ∃ k, ∀ r, P r k := by
@@ -41,13 +50,9 @@ theorem uniformize_mono {P : Bool → Nat → Prop}
   obtain ⟨k2, hk2⟩ := h false
   refine ⟨k1 + k2, fun r => ?_⟩
   cases r
-  · -- false: lift k2 to k1+k2
-    induction k1 with
-    | zero => simpa using hk2
-    | succ n ih => exact hmono false _ (by simpa [Nat.add_succ] using ih)
-  · induction k2 with
-    | zero => simpa using hk1
-    | succ n ih => exact hmono true _ (by simpa [Nat.add_succ, Nat.succ_add] using ih)
+  · have := lift_mono hmono false k2 hk2 k1
+    rwa [Nat.add_comm] at this
+  · exact lift_mono hmono true k1 hk1 k2
 
 end NonRay
 #print axioms NonRay.nonray_not_ray
