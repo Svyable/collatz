@@ -66,14 +66,11 @@ theorem stackOffset_telescope (e : Int) (rest : List Int) :
           rw [ihf]
           have hlast : (f :: g :: rest).getLast? = (g :: rest).getLast? := rfl
           rw [hlast]
-          obtain ⟨l, hl⟩ : ∃ l, (g :: rest).getLast? = some l := by
-            induction rest generalizing g with
-            | nil => exact ⟨g, rfl⟩
-            | cons a t ih =>
-                obtain ⟨l, hl⟩ := ih (g := a)
-                exact ⟨l, hl⟩
-          rw [hl]
-          simp [clockOffset]
+          cases hl : (g :: rest).getLast? with
+          | none =>
+              rw [List.getLast?_eq_none_iff] at hl
+              simp at hl
+          | some l => simp [clockOffset]
 
 /-- No net asynchrony from pure orbit joins: any stack returning to
 its starting stride valuation has total clock offset zero,
