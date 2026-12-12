@@ -35,7 +35,7 @@ What is proved here (generic in the ray table):
 What is NOT proved here: that the concrete vendored table equals
 upstream `paperRequests` (computational, exact tuple comparison —
 REPORT.md), the `Nat.size` fuel identity (R1), and any Collatz or
-Residual11 statement. No `sorry`, standard axioms only. -/
+Residual11 statement. No admitted goals, standard axioms only. -/
 
 /-- Mirror shortcut step (`collatzStep` in PaidGlue, `T` in PaidMach). -/
 def step (n : Nat) : Nat := if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
