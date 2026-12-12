@@ -33,7 +33,7 @@ jobs:
           import re
           from pathlib import Path
           log = Path('defects.log').read_text()
-          names = ['tail_shift','shortcut_shift','shortcut_lower','tail_constant','defect_period','disagreement_lifts','defect_in_every_block','lift_positive_label','eventually_periodic_positive_constant','eventual_trap_no_positive','constant_test','perturbation_test','finite_prefix_null','zero_boundary']
+          names = ['tail_shift','shortcut_shift','shortcut_lower','tail_constant','defect_period','disagreement_lifts','defect_in_every_block','lift_positive_label','eventually_periodic_positive_constant','eventual_trap_no_positive','constant_test','perturbation_test','finite_prefix_null','zero_boundary','sharp_mod_three','sharp_gap']
           for short in names:
               name = 'Collatz.SyndeticDefect.' + short
               m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
