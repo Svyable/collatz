@@ -1,0 +1,64 @@
+(a) climbing tested=100 unwitnessed=60
+(a) R^2(n) < n for 54/60 unwitnessed; failures=[(595450, 1450234, 697690), (907066, 186368554, 3276010), (1081594, 17781130, 5702842), (1106938, 174895210, 16396426), (2323450, 67905082, 8057098), (3552058, 12485674, None)]
+(a) R-orbit descent iters over unwitnessed: {2: 55, 3: 4, 4: 1} max=4
+(a) unwitnessed k mod 32: {1: 2, 3: 2, 5: 7, 7: 27, 11: 3, 23: 6, 27: 8, 31: 5}
+(a) unwitnessed k mod 9: {0: 6, 1: 1, 2: 9, 3: 9, 4: 10, 5: 5, 6: 8, 7: 5, 8: 7}
+(b) missing at depth<=12: 51
+(b) all missing have 9|k: True; any 27|k: False
+(b) image points k<1000: 985; with 9|k: 111; with 27|k: 38
+(b) 1306 (k=9) GAINS growing preimage at depth<=18: min=26074
+(b) 2602 (k=18) GAINS growing preimage at depth<=18: min=87706
+(b) 5194 (k=36) GAINS growing preimage at depth<=18: min=19450
+(b) 6490 (k=45) GAINS growing preimage at depth<=18: min=875098
+(b) 9082 (k=63) GAINS growing preimage at depth<=18: min=306154
+(b) 14266 (k=99) GAINS growing preimage at depth<=18: min=284986
+(b) 16858 (k=117) GAINS growing preimage at depth<=18: min=2273194
+(b) 18154 (k=126) GAINS growing preimage at depth<=18: min=3263914
+(b) 24634 (k=171) GAINS growing preimage at depth<=18: min=369082
+(b) 25930 (k=180) GAINS growing preimage at depth<=18: min=6993082
+(b) 28522 (k=198) GAINS growing preimage at depth<=18: min=1139482
+(b) 29818 (k=207) GAINS growing preimage at depth<=18: min=2010394
+(b) 32410 (k=225) GAINS growing preimage at depth<=18: min=364186
+(b) 36298 (k=252) GAINS growing preimage at depth<=18: min=815770
+(b) 37594 (k=261) GAINS growing preimage at depth<=18: min=1126522
+(b) 40186 (k=279) GAINS growing preimage at depth<=18: min=133786
+(b) 41482 (k=288) GAINS growing preimage at depth<=18: min=466138
+(b) 44074 (k=306) GAINS growing preimage at depth<=18: min=440218
+(b) 49258 (k=342) GAINS growing preimage at depth<=18: min=1968058
+(b) 53146 (k=369) GAINS growing preimage at depth<=18: min=16124842
+(b) 59626 (k=414) GAINS growing preimage at depth<=18: min=132346
+(b) 60922 (k=423) GAINS growing preimage at depth<=18: min=5476762
+(b) 64810 (k=450) GAINS growing preimage at depth<=18: min=1456570
+(b) 67402 (k=468) GAINS growing preimage at depth<=18: min=6816682
+(b) 71290 (k=495) GAINS growing preimage at depth<=18: min=2136250
+(b) 72586 (k=504) GAINS growing preimage at depth<=18: min=2447002
+(b) 75178 (k=522) GAINS growing preimage at depth<=18: min=125146
+(b) 76474 (k=531) GAINS growing preimage at depth<=18: min=6874858
+(b) 79066 (k=549) GAINS growing preimage at depth<=18: min=197434
+(b) 84250 (k=585) GAINS growing preimage at depth<=18: min=1893466
+(b) 86842 (k=603) GAINS growing preimage at depth<=18: min=11710378
+(b) 88138 (k=612) GAINS growing preimage at depth<=18: min=10564570
+(b) 94618 (k=657) GAINS growing preimage at depth<=18: min=8505946
+(b) 95914 (k=666) GAINS growing preimage at depth<=18: min=4311226
+(b) 98506 (k=684) GAINS growing preimage at depth<=18: min=2213866
+(b) 99802 (k=693) GAINS growing preimage at depth<=18: min=5981338
+(b) 102394 (k=711) GAINS growing preimage at depth<=18: min=2045530
+(b) 106282 (k=738) GAINS growing preimage at depth<=18: min=4246426
+(b) 107578 (k=747) GAINS growing preimage at depth<=18: min=3626650
+(b) 110170 (k=765) GAINS growing preimage at depth<=18: min=9904042
+(b) 114058 (k=792) GAINS growing preimage at depth<=18: min=3845098
+(b) 119242 (k=828) GAINS growing preimage at depth<=18: min=36178858
+(b) 121834 (k=846) GAINS growing preimage at depth<=18: min=1216954
+(b) 123130 (k=855) GAINS growing preimage at depth<=18: min=7379434
+(b) 129610 (k=900) GAINS growing preimage at depth<=18: min=5825818
+(b) 130906 (k=909) GAINS growing preimage at depth<=18: min=35304634
+(b) 133498 (k=927) GAINS growing preimage at depth<=18: min=1000090
+(b) 134794 (k=936) GAINS growing preimage at depth<=18: min=9088282
+(b) 137386 (k=954) GAINS growing preimage at depth<=18: min=1543834
+(b) 141274 (k=981) GAINS growing preimage at depth<=18: min=2822266
+(b) 142570 (k=990) GAINS growing preimage at depth<=18: min=4806298
+(b) still no growing preimage at depth<=18: 0: []
+(b) of those, with SMALLER preimages (depth<=12): 0: []
+(c) chain stopped at 67 links, end ~10^119
+(c) extra links at depth<=20: 30; growths: [14563.556, 28.444, 75.852, 2.809, 10.667, 455.111, 28.444, 10.667, 18.963, 682.667, 28.444, 28.444, 10.667, 28.444, 682.667, 18.963, 75.852, 682.667, 16.856, 75.852, 10.667, 10.667, 75.852, 682.667, 455.111, 50.568, 10.667, 28.444, 28.444, 4.214]
+total_seconds=34.7
