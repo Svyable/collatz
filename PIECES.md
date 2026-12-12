@@ -68,6 +68,25 @@ below `n`. The single-M2 non-uniformity (`m' < n` only 40%) is the
 uniformity gap, and the tree's self-similarity is why no fixed finite
 horizon closes it.
 
+## TOP landing priority — one connected bridge (before engine expansion)
+
+LAND ONE END-TO-END BRIDGE BEFORE EXPANDING THE ENGINE (Sven's Collatz
+top 10, item #10). Once the reactivation coordinator delivers a paid, live
+comparison (from the set-difference test / the way-around-the-smaller-parent
+work), the landing priority is a SINGLE connected bridge — one PR, built,
+replayed, and axiom-audited end to end — with this exact shape:
+
+> pinned residual (Principia's `(2;1,4)` / Residual11 obligation)
+> → paid comparison (our adjacent coalescence certificate, with its rank
+> payment established)
+> → conclusion.
+
+Status: PENDING the reactivation coordinator's paid, live comparison.
+When the comparison arrives, the bridge jumps the queue as the next landing
+slot and wave-2 stays held until it lands. This outranks the 15-draft queue
+and wave-2 expansion. Do not build the bridge now: its residual and
+comparison links do not exist yet.
+
 ## Leverage ranking
 
 - **Rank 1** — decides or directly constrains uniform termination of F.
@@ -85,6 +104,23 @@ horizon closes it.
 | U1c | **Candidate measure search**: test candidate monotone measures for F against the 9,123-instance dataset (iterations 0–44, max `w/n` 7.75×10¹¹) — survivors vs killers, with the killing instance named per candidate. A surviving candidate becomes a theorem target. | 1 | 1 | OPEN | — |
 | U1d | **First-M2 ballooning obstruction:** explicit infinite structural `r=2,h=2,g=1,g'=1` family with meeting-origin ratio `m'/n > (9/128)(3/2)^(12k+11) → ∞`. No universal multiplicative first-witness bound over this full class. This does **not** exclude a bound with extra least-counterexample hypotheses or solve F-termination. | 1 | 2 | **PARTIAL WRITTEN proof + exact replay (not Lean-certified)**; restricted scope remains OPEN | [#9](https://github.com/Svyable/collatz/pull/9) |
 | U1e | **Termination for the `r = 2` family**: F terminates for the `r = 2` frontier (`n ≡ 27 mod 32`, exit `g′ = 1`) — the uniform argument for a restricted family (note: 239/1667 of `r=2,h=2` don't close within 20 stages, so this needs more than a stage count). | 1 | 1 | OPEN | — |
+
+### Research piece — return-time descent (Sven's ranking #7)
+
+**Return-time descent for the iterated PP-0008 bridge** (also referenced
+as #9 in the additions message — same piece, ranking #7). The termination
+argument should be a return-time descent — a quantity that decreases over a
+complete return of the iterated bridge — rather than a one-step measure.
+One-step measures are dead: triply killed — U1b `159→607`, U1e `111→159`,
+S1 `27→31`; F closes 9,123/9,123 tested, no monotone measure known. The
+descent is over a full return, letting the bridge climb locally within a
+dyadic resolution.
+
+Status: backwards skeleton pending (a skeleton worker is producing it —
+reasoning only, no compute); compute waits until the skeleton lands and
+wave-1 landing clears. Wave-2 research piece, sequenced behind wave-1
+landing — and it belongs AFTER the connected bridge (see TOP landing
+priority above) proves the approach.
 
 ## Area P — Ports of the certified matrix files (do NOT re-derive)
 
@@ -104,6 +140,35 @@ horizon closes it.
 | S2 | **Slide-exit meetings** (cell 3's relocated frontier): pin the slide-exit meeting problem exactly (slide `(y_j−1) = (3/4)^j (y_0−1)`; even-h exits reached by sliding down) — certify a meeting identity for a slide-exit class or bottle the obstruction. | 1 | 1 | OPEN | — |
 | S3 | **Cycle-wide budget** (cell 4's next lemma): the pointwise basin-minimum lemma is FALSE (`n=11`, `T(7)=11`), so the budget must be cycle-wide — a quantity summed over the whole cycle that a meeting must decrease, turning a meeting into a descent. Pin it, test by replay, prove or bottle. | 2 | 1 | OPEN | — |
 | S4 | **Odd-h meeting identity, coordination/assembly**: the identity `T^{r+2k+4}(n) = T(m)` is the CERTIFICATION COORDINATOR's port — do NOT open a competing port PR. Assemble the cell-5 ingredients into the exact hypotheses the port needs, verify by hand + replay that they compose, and hand the assembly note to the coordinator. If they don't compose, bottle exactly which side condition fails. | 2 | 1 | OPEN | — |
+
+## Area I — Inverse bridge contraction (new certified piece + frontiers)
+
+| ID | Piece | Rank | Wave | Status | PR |
+|---|---|---|---|---|---|
+| I1 | **Inverse Bridge Contraction**: for `z = 27k-1`, `w = 24k-1` (`k ≥ 1`), `T²(w) = 2z+1` and `T³(6w+1) = 6z+1`; under the least-failure hypothesis `B(z) ↔ C(z)` (factor-six bridge traded for a factor-two companion). Full `C(z)` case analysis certified: `z = 4a+2` direct meeting; `z = 4a` reduces to `B(a)`; odd `g = 1` direct meeting; odd `g ≥ 2` reduces to `B(t)`, `t = (3^r·u − 1)/4`, with `t < z` for `r ≤ 3` and `t > z` for `r ≥ 4`. Written proof at Svyable/postprint `dd15214` (`research/collatz-inverse-bridge-contraction-20261210.md`); replay `scripts/inverse_bridge_replay.py` reproduces the note's 65,536-case counts exactly (direct_even=16384, even_reduce=16384, direct_odd=16384, odd_reduce=14336, nondecrease=2048). | 1 | 1 | **CERTIFIED** — `Collatz/Scaleup/InverseBridge.lean`, 26 theorems, core-only (`import Init`), standalone `lean` exit 0, zero sorry, `#print axioms [propext, Quot.sound]` only | [#12](https://github.com/Svyable/collatz/pull/12) (draft) |
+
+### The two TOP frontiers (exact statements)
+
+**(i) Uniform termination of F.** For every `n` satisfying `R(n)` whose
+§1 exit is even-`h`, the F-iteration lands on an origin `< n` in finitely
+many steps. No monotone measure known; intermediates balloon to
+7.75×10¹¹×`n`. (See also "The open gap, restated" above and Area U.)
+
+**(ii) The surviving inverse-bridge frontier.** Odd `z` with `r ≥ 4` and
+`g ≥ 2` within `z ≡ 26 mod 27` — exclude the least failing bridge `z`
+(new target: a smaller bridge transport for `t`, or a different inverse
+factor closing the residual class). Pinned as `inverseBridgeSurvivor` /
+`inverseBridgeObligation` in `Collatz/Scaleup/InverseBridge.lean`; NOT
+proved.
+
+### Generalization — wave-2/3 target
+
+A FAMILY of inverse transformations (substitutions of the `z = 27k-1`,
+`w = 24k-1` shape) covering the surviving classes. Pin the exact
+generalization question — which substitutions contract which surviving
+classes — BEFORE burning Lean time on it. Directive: instead of searching
+for smaller numbers inside the orbit, search for smaller versions of the
+problem itself.
 
 ## Area F/G/H — Retained supporting pieces (still open)
 
@@ -149,12 +214,18 @@ horizon closes it.
 
 ## Count (v2)
 
-5 certified files DONE (33 theorems across cells 1–5) · 5 ports (P1–P5) ·
+6 certified files DONE (33 theorems across cells 1–5 + 26 inverse-bridge
+theorems) · 5 ports (P1–P5) ·
 5 uniform-termination pieces (U1a–U1e) · 4 frontier pieces (S1–S4) ·
+1 inverse-bridge piece (I1, certified, PR #12) ·
 6 retained supporting pieces (F1, G1, H1–H4) · 4 wave-2/3 remainders
 (E1, E6, B6, B7) · 4 assemblies (B8, C6, F4, G2).
-Wave 1: U1a, U1b, U1c, U1e, P1–P5, S1–S4, F1, G1 (15 burners).
-Wave 2: U1d, A1–A3, H1–H4, F2–F3, E1, E6, B6, B7.
+Wave 1: U1a, U1b, U1c, U1e, P1–P5, S1–S4, F1, G1 (15 burners), plus I1
+(inverse-bridge contraction, certified, PR #12).
+Wave 2: U1d, A1–A3, H1–H4, F2–F3, E1, E6, B6, B7 — plus the return-time
+descent piece (ranking #7) and the inverse-transformation family, both
+sequenced behind wave-1 landing and (for return-time descent) behind the
+connected bridge.
 Wave 3: B8, C6, F4, G2 (assemblies, once dependencies land).
 
 ## Piece file layout
