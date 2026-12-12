@@ -115,7 +115,8 @@ def inS (rays : List (Nat × Nat × Nat × Nat)) (c : Nat) : Bool :=
 def S (rays : List (Nat × Nat × Nat × Nat)) (c : Nat) : Prop :=
   inS rays c = true
 
-/-- Mirror sparse rank (`PaidGlue.V`). -/
+/- Mirror sparse rank (`PaidGlue.V`). Plain block comment:
+   a doc comment cannot precede `open ... in`. -/
 open Classical in
 noncomputable def V (S : Nat → Prop) (c : Nat) : Nat :=
   if S c then c else 1769481 * c
@@ -183,11 +184,12 @@ private theorem rayHits_false_of_gt {r : Nat × Nat × Nat × Nat} {c : Nat}
   unfold Mirror.rayHits
   rw [List.any_eq_false]
   intro t _
-  show ((c == r.2.2.1 + r.2.2.2 * t) &&
-    Mirror.survives (r.1 + r.2.1 * t)) = false
+  show ¬((c == r.2.2.1 + r.2.2.2 * t) &&
+    Mirror.survives (r.1 + r.2.1 * t)) = true
   cases hbeq : (c == r.2.2.1 + r.2.2.2 * t) with
   | false => simp
   | true =>
+      exfalso
       have hct : c = r.2.2.1 + r.2.2.2 * t := beq_iff_eq.mp hbeq
       omega
 
@@ -217,7 +219,9 @@ private theorem liveRay_eq_rayHits {r : Nat × Nat × Nat × Nat} {c : Nat}
         · intro hsurv
           unfold Mirror.rayHits
           rw [List.any_eq_true]
-          refine ⟨t0, List.mem_range.mpr (by omega), ?_⟩
+          refine ⟨t0, List.mem_range.mpr (by
+            have hle := Nat.div_le_self (c - r.2.2.1) r.2.2.2
+            omega), ?_⟩
           simp only [Bool.and_eq_true, beq_iff_eq]
           exact ⟨heq.symm, hsurv⟩
       rw [hhit, survives_eq]
@@ -227,8 +231,8 @@ private theorem liveRay_eq_rayHits {r : Nat × Nat × Nat × Nat} {c : Nat}
         unfold Mirror.rayHits
         rw [List.any_eq_false]
         intro t _
-        show ((c == r.2.2.1 + r.2.2.2 * t) &&
-          Mirror.survives (r.1 + r.2.1 * t)) = false
+        show ¬((c == r.2.2.1 + r.2.2.2 * t) &&
+          Mirror.survives (r.1 + r.2.1 * t)) = true
         cases hbeq : (c == r.2.2.1 + r.2.2.2 * t) with
         | false => simp
         | true =>
@@ -310,10 +314,10 @@ theorem V_eq_rank {rays : List (Nat × Nat × Nat × Nat)}
   by_cases h : Mirror.S rays c
   · have h' : Up.sparse rays c = true := (hS c).mp h
     unfold Mirror.V Up.rank
-    split <;> split <;> simp_all
+    split <;> simp_all
   · have h' : ¬ Up.sparse rays c = true := fun hh => h ((hS c).mpr hh)
     unfold Mirror.V Up.rank
-    split <;> split <;> simp_all <;> omega
+    split <;> simp_all <;> omega
 
 /-- `Below` identification at a sparse parent: upstream
 `W c < W B` is mirror `V c < B` once `W = V` pointwise and
