@@ -7,6 +7,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 bash ../t1-stepon-assembly/verify.sh
 export LEAN_PATH="../t1-stepon-assembly:."
+# T1 verify.sh checks T1Assembly.lean but emits no olean for it.
+lean -DwarningAsError=true -o ../t1-stepon-assembly/T1Assembly.olean \
+  ../t1-stepon-assembly/T1Assembly.lean | tee T1Assembly-build.log
+! grep -q sorryAx T1Assembly-build.log
 lean -DwarningAsError=true -o Recursion.olean Recursion.lean | tee Recursion-build.log
 ! grep -q sorryAx Recursion-build.log
 lean -DwarningAsError=true -o Landing.olean Landing.lean | tee Landing-build.log
