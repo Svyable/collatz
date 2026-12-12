@@ -1,0 +1,75 @@
+name: Independent Principia profile214 audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_profile214_upstream.sh'
+      - '.github/workflows/profile214-upstream.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    # Upstream's own CI uses 360: a cold build of this tree takes longer
+    # than a hosted runner allows, and the first seeded run still rebuilds
+    # every file that differs from the build-cache commit.
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Checkout immutable public upstream
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: PrincipiaMathOrg/collatz-low-clocks
+          ref: 11eed2df36508618af4ec2a3df933af752e8d6d2
+          path: upstream
+          persist-credentials: false
+      # Mirrors upstream's own build.yml: several modules need 8 to 18 GB
+      # of memory each, and the stock runner has neither the disk nor the
+      # swap for a cold build. Without this the runner lost communication
+      # twice (runs 48488631873, 48491924241) ~85 minutes into a cold build.
+      - name: Disk space and swap (several modules need 8 to 18 GB of memory each)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost \
+            /usr/local/.ghcup /usr/share/swift "$AGENT_TOOLSDIRECTORY" || true
+          df -h /
+          avail=$(df --output=avail -BG / | tail -1 | tr -dc '0-9')
+          # keep about 25 GB for Mathlib and this repository's build
+          size=$(( avail > 57 ? 32 : (avail > 37 ? avail - 25 : 4) ))
+          sudo fallocate -l "${size}G" /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2
+          free -g
+          df -h /
+      - name: Restore the upstream build
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: upstream/.lake/build
+          key: profile214-audit-${{ hashFiles('upstream/lean-toolchain', 'upstream/lake-manifest.json') }}-11eed2df36508618af4ec2a3df933af752e8d6d2-${{ github.run_id }}
+          restore-keys: profile214-audit-${{ hashFiles('upstream/lean-toolchain', 'upstream/lake-manifest.json') }}-11eed2df36508618af4ec2a3df933af752e8d6d2-
+      # A cold build takes longer than a hosted runner allows, so when
+      # GitHub's cache is empty we start from the build made on Principia's
+      # build server (release "build-cache"). Lake rebuilds only the files
+      # that differ from it. Same mechanism as upstream's build.yml.
+      - name: Seed the build from Principia's build server
+        if: steps.restore.outputs.cache-matched-key == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download build-cache --repo PrincipiaMathOrg/collatz-low-clocks --pattern 'lowclocks-build.tar.zst' --dir /tmp
+          tar --zstd -xf /tmp/lowclocks-build.tar.zst -C upstream
+          rm /tmp/lowclocks-build.tar.zst
+          du -sh upstream/.lake/build
+      - name: Compile exact reductions and audit transitive axioms
+        working-directory: upstream
+        run: bash ../scripts/audit_profile214_upstream.sh
+      - name: Save the upstream build
+        # only a finished build: a partial cache would stop the next run from seeding from the build server
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: upstream/.lake/build
+          key: profile214-audit-${{ hashFiles('upstream/lean-toolchain', 'upstream/lake-manifest.json') }}-11eed2df36508618af4ec2a3df933af752e8d6d2-${{ github.run_id }}

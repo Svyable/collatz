@@ -6,6 +6,7 @@ import Collatz.PaidConnectivity
 import Collatz.RankedElimination
 import Collatz.PrincipiaShadow
 import Collatz.Certified
+import Collatz.Profile214
 import Collatz.PrincipiaAdjacent
 import Collatz.PrincipiaGateFree
 import Collatz.Scaleup.P1
