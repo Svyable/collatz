@@ -29,10 +29,10 @@ theorem shortcut_shift (n K : Nat) :
     shortcut (n+2*K) = if n % 2 = 0 then shortcut n+K else shortcut n+3*K := by
   by_cases hn : n % 2 = 0
   · have hs : (n+2*K) % 2 = 0 := by omega
-    simp only [shortcut, hn, hs, if_true]
+    simp only [shortcut, hn, hs, ite_true]
     omega
   · have hs : ¬ (n+2*K) % 2 = 0 := by omega
-    simp only [shortcut, hn, hs, if_false]
+    simp only [shortcut, hn, hs, ite_false]
     omega
 
 theorem shortcut_lower (n : Nat) : n/2 ≤ shortcut n := by
@@ -181,7 +181,8 @@ theorem perturbation_test : TailPeriod (fun n => n ≠ 1) 2 1 ∧
   constructor
   · intro n hn
     omega
-  · decide
+  · unfold Defect shortcut
+    decide
 
 /-- Heuristic null: an arbitrary finite all-true prefix says nothing about
 the next label, absent the structural hypotheses. -/
