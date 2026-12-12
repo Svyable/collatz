@@ -66,8 +66,14 @@ theorem stackOffset_telescope (e : Int) (rest : List Int) :
           rw [ihf]
           have hlast : (f :: g :: rest).getLast? = (g :: rest).getLast? := rfl
           rw [hlast]
-          unfold clockOffset
-          omega
+          obtain ⟨l, hl⟩ : ∃ l, (g :: rest).getLast? = some l := by
+            induction rest generalizing g with
+            | nil => exact ⟨g, rfl⟩
+            | cons a t ih =>
+                obtain ⟨l, hl⟩ := ih (g := a)
+                exact ⟨l, hl⟩
+          rw [hl]
+          simp [clockOffset]
 
 /-- No net asynchrony from pure orbit joins: any stack returning to
 its starting stride valuation has total clock offset zero,
@@ -87,8 +93,9 @@ def pathRank : List Nat → Nat
 not raise the minimax cost. -/
 theorem pathRank_cons_le {r : Nat} {rest : List Nat}
     (h : r ≤ pathRank rest) :
-    pathRank (r :: rest) = pathRank rest :=
-  max_eq_right h
+    pathRank (r :: rest) = pathRank rest := by
+  show max r (pathRank rest) = pathRank rest
+  omega
 
 /-- The minimax cost bounds every anchor rank on the path. -/
 theorem le_pathRank {r : Nat} {rest : List Nat} (h : r ∈ rest) :
