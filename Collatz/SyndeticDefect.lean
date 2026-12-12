@@ -200,6 +200,23 @@ theorem zero_boundary : Invariant (fun n => n = 0) ∧
   · intro n hn
     omega
 
+/-- Sharpness: for the label of multiples of three, defects occur
+exactly at the class 3 modulo 6. No smaller universal block factor works. -/
+theorem sharp_mod_three (n : Nat) :
+    Defect (fun n => n % 3 = 0) n ↔ n % 6 = 3 := by
+  unfold Defect shortcut
+  split <;> omega
+
+theorem sharp_gap (k : Nat) :
+    ∀ n, 6*k+4 ≤ n → n < 6*k+9 →
+      ¬ Defect (fun n => n % 3 = 0) n := by
+  intro n hl hu h
+  have he := (sharp_mod_three n).mp h
+  omega
+
+#print axioms sharp_mod_three
+#print axioms sharp_gap
+
 #print axioms tail_shift
 #print axioms shortcut_shift
 #print axioms shortcut_lower
