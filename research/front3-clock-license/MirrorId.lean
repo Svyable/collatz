@@ -243,7 +243,8 @@ private theorem liveRay_eq_rayHits {r : Nat × Nat × Nat × Nat} {c : Nat}
             have htt : t = t0 := by
               rw [← ht0, hsub]
               exact (Nat.mul_div_cancel_left t hd).symm
-            omega
+            rw [htt] at hct
+            exact hct.symm
       rw [hmiss]
       unfold Up.liveRay
       simp [hguard, ht0, heq]
