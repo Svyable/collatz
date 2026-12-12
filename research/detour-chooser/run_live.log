@@ -1,0 +1,74 @@
+template: n=48614395 WIN m=42631167 word=EEEEEEEEOOEOOOOOOOOOOOOOOO depths n=4 m=26 gate=True V=16
+control-n17: n=17 WIN m=15 word=EEOOOO depths n=3 m=6 gate=True V=3
+n31: n=31 MISS expanded=44 best_budget=5 best_tail=5 closest=63 via EEOOOOOO max_finite_v3C=6 best_detour=EEOO bud=4
+n27: n=27 MISS expanded=37 best_budget=2 best_tail=2 closest=55 via EEOOO max_finite_v3C=3 best_detour=EEOOEE bud=2
+n39: n=39 MISS expanded=39 best_budget=3 best_tail=3 closest=79 via EEOOOO max_finite_v3C=4 best_detour=EEOO bud=2
+n47: n=47 MISS expanded=44 best_budget=5 best_tail=5 closest=63 via EEOOOOOO max_finite_v3C=6 best_detour=EEOO bud=4
+r1-u5: n=9 MISS expanded=31 best_budget=2 best_tail=2 closest=19 via EEOO max_finite_v3C=2 best_detour=EEOEE bud=2
+r1-u13: n=25 MISS expanded=32 best_budget=2 best_tail=2 closest=51 via EEOO max_finite_v3C=2 best_detour=EEEEEEOE bud=2
+r1-u17: n=33 MISS expanded=35 best_budget=4 best_tail=4 closest=39 via EEOOEOOO max_finite_v3C=2 best_detour=EEOEE bud=4
+r1-u29: n=57 MISS expanded=29 best_budget=2 best_tail=2 closest=115 via EEOO max_finite_v3C=2 best_detour=EEOEE bud=2
+r1-u41: n=81 MISS expanded=31 best_budget=2 best_tail=2 closest=163 via EEOO max_finite_v3C=2 best_detour=EEOEE bud=2
+r1-u101: n=201 MISS expanded=29 best_budget=2 best_tail=2 closest=403 via EEOO max_finite_v3C=2 best_detour=EEOEE bud=2
+r1-u201: n=401 MISS expanded=40 best_budget=3 best_tail=3 closest=475 via EEOOOEOO max_finite_v3C=3 best_detour=EEOOEE bud=3
+r1-u401: n=801 MISS expanded=34 best_budget=4 best_tail=4 closest=1603 via EEOO max_finite_v3C=2 best_detour=EEEEEEOEOE bud=4
+R11 k=0: B=10 WIN m=7 word=EOEOOO depth_m=6 gate=True V=4 rho=0
+R11 k=1: B=154 MISS expanded=6 best_budget=1 best_tail=1 closest=154 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=2: B=298 MISS expanded=6 best_budget=1 best_tail=1 closest=298 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=3: B=442 MISS expanded=7 best_budget=2 best_tail=2 closest=442 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=4: B=586 MISS expanded=6 best_budget=1 best_tail=1 closest=586 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=5: B=730 MISS expanded=6 best_budget=1 best_tail=1 closest=730 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=6: B=874 MISS expanded=7 best_budget=2 best_tail=2 closest=874 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=7: B=1018 MISS expanded=6 best_budget=1 best_tail=1 closest=1018 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=8: B=1162 MISS expanded=6 best_budget=1 best_tail=1 closest=1162 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=9: B=1306 WIN m=687 word=EOEOOOO depth_m=7 gate=True V=5 rho=0
+R11 k=10: B=1450 MISS expanded=6 best_budget=1 best_tail=1 closest=1450 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=11: B=1594 MISS expanded=6 best_budget=1 best_tail=1 closest=1594 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=12: B=1738 MISS expanded=7 best_budget=2 best_tail=2 closest=1738 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=13: B=1882 MISS expanded=6 best_budget=1 best_tail=1 closest=1882 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=14: B=2026 MISS expanded=6 best_budget=1 best_tail=1 closest=2026 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=15: B=2170 MISS expanded=7 best_budget=2 best_tail=2 closest=2170 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=16: B=2314 MISS expanded=6 best_budget=1 best_tail=1 closest=2314 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=17: B=2458 MISS expanded=6 best_budget=1 best_tail=1 closest=2458 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=18: B=2602 WIN m=2055 word=EOEOOO depth_m=6 gate=True V=4 rho=0
+R11 k=19: B=2746 MISS expanded=6 best_budget=1 best_tail=1 closest=2746 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=20: B=2890 MISS expanded=6 best_budget=1 best_tail=1 closest=2890 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=21: B=3034 MISS expanded=7 best_budget=2 best_tail=2 closest=3034 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=22: B=3178 MISS expanded=6 best_budget=1 best_tail=1 closest=3178 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=23: B=3322 MISS expanded=6 best_budget=1 best_tail=1 closest=3322 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=24: B=3466 MISS expanded=7 best_budget=2 best_tail=2 closest=3466 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=25: B=3610 MISS expanded=6 best_budget=1 best_tail=1 closest=3610 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=26: B=3754 MISS expanded=6 best_budget=1 best_tail=1 closest=3754 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=27: B=3898 WIN m=3079 word=EOEOOO depth_m=6 gate=True V=4 rho=0
+R11 k=28: B=4042 MISS expanded=6 best_budget=1 best_tail=1 closest=4042 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=29: B=4186 MISS expanded=6 best_budget=1 best_tail=1 closest=4186 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=30: B=4330 MISS expanded=7 best_budget=2 best_tail=2 closest=4330 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=31: B=4474 MISS expanded=6 best_budget=1 best_tail=1 closest=4474 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=32: B=4618 MISS expanded=6 best_budget=1 best_tail=1 closest=4618 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=33: B=4762 MISS expanded=7 best_budget=2 best_tail=2 closest=4762 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=34: B=4906 MISS expanded=6 best_budget=1 best_tail=1 closest=4906 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=35: B=5050 MISS expanded=6 best_budget=1 best_tail=1 closest=5050 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=36: B=5194 WIN m=1215 word=EOEOOOOOO depth_m=9 gate=True V=7 rho=0
+R11 k=37: B=5338 MISS expanded=6 best_budget=1 best_tail=1 closest=5338 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=38: B=5482 MISS expanded=6 best_budget=1 best_tail=1 closest=5482 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=39: B=5626 MISS expanded=7 best_budget=2 best_tail=2 closest=5626 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=40: B=5770 MISS expanded=6 best_budget=1 best_tail=1 closest=5770 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=41: B=5914 MISS expanded=6 best_budget=1 best_tail=1 closest=5914 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=42: B=6058 MISS expanded=7 best_budget=2 best_tail=2 closest=6058 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=43: B=6202 MISS expanded=6 best_budget=1 best_tail=1 closest=6202 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=44: B=6346 MISS expanded=6 best_budget=1 best_tail=1 closest=6346 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=45: B=6490 WIN m=5127 word=EOEOOO depth_m=6 gate=True V=4 rho=0
+R11 k=46: B=6634 MISS expanded=6 best_budget=1 best_tail=1 closest=6634 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=47: B=6778 MISS expanded=6 best_budget=1 best_tail=1 closest=6778 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=48: B=6922 MISS expanded=7 best_budget=2 best_tail=2 closest=6922 via  max_finite_v3C=1 rho=0 best_detour=EOE bud=2
+R11 k=49: B=7066 MISS expanded=6 best_budget=1 best_tail=1 closest=7066 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=500: B=72010 MISS expanded=6 best_budget=1 best_tail=1 closest=72010 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=20502: B=2952298 WIN m=1555119 word=EOEOOOO depth_m=7 gate=True V=5 rho=0
+R11 k=562786: B=81041194 MISS expanded=6 best_budget=1 best_tail=1 closest=81041194 via  max_finite_v3C=1 rho=0 best_detour=E bud=1
+R11 k=780534: B=112396906 WIN m=88807431 word=EOEOOO depth_m=6 gate=True V=4 rho=0
+
+HIT RATE (best-first):
+  one-halving: 2/14
+  residual11: 8/54
+  bfs agrees on all one-halving: True
+  bfs agrees on all residual11: True
