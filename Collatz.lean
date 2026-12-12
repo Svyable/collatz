@@ -5,6 +5,7 @@ import Collatz.ParentGateAtlas
 import Collatz.PaidConnectivity
 import Collatz.RankedElimination
 import Collatz.PrincipiaShadow
+import Collatz.PrincipiaSparseShadow
 import Collatz.Certified
 import Collatz.PrincipiaAdjacent
 import Collatz.PrincipiaGateFree

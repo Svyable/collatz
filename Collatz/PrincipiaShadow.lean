@@ -168,8 +168,31 @@ theorem adjacent_subfamily_no_uniform_meeting (N : ℕ) :
     obtain ⟨q, hq⟩ := lift_dvd N j hj
     exact ⟨32256 * q, by rw [hr, hq]; ring⟩
 
+/-- A prescribed shadow height, not merely an existential witness. -/
+theorem adjacent_no_meeting_at_height (N h : ℕ) (cap : N+13 ≤ 6*h) :
+    ∀ i ≤ N, ∀ j ≤ N,
+      collatzStep^[i] (3178 + 4608 * liftIndex 7 h) ≠
+        collatzStep^[j] (28601 + 41472 * liftIndex 7 h) := by
+  have he := lift_index_eq 7 h
+  have hl : (3178 + 4608 * liftIndex 7 h)+406 = 3584*64^h := by omega
+  have hr : (28601 + 41472 * liftIndex 7 h)+3655 = 32256*64^h := by omega
+  have dvd (i : ℕ) (hi : i ≤ N) : 2^(i+13) ∣ (64:ℕ)^h := by
+    rw [show (64:ℕ)=2^6 by decide, ← pow_mul]
+    exact pow_dvd_pow 2 (by omega)
+  refine no_meet_of_shadow N _ _ 406 3655 subA subB
+    (by decide) (by decide) subA_closed subB_closed
+    subA_bounded subB_bounded (by decide) ?_ ?_
+  · intro i hi
+    obtain ⟨q,hq⟩ := dvd i hi
+    exact ⟨3584*q, by rw [hl,hq]; ring⟩
+  · intro i hi
+    obtain ⟨q,hq⟩ := dvd i hi
+    exact ⟨32256*q, by rw [hr,hq]; ring⟩
+
 end Collatz.PrincipiaShadow
 
 #print axioms Collatz.PrincipiaShadow.shadow_iter
 #print axioms Collatz.PrincipiaShadow.profile_no_uniform_meeting
 #print axioms Collatz.PrincipiaShadow.adjacent_subfamily_no_uniform_meeting
+
+#print axioms Collatz.PrincipiaShadow.adjacent_no_meeting_at_height
