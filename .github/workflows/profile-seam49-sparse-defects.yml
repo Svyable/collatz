@@ -1,0 +1,18 @@
+name: Profile seam-49 sparse defects
+on:
+  pull_request:
+    paths:
+      - 'research/profile-seam49-sparse-defects/**'
+      - '.github/workflows/profile-seam49-sparse-defects.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node research/profile-seam49-sparse-defects/verify.mjs
