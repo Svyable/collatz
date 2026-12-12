@@ -1,0 +1,5 @@
+'CollatzK118.two_run_t_bound' depends on axioms: [propext]
+'CollatzK118.least_j_bound' depends on axioms: [propext]
+'CollatzK118.sterile' depends on axioms: [propext, Quot.sound]
+'CollatzK118.jump_endpoint_s1' depends on axioms: [propext, Quot.sound]
+'CollatzK118.jump_endpoint_s3' depends on axioms: [propext, Quot.sound]
