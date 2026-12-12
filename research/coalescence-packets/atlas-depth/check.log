@@ -1,0 +1,3 @@
+'CollatzAtlasDepth.not_depth_five' depends on axioms: [propext, Quot.sound]
+'CollatzAtlasDepth.depth_six' depends on axioms: [propext, Quot.sound]
+269800 inverse layer states, 450 exact-depth samples
