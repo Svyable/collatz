@@ -1,6 +1,6 @@
 # Syndetic orbit-invariance defects (free variant)
 
-Status: written proof and independent bounded computational replay; kernel certification pending on this branch. This is a free variant of the invariant-label obstruction, not a resolution of the formal-conjectures Collatz theorem and not a mathematical priority claim.
+Status: strict local kernel replay passed on Lean v4.35.0-rc2, exit 0; all 16 named declarations report only standard axioms (no admitted holes). Exact-head CI still required. Written proof and independent bounded computational replay included. This is a free variant of the invariant-label obstruction, not a resolution of the formal-conjectures Collatz theorem and not a mathematical priority claim.
 
 ## Scan and source pins
 
@@ -28,6 +28,10 @@ Pyramid → bridge → clone → reflect: the period-collapse theorem is an impo
 Independent exact integer enumeration: all 8,166 nonconstant binary residue masks for m=2..12, with 2m residues per mask, had at least one defect; the maximum cyclic defect gap divided by m was 2, attained at m=3, mask {0}. Maximum gaps for m=2..12: 3,6,7,8,12,12,13,18,19,18,24. This is computational evidence, not the universal theorem. Positive: constant label. Falsifier: multiples of 3 have gaps of 5 defect-free integers. Boundary: zero is its own component. Perturbation pair: True and n != 1 agree from 2 onward, but the latter is not invariant at 1. Heuristic null: any finite all-true prefix can be extended to a disagreeing label without structural assumptions.
 
 ## Replay and acceptance
+
+Independent replay: `python3 scripts/syndetic_defects_replay.py` (finite sanity, not a proof).
+
+Local replay repaired a pre-existing unused simp argument in `ResidueObstruction.lean`, two deprecated simp names, and the decidability test; no statement changed. The final proof blob is `bd8cba5e9e8eafb62edfc76ff551684b58d9af3d`, the repaired dependency blob `0f8864830f30a985bb85a49461af94b77f3b57db`. Both were compiled in the isolated replay with warnings as errors.
 
 From repo root, with pinned Lean:
     export LEAN_PATH=.
