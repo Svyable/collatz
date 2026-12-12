@@ -1,10 +1,10 @@
 name: Verify syndetic residue defects
 on:
   pull_request:
-    paths: ['Collatz/SyndeticDefect.lean', 'Collatz/ResidueObstruction.lean', 'Collatz/FiniteGate.lean', 'lean-toolchain', '.github/workflows/syndetic-defects.yml']
+    paths: ['Collatz/SyndeticDefect.lean', 'Collatz/ResidueObstruction.lean', 'Collatz/FiniteGate.lean', 'lean-toolchain', 'scripts/syndetic_defects_replay.py', '.github/workflows/syndetic-defects.yml']
   push:
     branches: [main]
-    paths: ['Collatz/SyndeticDefect.lean', 'Collatz/ResidueObstruction.lean', 'Collatz/FiniteGate.lean', 'lean-toolchain', '.github/workflows/syndetic-defects.yml']
+    paths: ['Collatz/SyndeticDefect.lean', 'Collatz/ResidueObstruction.lean', 'Collatz/FiniteGate.lean', 'lean-toolchain', 'scripts/syndetic_defects_replay.py', '.github/workflows/syndetic-defects.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +19,8 @@ jobs:
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           build: false
+      - name: Independent finite sanity replay
+        run: python3 scripts/syndetic_defects_replay.py
       - name: Kernel replay with warnings fatal
         run: |
           set -euo pipefail
