@@ -27,9 +27,10 @@ Formalized here, core-only Lean, exact labels:
   example's joins are computational (see `anchor_minimax.py`);
   no Residual11 discharge is claimed from it.
 
-What is NOT proved here: that a concrete orbit join's clock offset
-equals the stride-valuation difference (that is the arithmetic
-input, per join), and any Collatz statement. -/
+The per-join arithmetic input (an exact join's clock offset
+equals the stride-valuation difference) is proved in the final
+section below (`join_balance` / `join_clock_offset`), in
+cross-multiplied parity-word landing form. No Collatz statement. -/
 
 namespace OrbitJoin
 
@@ -66,11 +67,11 @@ theorem stackOffset_telescope (e : Int) (rest : List Int) :
           rw [ihf]
           have hlast : (f :: g :: rest).getLast? = (g :: rest).getLast? := rfl
           rw [hlast]
-          obtain ⟨l, hl⟩ : ∃ l, (g :: rest).getLast? = some l :=
-            ⟨_, List.getLast?_eq_some_getLast (List.cons_ne_nil g rest)⟩
-          rw [hl]
-          simp only [clockOffset, Option.getD_some]
-          omega
+          cases hl : (g :: rest).getLast? with
+          | none =>
+              rw [List.getLast?_eq_none_iff] at hl
+              simp at hl
+          | some l => simp only [clockOffset, Option.getD_some]; omega
 
 /-- No net asynchrony from pure orbit joins: any stack returning to
 its starting stride valuation has total clock offset zero,

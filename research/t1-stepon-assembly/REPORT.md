@@ -119,9 +119,9 @@ open gates.
    2-adic valuation uniqueness (`pow_two_mul_odd_inj`). Axioms
    `[propext, Quot.sound]`. Remaining per-word check: a concrete
    parity word lands in that form (same shape as `iterStep` rays).
-   Also fixed `stackOffset_telescope`, which did not compile on
-   Lean 4.35.0-rc2 as committed (`ih (g := a)` name error +
-   closing `simp` short of `omega`).
+   `stackOffset_telescope` was fixed independently on the #87
+   branch (getLast? case split + `omega` endpoint arithmetic);
+   this packet adds the per-join section on top of that fix.
 2. **Anchor minimax on the pinned residual 222 (computational,
    exact counts; `anchor222/anchor222.py`, model pinned in its
    docstring: alternating join/paid, cap-48 legs, anchors
