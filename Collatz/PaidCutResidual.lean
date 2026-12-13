@@ -404,7 +404,6 @@ theorem climb_formula {m j : ℕ} (hj : j < m) :
       have hjm : j < m := by omega
       have hstep : collatzStep (3 ^ j * 2 ^ (m - j) - 1)
           = 3 ^ (j + 1) * 2 ^ (m - (j + 1)) - 1 := by
-        have h1 : 1 ≤ m - (j + 1) + 1 := by omega
         have hsplit : m - j = (m - (j + 1)) + 1 := by omega
         have hpos : 0 < 3 ^ j * 2 ^ (m - (j + 1)) := by positivity
         have hform : 3 ^ j * 2 ^ (m - j) - 1
@@ -413,14 +412,12 @@ theorem climb_formula {m j : ℕ} (hj : j < m) :
           have : 3 ^ j * (2 ^ (m - (j + 1)) * 2)
               = 2 * (3 ^ j * 2 ^ (m - (j + 1))) := by ring
           omega
-        rw [hform]
-        unfold collatzStep
-        rw [if_neg (by omega)]
         have h3 : 3 ^ (j + 1) = 3 * 3 ^ j := by rw [pow_succ]; ring
-        rw [h3]
         have hX : 3 * 3 ^ j * 2 ^ (m - (j + 1))
             = 3 * (3 ^ j * 2 ^ (m - (j + 1))) := by ring
-        omega
+        rw [hform, h3]
+        unfold collatzStep
+        split <;> omega
       rw [Function.iterate_succ_apply', ih hjm, hstep]
 
 /-- Borrow wall: for every lookahead bound `K` (in particular `K = 10`)
