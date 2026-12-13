@@ -70,9 +70,17 @@ theorem residual_no_crossing_le_five {n : ℕ}
       unfold collatzStep; split <;> omega
     have s5 : collatzStep (54 * t + 13) = 81 * t + 20 := by
       unfold collatzStep; split <;> omega
-    interval_cases k <;>
-      simp only [Function.iterate_succ_apply', Function.iterate_one,
-        s1, s2, s3, s4, s5] <;> omega
+    interval_cases k
+    · show 32 * t + 7 < collatzStep (32 * t + 7)
+      rw [s1]; omega
+    · show 32 * t + 7 < collatzStep (collatzStep (32 * t + 7))
+      rw [s1, s2]; omega
+    · show 32 * t + 7 < collatzStep (collatzStep (collatzStep (32 * t + 7)))
+      rw [s1, s2, s3]; omega
+    · show 32 * t + 7 < collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 7))))
+      rw [s1, s2, s3, s4]; omega
+    · show 32 * t + 7 < collatzStep (collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 7)))))
+      rw [s1, s2, s3, s4, s5]; omega
   · -- r = 15
     have s1 : collatzStep (32 * t + 15) = 48 * t + 23 := by
       unfold collatzStep; split <;> omega
@@ -84,9 +92,17 @@ theorem residual_no_crossing_le_five {n : ℕ}
       unfold collatzStep; split <;> omega
     have s5 : collatzStep (162 * t + 80) = 81 * t + 40 := by
       unfold collatzStep; split <;> omega
-    interval_cases k <;>
-      simp only [Function.iterate_succ_apply', Function.iterate_one,
-        s1, s2, s3, s4, s5] <;> omega
+    interval_cases k
+    · show 32 * t + 15 < collatzStep (32 * t + 15)
+      rw [s1]; omega
+    · show 32 * t + 15 < collatzStep (collatzStep (32 * t + 15))
+      rw [s1, s2]; omega
+    · show 32 * t + 15 < collatzStep (collatzStep (collatzStep (32 * t + 15)))
+      rw [s1, s2, s3]; omega
+    · show 32 * t + 15 < collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 15))))
+      rw [s1, s2, s3, s4]; omega
+    · show 32 * t + 15 < collatzStep (collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 15)))))
+      rw [s1, s2, s3, s4, s5]; omega
   · -- r = 27
     have s1 : collatzStep (32 * t + 27) = 48 * t + 41 := by
       unfold collatzStep; split <;> omega
@@ -98,9 +114,17 @@ theorem residual_no_crossing_le_five {n : ℕ}
       unfold collatzStep; split <;> omega
     have s5 : collatzStep (54 * t + 47) = 81 * t + 71 := by
       unfold collatzStep; split <;> omega
-    interval_cases k <;>
-      simp only [Function.iterate_succ_apply', Function.iterate_one,
-        s1, s2, s3, s4, s5] <;> omega
+    interval_cases k
+    · show 32 * t + 27 < collatzStep (32 * t + 27)
+      rw [s1]; omega
+    · show 32 * t + 27 < collatzStep (collatzStep (32 * t + 27))
+      rw [s1, s2]; omega
+    · show 32 * t + 27 < collatzStep (collatzStep (collatzStep (32 * t + 27)))
+      rw [s1, s2, s3]; omega
+    · show 32 * t + 27 < collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 27))))
+      rw [s1, s2, s3, s4]; omega
+    · show 32 * t + 27 < collatzStep (collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 27)))))
+      rw [s1, s2, s3, s4, s5]; omega
   · -- r = 31
     have s1 : collatzStep (32 * t + 31) = 48 * t + 47 := by
       unfold collatzStep; split <;> omega
@@ -112,9 +136,17 @@ theorem residual_no_crossing_le_five {n : ℕ}
       unfold collatzStep; split <;> omega
     have s5 : collatzStep (162 * t + 161) = 243 * t + 242 := by
       unfold collatzStep; split <;> omega
-    interval_cases k <;>
-      simp only [Function.iterate_succ_apply', Function.iterate_one,
-        s1, s2, s3, s4, s5] <;> omega
+    interval_cases k
+    · show 32 * t + 31 < collatzStep (32 * t + 31)
+      rw [s1]; omega
+    · show 32 * t + 31 < collatzStep (collatzStep (32 * t + 31))
+      rw [s1, s2]; omega
+    · show 32 * t + 31 < collatzStep (collatzStep (collatzStep (32 * t + 31)))
+      rw [s1, s2, s3]; omega
+    · show 32 * t + 31 < collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 31))))
+      rw [s1, s2, s3, s4]; omega
+    · show 32 * t + 31 < collatzStep (collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 31)))))
+      rw [s1, s2, s3, s4, s5]; omega
 
 /-- Non-residual classes: a strictly paid crossing exists within five
 steps. The hypothesis `1 < n` is sharp: `collatzStep^[2] 1 = 1` is
@@ -137,25 +169,22 @@ theorem nonresidual_crossing_le_five {n : ℕ} (hn : 1 < n)
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t) = 16 * t := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t) < 32 * t
+    rw [s1]; omega
   · -- r = 1, crossing at k = 2: 24 * t + 1 < 32 * t + 1
     refine ⟨2, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 1) = 48 * t + 2 := by
       unfold collatzStep; split <;> omega
     have s2 : collatzStep (48 * t + 2) = 24 * t + 1 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2]
-    omega
+    show collatzStep (collatzStep (32 * t + 1)) < 32 * t + 1
+    rw [s1, s2]; omega
   · -- r = 2, crossing at k = 1: 16 * t + 1 < 32 * t + 2
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 2) = 16 * t + 1 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 2) < 32 * t + 2
+    rw [s1]; omega
   · -- r = 3, crossing at k = 4: 18 * t + 2 < 32 * t + 3
     refine ⟨4, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 3) = 48 * t + 5 := by
@@ -166,56 +195,49 @@ theorem nonresidual_crossing_le_five {n : ℕ} (hn : 1 < n)
       unfold collatzStep; split <;> omega
     have s4 : collatzStep (36 * t + 4) = 18 * t + 2 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2, s3, s4]
-    omega
+    show collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 3)))) < 32 * t + 3
+    rw [s1, s2, s3, s4]; omega
   · -- r = 4, crossing at k = 1: 16 * t + 2 < 32 * t + 4
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 4) = 16 * t + 2 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 4) < 32 * t + 4
+    rw [s1]; omega
   · -- r = 5, crossing at k = 2: 24 * t + 4 < 32 * t + 5
     refine ⟨2, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 5) = 48 * t + 8 := by
       unfold collatzStep; split <;> omega
     have s2 : collatzStep (48 * t + 8) = 24 * t + 4 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2]
-    omega
+    show collatzStep (collatzStep (32 * t + 5)) < 32 * t + 5
+    rw [s1, s2]; omega
   · -- r = 6, crossing at k = 1: 16 * t + 3 < 32 * t + 6
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 6) = 16 * t + 3 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 6) < 32 * t + 6
+    rw [s1]; omega
   · exact absurd (by omega : n % 32 = 7 ∨ n % 32 = 15 ∨ n % 32 = 27 ∨ n % 32 = 31) hr
   · -- r = 8, crossing at k = 1: 16 * t + 4 < 32 * t + 8
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 8) = 16 * t + 4 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 8) < 32 * t + 8
+    rw [s1]; omega
   · -- r = 9, crossing at k = 2: 24 * t + 7 < 32 * t + 9
     refine ⟨2, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 9) = 48 * t + 14 := by
       unfold collatzStep; split <;> omega
     have s2 : collatzStep (48 * t + 14) = 24 * t + 7 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2]
-    omega
+    show collatzStep (collatzStep (32 * t + 9)) < 32 * t + 9
+    rw [s1, s2]; omega
   · -- r = 10, crossing at k = 1: 16 * t + 5 < 32 * t + 10
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 10) = 16 * t + 5 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 10) < 32 * t + 10
+    rw [s1]; omega
   · -- r = 11, crossing at k = 5: 27 * t + 10 < 32 * t + 11
     refine ⟨5, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 11) = 48 * t + 17 := by
@@ -228,56 +250,49 @@ theorem nonresidual_crossing_le_five {n : ℕ} (hn : 1 < n)
       unfold collatzStep; split <;> omega
     have s5 : collatzStep (54 * t + 20) = 27 * t + 10 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2, s3, s4, s5]
-    omega
+    show collatzStep (collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 11))))) < 32 * t + 11
+    rw [s1, s2, s3, s4, s5]; omega
   · -- r = 12, crossing at k = 1: 16 * t + 6 < 32 * t + 12
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 12) = 16 * t + 6 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 12) < 32 * t + 12
+    rw [s1]; omega
   · -- r = 13, crossing at k = 2: 24 * t + 10 < 32 * t + 13
     refine ⟨2, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 13) = 48 * t + 20 := by
       unfold collatzStep; split <;> omega
     have s2 : collatzStep (48 * t + 20) = 24 * t + 10 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2]
-    omega
+    show collatzStep (collatzStep (32 * t + 13)) < 32 * t + 13
+    rw [s1, s2]; omega
   · -- r = 14, crossing at k = 1: 16 * t + 7 < 32 * t + 14
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 14) = 16 * t + 7 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 14) < 32 * t + 14
+    rw [s1]; omega
   · exact absurd (by omega : n % 32 = 7 ∨ n % 32 = 15 ∨ n % 32 = 27 ∨ n % 32 = 31) hr
   · -- r = 16, crossing at k = 1: 16 * t + 8 < 32 * t + 16
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 16) = 16 * t + 8 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 16) < 32 * t + 16
+    rw [s1]; omega
   · -- r = 17, crossing at k = 2: 24 * t + 13 < 32 * t + 17
     refine ⟨2, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 17) = 48 * t + 26 := by
       unfold collatzStep; split <;> omega
     have s2 : collatzStep (48 * t + 26) = 24 * t + 13 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2]
-    omega
+    show collatzStep (collatzStep (32 * t + 17)) < 32 * t + 17
+    rw [s1, s2]; omega
   · -- r = 18, crossing at k = 1: 16 * t + 9 < 32 * t + 18
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 18) = 16 * t + 9 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 18) < 32 * t + 18
+    rw [s1]; omega
   · -- r = 19, crossing at k = 4: 18 * t + 11 < 32 * t + 19
     refine ⟨4, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 19) = 48 * t + 29 := by
@@ -288,32 +303,28 @@ theorem nonresidual_crossing_le_five {n : ℕ} (hn : 1 < n)
       unfold collatzStep; split <;> omega
     have s4 : collatzStep (36 * t + 22) = 18 * t + 11 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2, s3, s4]
-    omega
+    show collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 19)))) < 32 * t + 19
+    rw [s1, s2, s3, s4]; omega
   · -- r = 20, crossing at k = 1: 16 * t + 10 < 32 * t + 20
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 20) = 16 * t + 10 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 20) < 32 * t + 20
+    rw [s1]; omega
   · -- r = 21, crossing at k = 2: 24 * t + 16 < 32 * t + 21
     refine ⟨2, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 21) = 48 * t + 32 := by
       unfold collatzStep; split <;> omega
     have s2 : collatzStep (48 * t + 32) = 24 * t + 16 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2]
-    omega
+    show collatzStep (collatzStep (32 * t + 21)) < 32 * t + 21
+    rw [s1, s2]; omega
   · -- r = 22, crossing at k = 1: 16 * t + 11 < 32 * t + 22
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 22) = 16 * t + 11 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 22) < 32 * t + 22
+    rw [s1]; omega
   · -- r = 23, crossing at k = 5: 27 * t + 20 < 32 * t + 23
     refine ⟨5, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 23) = 48 * t + 35 := by
@@ -326,56 +337,49 @@ theorem nonresidual_crossing_le_five {n : ℕ} (hn : 1 < n)
       unfold collatzStep; split <;> omega
     have s5 : collatzStep (54 * t + 40) = 27 * t + 20 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2, s3, s4, s5]
-    omega
+    show collatzStep (collatzStep (collatzStep (collatzStep (collatzStep (32 * t + 23))))) < 32 * t + 23
+    rw [s1, s2, s3, s4, s5]; omega
   · -- r = 24, crossing at k = 1: 16 * t + 12 < 32 * t + 24
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 24) = 16 * t + 12 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 24) < 32 * t + 24
+    rw [s1]; omega
   · -- r = 25, crossing at k = 2: 24 * t + 19 < 32 * t + 25
     refine ⟨2, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 25) = 48 * t + 38 := by
       unfold collatzStep; split <;> omega
     have s2 : collatzStep (48 * t + 38) = 24 * t + 19 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2]
-    omega
+    show collatzStep (collatzStep (32 * t + 25)) < 32 * t + 25
+    rw [s1, s2]; omega
   · -- r = 26, crossing at k = 1: 16 * t + 13 < 32 * t + 26
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 26) = 16 * t + 13 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 26) < 32 * t + 26
+    rw [s1]; omega
   · exact absurd (by omega : n % 32 = 7 ∨ n % 32 = 15 ∨ n % 32 = 27 ∨ n % 32 = 31) hr
   · -- r = 28, crossing at k = 1: 16 * t + 14 < 32 * t + 28
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 28) = 16 * t + 14 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 28) < 32 * t + 28
+    rw [s1]; omega
   · -- r = 29, crossing at k = 2: 24 * t + 22 < 32 * t + 29
     refine ⟨2, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 29) = 48 * t + 44 := by
       unfold collatzStep; split <;> omega
     have s2 : collatzStep (48 * t + 44) = 24 * t + 22 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1, s2]
-    omega
+    show collatzStep (collatzStep (32 * t + 29)) < 32 * t + 29
+    rw [s1, s2]; omega
   · -- r = 30, crossing at k = 1: 16 * t + 15 < 32 * t + 30
     refine ⟨1, by norm_num, by norm_num, ?_⟩
     have s1 : collatzStep (32 * t + 30) = 16 * t + 15 := by
       unfold collatzStep; split <;> omega
-    unfold PaidCrossing
-    simp only [Function.iterate_succ_apply', Function.iterate_one, s1]
-    omega
+    show collatzStep (32 * t + 30) < 32 * t + 30
+    rw [s1]; omega
   · exact absurd (Or.inr (Or.inr (Or.inr h))) hr
 
 /-- Exact mod-32 paid-cut dichotomy at five steps of lookahead. -/
