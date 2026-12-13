@@ -58,19 +58,6 @@ theorem residual_no_crossing_le_five {n : ℕ}
     {k : ℕ} (hk1 : 1 ≤ k) (hk5 : k ≤ 5) :
     n < collatzStep^[k] n := by
   obtain ⟨t, ht⟩ : ∃ t, n = 32 * t + n % 32 := ⟨n / 32, by omega⟩
-  interval_cases k <;> rcases hr with hr | hr | hr | hr <;> rw [ht, hr]
-  · -- r = 7: 48 * t + 11, 72 * t + 17, 108 * t + 26, 54 * t + 13, 81 * t + 20
-  · -- r = 15: 48 * t + 23, 72 * t + 35, 108 * t + 53, 162 * t + 80, 81 * t + 40
-  · -- r = 27: 48 * t + 41, 72 * t + 62, 36 * t + 31, 54 * t + 47, 81 * t + 71
-
-/-- Residual classes: the first five iterates stay strictly above the
-start, so there is no strictly paid crossing (and no equality) within
-five steps. -/
-theorem residual_no_crossing_le_five {n : ℕ}
-    (hr : n % 32 = 7 ∨ n % 32 = 15 ∨ n % 32 = 27 ∨ n % 32 = 31)
-    {k : ℕ} (hk1 : 1 ≤ k) (hk5 : k ≤ 5) :
-    n < collatzStep^[k] n := by
-  obtain ⟨t, ht⟩ : ∃ t, n = 32 * t + n % 32 := ⟨n / 32, by omega⟩
   rcases hr with hr | hr | hr | hr <;> rw [ht, hr]
   · -- r = 7
     have s1 : collatzStep (32 * t + 7) = 48 * t + 11 := by
@@ -128,6 +115,13 @@ theorem residual_no_crossing_le_five {n : ℕ}
     interval_cases k <;>
       simp only [Function.iterate_succ_apply', Function.iterate_one,
         s1, s2, s3, s4, s5] <;> omega
+
+/-- Non-residual classes: a strictly paid crossing exists within five
+steps. The hypothesis `1 < n` is sharp: `collatzStep^[2] 1 = 1` is
+equality, hence unpaid. -/
+theorem nonresidual_crossing_le_five {n : ℕ} (hn : 1 < n)
+    (hr : ¬ (n % 32 = 7 ∨ n % 32 = 15 ∨ n % 32 = 27 ∨ n % 32 = 31)) :
+    ∃ k, 1 ≤ k ∧ k ≤ 5 ∧ PaidCrossing n k := by
   obtain ⟨t, ht⟩ : ∃ t, n = 32 * t + n % 32 := ⟨n / 32, by omega⟩
   have hcases : n % 32 = 0 ∨ n % 32 = 1 ∨ n % 32 = 2 ∨ n % 32 = 3 ∨
       n % 32 = 4 ∨ n % 32 = 5 ∨ n % 32 = 6 ∨ n % 32 = 7 ∨ n % 32 = 8 ∨
@@ -403,7 +397,6 @@ theorem climb_formula {m j : ℕ} (hj : j < m) :
   | zero =>
       simp
   | succ j ih =>
-      intro hj
       have hjm : j < m := by omega
       have hstep : collatzStep (3 ^ j * 2 ^ (m - j) - 1)
           = 3 ^ (j + 1) * 2 ^ (m - (j + 1)) - 1 := by
@@ -445,6 +438,8 @@ theorem no_uniform_borrow (K : ℕ) :
     rw [← pow_add]
     congr 1
     omega
+  have hlt : 2 ^ (K + 2) < 3 ^ k * 2 ^ (K + 2 - k) := hpow ▸ hmul
+  have hpos : 0 < 2 ^ (K + 2) := by positivity
   omega
 
 /-- No bounded-lookahead identity-rank descent rule works for all
