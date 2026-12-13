@@ -3,6 +3,7 @@ import Collatz.DefectBridge
 import Collatz.DirectedPriceWallet
 import Collatz.ParentGateAtlas
 import Collatz.PaidConnectivity
+import Collatz.PaidCutResidual
 import Collatz.RankedElimination
 import Collatz.PrincipiaShadow
 import Collatz.Certified
