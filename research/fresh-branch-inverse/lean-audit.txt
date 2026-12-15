@@ -1,0 +1,4 @@
+'CollatzFreshBranch.even_debt' depends on axioms: [propext, Quot.sound]
+'CollatzFreshBranch.odd_debt' depends on axioms: [propext, Quot.sound]
+'CollatzFreshBranch.carry_detour' depends on axioms: [propext, Quot.sound]
+41 bounded affine rows; 1000 exact witness replays
