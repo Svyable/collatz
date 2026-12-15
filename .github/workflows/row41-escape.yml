@@ -24,7 +24,7 @@ jobs:
       - name: Kernel and axiom audit
         run: |
           set -o pipefail
-          lake env lean --wfail Collatz/Row41RankEscape.lean 2>&1 | tee row41.log
+          lake env lean -DwarningAsError=true Collatz/Row41RankEscape.lean 2>&1 | tee row41.log
           ! grep -n 'sorry' Collatz/Row41RankEscape.lean
           python3 - <<'PY'
           import re
