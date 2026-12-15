@@ -9,6 +9,7 @@ import Collatz.PrincipiaShadow
 import Collatz.PrincipiaSparseShadow
 import Collatz.Certified
 import Collatz.PrincipiaAdjacent
+import Collatz.InverseGateEngine
 import Collatz.PrincipiaGateFree
 import Collatz.DefectRigidity
 import Collatz.Scaleup.P1
