@@ -1,0 +1,4 @@
+'CollatzCompensation.no_descent_at_supercritical_slope' depends on axioms: [propext, Quot.sound]
+'CollatzCompensation.descent_beyond_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCompensation.one_contracting_block' depends on axioms: [propext, Quot.sound]
+3915 exact CRT threshold replays; the 1000-exit minimum is 205

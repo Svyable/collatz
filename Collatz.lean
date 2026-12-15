@@ -1,11 +1,23 @@
 import Collatz.Engine
+import Collatz.DefectBridge
+import Collatz.InverseContractionTower
+import Collatz.DirectedPriceWallet
+import Collatz.ParentGateAtlas
 import Collatz.PaidConnectivity
-import Collatz.GateBirth
+import Collatz.FrontierExcursion
+import Collatz.PaidCutResidual
+import Collatz.RankedElimination
+import Collatz.BasinGateQuotient
 import Collatz.PrincipiaShadow
+import Collatz.PrincipiaSparseShadow
 import Collatz.Certified
 import Collatz.PrincipiaAdjacent
+import Collatz.InverseGateEngine
 import Collatz.PrincipiaGateFree
+import Collatz.DefectRigidity
 import Collatz.Scaleup.P1
+import Collatz.Flux
+import Collatz.DeepSeam
 
 /-! Collatz as an exploded engine — certified partial identities, full conjecture open.
 
@@ -15,6 +27,7 @@ The conjecture is decomposed into its engine components in `Collatz/Engine.lean`
 exact adapters to `collatzStep`. These do not prove uniform F termination.
 The Principia modules certify partial affine identities only. They do not
 import a universal Collatz proof or certify the upstream sparse reduction.
+import Collatz.GateBirth
 See ENGINE.md for the proof boundary and remaining obligations. -/
 
 /-- Scaffold marker: the first real content lands with the first certified port. -/
