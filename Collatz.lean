@@ -11,6 +11,8 @@ import Collatz.BasinGateQuotient
 import Collatz.PrincipiaShadow
 import Collatz.PrincipiaSparseShadow
 import Collatz.Certified
+import Collatz.Profile214
+import Collatz.GateLift
 import Collatz.PrincipiaAdjacent
 import Collatz.InverseGateEngine
 import Collatz.PrincipiaGateFree

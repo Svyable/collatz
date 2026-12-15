@@ -24,6 +24,8 @@ jobs:
         run: |
           lake exe cache get
           set -o pipefail
+      - name: Exact affine replay for composed gate rays
+        run: python3 scripts/replay_gate_lift.py
           lake --wfail build 2>&1 | tee lean-build.log
       - name: Standard axiom audit for certified partial theorems
         run: |
@@ -152,6 +154,26 @@ jobs:
               'Collatz.Scaleup.P1.iter_eq_engine': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.second_meeting_engine': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.recursion_step_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_7_mod_8': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_5_mod_16': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_9_mod_32': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_24_mod_32': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_0_mod_64': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_1_mod_64': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_4_mod_128': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_17_mod_128': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_112_mod_128': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_16_mod_256': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_100_mod_256': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_241_mod_256': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.adjacent_246_mod_256': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.profile_1239_mod_2048': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Profile214.profile_2775_mod_4096': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateLift.lower_transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateLift.upper_transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateLift.gate_lift_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateLift.profile_35062_mod_65536': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.GateLift.profile_116982_mod_131072': {'propext', 'Classical.choice', 'Quot.sound'},
               'DefectRigidity.conservation': {'propext', 'Classical.choice', 'Quot.sound'},
               'DefectRigidity.varLevel_eq_two_mul_sum_birth': {'propext', 'Classical.choice', 'Quot.sound'},
               'DefectRigidity.varEnergy_le_four_mul_birthEnergy': {'propext', 'Classical.choice', 'Quot.sound'},
@@ -181,6 +203,8 @@ jobs:
           python3 scripts/p1_iterate_stats.py > p1-iteration.log
           cat p1-iteration.log | tail -n 12
           grep -q "random-u sweep (3000 exit instances)" p1-iteration.log
+      - name: Replay affine residue discovery (not a proof)
+        run: python3 scripts/profile214_affine_sweep.py --self-test
       - name: Replay finite boundary flux elimination
         run: python3 scripts/flux_elimination.py --self-test --show-certificate 0
       - name: No-sorry gate
