@@ -1,0 +1,52 @@
+name: Verify Profile214 valuation-49 residual split
+on:
+  pull_request:
+    paths:
+      - 'research/profile-seam49-residual/**'
+      - '.github/workflows/profile-seam49-residual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: PrincipiaMathOrg/collatz-low-clocks
+          ref: 11eed2df36508618af4ec2a3df933af752e8d6d2
+          path: pinned-principia
+          persist-credentials: false
+      - name: Exact integer replay of the two Residual11 specimens
+        run: python3 research/profile-seam49-residual/replay.py pinned-principia
+      - run: lake exe cache get
+      - run: lake --wfail build Collatz.Engine
+      - name: Kernel and axiom audit of the uniform forward wallet
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          cp research/profile-dyadic-seam/ProfileDyadicSeam.lean research/profile-seam49-residual/Seam49Tail.lean "$work"
+          export LEAN_PATH="$(lake env printenv LEAN_PATH):$work"
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+          cd "$work"
+          lean -j 1 -DwarningAsError=true -o ProfileDyadicSeam.olean ProfileDyadicSeam.lean
+          lean -j 1 -DwarningAsError=true Seam49Tail.lean | tee audit.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b', Path('Seam49Tail.lean').read_text())
+          log = Path('audit.log').read_text()
+          for short in ('afterPrefix_is_iterate', 'long_tail_pays'):
+              name = "'Collatz.Seam49Tail." + short + "'"
+              m = re.search(re.escape(name) + r' depends on axioms: \[([^\]]*)\]', log)
+              assert m is not None, name
+              assert {x.strip() for x in m[1].split(',')} <= {'propext', 'Classical.choice', 'Quot.sound'}, name
+              print(name, 'verified')
+          PY

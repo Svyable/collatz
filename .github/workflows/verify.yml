@@ -24,7 +24,7 @@ jobs:
         run: |
           lake exe cache get
           set -o pipefail
-          lake build 2>&1 | tee lean-build.log
+          lake --wfail build 2>&1 | tee lean-build.log
       - name: Standard axiom audit for certified partial theorems
         run: |
           python3 - <<'PY'
@@ -32,15 +32,118 @@ jobs:
           from pathlib import Path
           log = Path('lean-build.log').read_text()
           required = {
+              'Collatz.ParentGateAtlas.transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.one_gate_path': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_6_29': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_6_59': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_7_16': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_7_76': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_7_103': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_7_107': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_7_109': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_11': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_44': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_48': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_64': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_128': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_162': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_199': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_205': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_219': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_224': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.ray_8_232': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.covered_reduces': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.gates_of_residual': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.collatz_iff_residual': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.covered_count': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.covered_residues_distinct': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.covered_iff_ray_residue': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.ParentGateAtlas.covered_iff_index': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.climbTower': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.gTower': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.companion_eq': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.lower_admissible': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.tower_identities': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.paid_transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseContractionTower.least_parent_reduction': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.ordinary_sound': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.sound': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.complete': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.iff_all_implications': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.last_gate': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.wallet_collapse': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.outside_target_necessary': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.ninefold_price_ordinary': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.lower_target_in_wallet': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.price_wallet_iff_smaller_orbit': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.lower_respects_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.ordinary_iter': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.collatz_iff_price_wallets': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DirectedPriceWallet.collatz_iff_source_paths': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.mid_odd_transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.mid_two': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.mid_four': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.odd_mid_of_bridge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.all_of_bridge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.ninefold_price': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.all_through_of_multiplication': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.reachesOne_invariant': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.collatz_iff_one_sided_bridge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.bounded_iff_multiplication': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.collatz_iff_multiplication': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.DefectBridge.multiplication_of_bridge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.FrontierExcursion.discharge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.FrontierExcursion.frontier_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.FrontierExcursion.close_frontier': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.sound': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.complete': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.iff_all_labels': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.iff_rank_comparison': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PaidConnectivity.mono': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.OrbitGateQuotient.path_sound': set(),
+              'Collatz.OrbitGateQuotient.path_complete': set(),
+              'Collatz.OrbitGateQuotient.iff_projected_path': set(),
+              'Collatz.OrbitGateQuotient.first_crossing': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.OrbitGateQuotient.original_crossing': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.BasinGateQuotient.reach_iff_floor_path': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.BasinGateQuotient.rank_comparison_iff_floor_path': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.BasinGateQuotient.rank_gate_crossing': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.RankedElimination.local_to_global': set(),
+              'Collatz.RankedElimination.global_to_local': set(),
+              'Collatz.RankedElimination.local_iff_global': set(),
+              'Collatz.RankedElimination.step_rule_iff': set(),
+              'Collatz.RankedElimination.first_failure': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.phase_exists': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.coordinates': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.price_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.gate_exists': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.no_phase_of_three': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.step_double': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.lift_walk': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.normalize_left': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.normalize_right': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.walk_label': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.gate_transport': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.phase_period': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.phase_bound_sharp': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGatePhase.one_gate_bridge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGateEngine.step_eq_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGateEngine.walk_eq_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.InverseGateEngine.profile_of_inverse_phase': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.PrincipiaGateFree.profile_of_covered': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.gChainStatement_proved': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.odd_shortcut_bridge': {'propext', 'Quot.sound'},
               'Collatz.even_exit_naive_bridge_obstruction': {'propext', 'Quot.sound'},
+              'Collatz.Flux.ofInvariant': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.primitive_invariant': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.difference_primitive': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.primitive_difference': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.gate_edge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.profile_edge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.ranked_step_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.profile_flux_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.arbitrarily_far_nonzero': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.collatz_iff_flux_rigidity': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.second_meeting': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.recursion_step': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.twin_halving_ge_two': {'propext', 'Classical.choice', 'Quot.sound'},
@@ -49,6 +152,11 @@ jobs:
               'Collatz.Scaleup.P1.iter_eq_engine': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.second_meeting_engine': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.recursion_step_engine': {'propext', 'Classical.choice', 'Quot.sound'},
+              'DefectRigidity.conservation': {'propext', 'Classical.choice', 'Quot.sound'},
+              'DefectRigidity.varLevel_eq_two_mul_sum_birth': {'propext', 'Classical.choice', 'Quot.sound'},
+              'DefectRigidity.varEnergy_le_four_mul_birthEnergy': {'propext', 'Classical.choice', 'Quot.sound'},
+              'DefectRigidity.const_of_birthEnergy_bounded': {'propext', 'Classical.choice', 'Quot.sound'},
+              'DefectRigidity.collatz_iff_birthEnergy_bounded': {'propext', 'Classical.choice', 'Quot.sound'},
           }
           for name, allowed in required.items():
               match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
@@ -63,6 +171,8 @@ jobs:
                   raise SystemExit(f"Unexpected axioms for {name}: {observed - allowed}")
               print(name, "axioms:", sorted(observed))
           PY
+      - name: Exact parent-gate affine search replay
+        run: python3 scripts/parent_gate_atlas_replay.py
       - name: Bounded arithmetic regression (not a proof)
         run: python3 scripts/svenbot_gap_probe.py --self-test
       - name: Source-pinned even-exit replay (finite, not a universal proof)
@@ -71,6 +181,8 @@ jobs:
           python3 scripts/p1_iterate_stats.py > p1-iteration.log
           cat p1-iteration.log | tail -n 12
           grep -q "random-u sweep (3000 exit instances)" p1-iteration.log
+      - name: Replay finite boundary flux elimination
+        run: python3 scripts/flux_elimination.py --self-test --show-certificate 0
       - name: No-sorry gate
         run: |
           if grep -rn "sorry" --include="*.lean" --exclude-dir=.lake .; then
