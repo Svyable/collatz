@@ -142,28 +142,30 @@ private theorem row7869_base :
     3584*(64:ℕ)^142 = 127741952+80621568*((3584*64^142-127741952)/80621568) := by
   decide +kernel
 
-set_option maxRecDepth 100000 in
+private theorem row7869_step (x p a q j : ℕ)
+    (base : 3584*(x*64) = 127741952+80621568*a)
+    (period : p = 1+19683*q)
+    (lifted : 7+9*j = 7*(x*64*p)) :
+    ∃ u : ℕ, 3178+4608*j = 127741546+80621568*u := by
+  have eq : 3584*(x*64*p) = 127741952+80621568*(a+56*x*q) := by
+    rw [period]
+    calc
+      _ = 3584*(x*64)+80621568*(56*x*q) := by ring
+      _ = _ := by rw [base]; ring
+  refine ⟨a+56*x*q, ?_⟩
+  clear base period
+  omega
+
 theorem row7869_coordinates (t : ℕ) :
     ∃ u : ℕ,
       3178+4608*liftIndex 7 (142+2187*t)=127741546+80621568*u := by
   obtain ⟨q,hq⟩ := period_multiple t
-  let a := (3584*(64:ℕ)^142-127741952)/80621568
-  let c := 56*(64:ℕ)^141
-  have base : 3584*(64:ℕ)^142 = 127741952+80621568*a := row7869_base
-  have fac : 3584*(64:ℕ)^142 = 4096*c := by
-    dsimp [c]
-  have eq : 3584*(64:ℕ)^(142+2187*t) =
-      127741952+80621568*(a+c*q) := by
-    rw [pow_add, hq]
-    calc
-      3584*(64^142*(1+19683*q)) =
-          3584*64^142+19683*(3584*64^142)*q := by ring
-      _ = 127741952+80621568*(a+c*q) := by
-        conv_lhs => arg 1; rw [base]
-        rw [fac]
-        ring
-  have he := lift_index_eq 7 (142+2187*t)
-  exact ⟨a+c*q, by omega⟩
+  have base := row7869_base
+  have lifted := lift_index_eq 7 (142+2187*t)
+  have hpow : (64:ℕ)^142 = 64^141*64 := pow_succ 64 141
+  rw [pow_add, hpow] at lifted
+  conv_lhs at base => rw [hpow]
+  exact row7869_step _ _ _ _ _ base hq lifted
 
 /-- Cofinal obstruction with an actual request-ray witness and full source
 binary-length survival. Upstream row membership is separately hash-pinned. -/
