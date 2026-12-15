@@ -142,6 +142,7 @@ private theorem row7869_base :
     3584*(64:ℕ)^142 = 127741952+80621568*((3584*64^142-127741952)/80621568) := by
   decide +kernel
 
+set_option maxRecDepth 100000 in
 theorem row7869_coordinates (t : ℕ) :
     ∃ u : ℕ,
       3178+4608*liftIndex 7 (142+2187*t)=127741546+80621568*u := by
