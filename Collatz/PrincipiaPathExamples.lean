@@ -224,10 +224,7 @@ theorem cert_19917514_ok : cert_19917514.check = true := by decide +kernel
 def certificates : List Certificate := [cert_1643338, cert_2376586, cert_2823706, cert_4379194, cert_7555546, cert_8453530, cert_9097786, cert_9444682, cert_11084122, cert_12905578, cert_13482010, cert_14168746, cert_14553658, cert_14751082, cert_14914378, cert_15241978, cert_15638122, cert_16175674, cert_16378570, cert_16634314, cert_17655418, cert_18534970, cert_19917514]
 
 theorem certificates_checked : ∀ c ∈ certificates, c.check = true := by
-  intro c hc
-  simp only [certificates, List.mem_cons, List.mem_singleton] at hc
-  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  all_goals decide +kernel
+  decide +kernel
 
 end Collatz.PrincipiaPath.Examples
 
