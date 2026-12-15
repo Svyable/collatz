@@ -1,0 +1,53 @@
+name: Verify proof-space calculus
+on:
+  pull_request:
+    paths:
+      - 'Collatz/ProofSpace.lean'
+      - 'research/PROOF-SPACE-KERNEL.md'
+      - '.github/workflows/proof-space.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'Collatz/ProofSpace.lean'
+      - '.github/workflows/proof-space.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - run: lake exe cache get
+      - name: Warning-free build and independent module replay
+        run: |
+          set -o pipefail
+          lake --wfail build Collatz.ProofSpace
+          lake env lean -DwarningAsError=true Collatz/ProofSpace.lean 2>&1 | tee proof-space.log
+          ! grep -nE '\b(sorry|admit|axiom)\b' Collatz/ProofSpace.lean
+      - name: Audit all exported laws and the representation lift
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path("proof-space.log").read_text()
+          names = """covered_union residual_union bounded_mono covered_iff_exists_budget
+          first_budget pay minimal_failure_residual close liftRule lift_domain_cost
+          mass_union mass_mono marginal budget_mass_mono finite_sample_not_global""".split()
+          for short in names:
+              name = "Collatz.ProofSpace." + short
+              m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if m:
+                  axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              else:
+                  assert re.search(re.escape("'" + name + "'") + r" does not depend on any axioms", log), name
+                  axioms = set()
+              assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, (name, axioms)
+              print(name, sorted(axioms))
+          PY

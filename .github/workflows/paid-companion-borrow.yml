@@ -1,0 +1,48 @@
+name: Paid companion forward borrow
+on:
+  push:
+    branches:
+      - research/companion-forward-borrow-741
+  pull_request:
+    paths:
+      - 'research/paid-companion-borrow/**'
+      - '.github/workflows/paid-companion-borrow.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+          use-mathlib-cache: false
+      - name: Exact arithmetic controls
+        run: |
+          python3 research/paid-companion-borrow/check.py
+          python3 -O research/paid-companion-borrow/check.py
+      - name: Check Lean and transitive axioms
+        run: |
+          set -eo pipefail
+          file=research/paid-companion-borrow/CompanionBorrow.lean
+          ! grep -nE 'sorry|admit|native_decide|^[[:space:]]*axiom' "$file"
+          lean -DwarningAsError=true "$file" | tee companion-audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path("companion-audit.log").read_text()
+          for thm in ("odd_stride_dvd", "odd_run_lower", "no_uniform_right_forward"):
+              name = "CompanionBorrow." + thm
+              m = re.search(re.escape(f"'{name}'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if m is None:
+                  if f"'{name}' does not depend on any axioms" in log:
+                      continue
+                  raise SystemExit(f"Missing axiom report: {name}")
+              if set(m.group(1).split(", ")) - {"propext", "Classical.choice", "Quot.sound"}:
+                  raise SystemExit(f"Unexpected axioms: {m.group(0)}")
+          PY
