@@ -1,0 +1,7 @@
+B=1 n=9 v2(n+1)=1 v3(n)=2 steps-to-1=13 D(n)=2 witness(i=2,j=0,m=7,pt=7)
+B=2 n=27 v2(n+1)=2 v3(n)=3 steps-to-1=70 D(n)=59 witness(i=59,j=1,m=15,pt=23)
+B=3 n=135 v2(n+1)=3 v3(n)=3 steps-to-1=28 D(n)=7 witness(i=7,j=1,m=57,pt=86)
+B=4 n=2511 v2(n+1)=4 v3(n)=4 steps-to-1=59 D(n)=6 witness(i=6,j=5,m=1255,pt=3179)
+B=5 n=8991 v2(n+1)=5 v3(n)=5 steps-to-1=91 D(n)=9 witness(i=9,j=1,m=8535,pt=12803)
+B=6 n=63423 v2(n+1)=6 v3(n)=7 steps-to-1=143 D(n)=18 witness(i=18,j=1,m=28573,pt=42860)
+ALL CHECKS PASSED: no detour with max-clock <= B for any B=1..6; D(n_B) > B throughout -- no uniform lookahead bound exists.
