@@ -18,6 +18,7 @@ import Collatz.DefectRigidity
 import Collatz.Scaleup.P1
 import Collatz.Flux
 import Collatz.DeepSeam
+import Collatz.FixedPointTransport
 
 /-! Collatz as an exploded engine — certified partial identities, full conjecture open.
 
