@@ -41,7 +41,7 @@ private theorem cycle_lower (r v L : ℕ)
     rcases i with _ | i
     · simp; omega
     rcases i with _ | i
-    · simp [Function.iterate_succ_apply, s1]; omega
+    · simp [s1]; omega
     rcases i with _ | i
     · simp [Function.iterate_succ_apply, s1, s2]; omega
     have next : 2^(3*r)*(9*v) = 9*a := by dsimp [a]; ring
@@ -78,7 +78,6 @@ theorem source_survives (h x : ℕ)
   have factor : 2^(3*(2*h+1))*7 = 56*u := by
     rw [show 3*(2*h+1)=6*h+3 by omega, pow_add, pow_mul]
     dsimp [u]
-    norm_num
     ring
   have reserve : 2*(x+7) ≤ 2^(3*(2*h+1))*7 := by rw [factor]; omega
   intro i hi
