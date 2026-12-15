@@ -1,0 +1,49 @@
+name: M6 kernel descent certificates
+on:
+  pull_request:
+    paths:
+      - 'Collatz/PrincipiaDescent.lean'
+      - 'research/M6-KERNEL-DESCENT.md'
+      - '.github/workflows/m6-kernel-descent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Build exact dependency and replay certificates
+        run: |
+          set -o pipefail
+          lake exe cache get
+          lake build Collatz.Engine
+          lake env lean Collatz/PrincipiaDescent.lean 2>&1 | tee m6-kernel.log
+      - name: Audit every transitive axiom report
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          src = Path('Collatz/PrincipiaDescent.lean').read_text()
+          log = Path('m6-kernel.log').read_text()
+          names = re.findall(r'^theorem (m6_j_\d+)', src, re.M)
+          assert len(names) == len(set(names)) == 222
+          for name in ['comparison_of_valid'] + names:
+              qualified = 'Collatz.PrincipiaDescent.' + name
+              match = re.search(re.escape("'" + qualified + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if match:
+                  observed = {v.strip() for v in match.group(1).split(',') if v.strip()}
+              elif "'" + qualified + "' does not depend on any axioms" in log:
+                  observed = set()
+              else:
+                  raise SystemExit('missing report: ' + qualified)
+              assert observed <= {'propext', 'Classical.choice', 'Quot.sound'}, (qualified, observed)
+          assert not re.search(r'\b(sorry|admit)\b', src)
+          print('223 named results passed transitive axiom audit')
+          PY

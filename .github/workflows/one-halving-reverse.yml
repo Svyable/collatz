@@ -1,0 +1,53 @@
+name: Verify reversible one-halving transport
+on:
+  pull_request:
+    paths:
+      - 'Collatz/OneHalvingReverse.lean'
+      - 'scripts/one_halving_reverse.py'
+      - '.github/workflows/one-halving-reverse.yml'
+      - 'research/ONE-HALVING-REVERSE.md'
+  push:
+    branches: [main]
+    paths:
+      - 'Collatz/OneHalvingReverse.lean'
+      - 'scripts/one_halving_reverse.py'
+      - '.github/workflows/one-halving-reverse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - run: python3 scripts/one_halving_reverse.py
+      - run: lake exe cache get
+      - name: Build and replay
+        run: |
+          set -o pipefail
+          lake --wfail build Collatz.OneHalvingReverse
+          lake env lean -DwarningAsError=true Collatz/OneHalvingReverse.lean 2>&1 | tee reverse.log
+          ! grep -nE '\b(sorry|admit|axiom)\b' Collatz/OneHalvingReverse.lean
+      - name: Transitive axiom audit
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log=Path("reverse.log").read_text()
+          for short in "valuation_unique branch_units branch_section branch_orbit reverse_unique exit_injective branch_slope".split():
+              name="Collatz.OneHalvingReverse."+short
+              m=re.search(re.escape("'"+name+"'")+r" depends on axioms: \[([^\]]*)\]",log)
+              if m:
+                  axioms={a.strip() for a in m.group(1).split(",") if a.strip()}
+              else:
+                  assert re.search(re.escape("'"+name+"'")+r" does not depend on any axioms",log),name
+                  axioms=set()
+              assert axioms<={"propext","Classical.choice","Quot.sound"},(name,axioms)
+              print(name,sorted(axioms))
+          PY
