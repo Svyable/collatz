@@ -1,0 +1,598 @@
+{
+  "method": "M5 return-map inversion, section S = {10+144k}",
+  "T": "shortcut: n/2 if even else (3n+1)/2",
+  "replay": {
+    "bound_k": 100000,
+    "returns": 95580,
+    "terms_no_return": 4420,
+    "term_frac": 0.0442,
+    "caps_no_return_no_term": [],
+    "term_rho_mean": 67.538,
+    "seconds": 10.4,
+    "rho_min": 5,
+    "rho_max": 293,
+    "rho_mean": 68.903,
+    "rho_hist_top": [
+      [
+        5,
+        3125
+      ],
+      [
+        7,
+        781
+      ],
+      [
+        8,
+        781
+      ],
+      [
+        9,
+        782
+      ],
+      [
+        10,
+        684
+      ],
+      [
+        11,
+        832
+      ],
+      [
+        12,
+        737
+      ],
+      [
+        13,
+        748
+      ],
+      [
+        14,
+        737
+      ],
+      [
+        15,
+        737
+      ],
+      [
+        16,
+        717
+      ],
+      [
+        17,
+        719
+      ]
+    ],
+    "climbing": 377,
+    "descending": 95203,
+    "fixed": 0,
+    "climbing_frac": 0.003944,
+    "max_climb_ratio": 205.463058,
+    "max_climb_n": 907066,
+    "min_return_ratio": 6.9e-07,
+    "climbing_types_top": [
+      {
+        "a_pow": 4782969,
+        "two_b": 4194304,
+        "count": 13,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 43046721,
+        "two_b": 33554432,
+        "count": 12,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 531441,
+        "two_b": 524288,
+        "count": 11,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 1594323,
+        "two_b": 1048576,
+        "count": 10,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 14348907,
+        "two_b": 8388608,
+        "count": 9,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 4782969,
+        "two_b": 2097152,
+        "count": 8,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 1162261467,
+        "two_b": 1073741824,
+        "count": 8,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 19683,
+        "two_b": 16384,
+        "count": 7,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 31381059609,
+        "two_b": 17179869184,
+        "count": 7,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 10460353203,
+        "two_b": 4294967296,
+        "count": 7,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 617673396283947,
+        "two_b": 562949953421312,
+        "count": 7,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 22876792454961,
+        "two_b": 17592186044416,
+        "count": 7,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 282429536481,
+        "two_b": 137438953472,
+        "count": 7,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 177147,
+        "two_b": 131072,
+        "count": 7,
+        "climb_threshold_n_lt": null
+      },
+      {
+        "a_pow": 2541865828329,
+        "two_b": 2199023255552,
+        "count": 6,
+        "climb_threshold_n_lt": null
+      }
+    ],
+    "climbing_types_unbounded": 377,
+    "smallest_return": 10,
+    "returns_to_10": 54117
+  },
+  "preimage_census": {
+    "distinct_return_values": 7144,
+    "preimage_count_max": 54117,
+    "preimage_count_mean": 13.379,
+    "preimages_of_10": 54117,
+    "section_points_in_image_frac": 0.07039,
+    "smallest_image_point": 10
+  },
+  "forward_chains": {
+    "bound_k": 20000,
+    "max_R_iters": 60,
+    "never_descended_below_start": [],
+    "terminated_via_undefined_return": 929,
+    "iters_to_descend_hist": [
+      [
+        1,
+        19941
+      ],
+      [
+        2,
+        51
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "max_consecutive_climbing_returns": 1,
+    "worst_case": [
+      65530,
+      2,
+      1
+    ],
+    "seconds": 0.2
+  },
+  "profile_pairing": {
+    "bound_k": 20000,
+    "depth_per_side": 400,
+    "met": 20000,
+    "nonmeet_count": 0,
+    "nonmeet_first20": [],
+    "nonmeet_k_mod_16": {},
+    "meet_depth_hist_top": [
+      [
+        12,
+        1
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        17,
+        7
+      ],
+      [
+        18,
+        17
+      ],
+      [
+        19,
+        25
+      ],
+      [
+        20,
+        23
+      ],
+      [
+        21,
+        25
+      ],
+      [
+        22,
+        23
+      ],
+      [
+        23,
+        33
+      ]
+    ],
+    "seconds": 8.03
+  },
+  "climb_witnesses": {
+    "bound_k": 30000,
+    "depth": 300,
+    "seen_points": 52678,
+    "climbing_tested": 100,
+    "climbing_with_climb_witness": 40,
+    "climbing_without_witness": 60,
+    "unwitnessed_first20": [
+      65530,
+      120826,
+      286714,
+      326458,
+      434170,
+      452602,
+      473914,
+      544762,
+      595450,
+      621370,
+      805690,
+      860410,
+      890074,
+      907066,
+      913402,
+      1081594,
+      1106938,
+      1197946,
+      1240570,
+      1271674
+    ],
+    "unwitnessed_k_mod_32": {
+      "7": 27,
+      "27": 8,
+      "23": 6,
+      "5": 7,
+      "31": 5,
+      "11": 3,
+      "1": 2,
+      "3": 2
+    },
+    "seconds": 9.88
+  },
+  "growing_preimages": {
+    "bound_k": 1000,
+    "image_points_tested": 985,
+    "max_depth": 12,
+    "no_growing_preimage": [
+      1306,
+      2602,
+      5194,
+      6490,
+      9082,
+      14266,
+      16858,
+      18154,
+      24634,
+      25930,
+      28522,
+      29818,
+      32410,
+      36298,
+      37594,
+      40186,
+      41482,
+      44074,
+      49258,
+      53146,
+      59626,
+      60922,
+      64810,
+      67402,
+      71290,
+      72586,
+      75178,
+      76474,
+      79066,
+      84250,
+      86842,
+      88138,
+      94618,
+      95914,
+      98506,
+      99802,
+      102394,
+      106282,
+      107578,
+      110170,
+      114058,
+      119242,
+      121834,
+      123130,
+      129610,
+      130906,
+      133498,
+      134794,
+      137386,
+      141274,
+      142570
+    ],
+    "depths_used_hist": [
+      [
+        5,
+        333
+      ],
+      [
+        8,
+        148
+      ],
+      [
+        9,
+        50
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        11,
+        289
+      ],
+      [
+        12,
+        98
+      ]
+    ],
+    "seconds": 1.06
+  },
+  "backward_chain": {
+    "links_built": 67,
+    "start": 10,
+    "end": 390930824796020941248797493596968278282926374180511488391023572560636534834026727351884536019509735426034482316342008490,
+    "min_growth_per_link": 1.24859,
+    "max_growth_per_link": 682.666667,
+    "mean_growth_per_link": 197.065972,
+    "first_10_links": [
+      {
+        "from": 10,
+        "to": 154,
+        "depth": 12,
+        "growth": 15.4
+      },
+      {
+        "from": 154,
+        "to": 11674,
+        "depth": 11,
+        "growth": 75.805195
+      },
+      {
+        "from": 11674,
+        "to": 1770922,
+        "depth": 12,
+        "growth": 151.697961
+      },
+      {
+        "from": 1770922,
+        "to": 1208949418,
+        "depth": 11,
+        "growth": 682.666666
+      },
+      {
+        "from": 1208949418,
+        "to": 91701052138,
+        "depth": 11,
+        "growth": 75.851852
+      },
+      {
+        "from": 91701052138,
+        "to": 41734167728554,
+        "depth": 12,
+        "growth": 455.111111
+      },
+      {
+        "from": 41734167728554,
+        "to": 2110409271804394,
+        "depth": 12,
+        "growth": 50.567901
+      },
+      {
+        "from": 2110409271804394,
+        "to": 1440706062885132970,
+        "depth": 11,
+        "growth": 682.666667
+      },
+      {
+        "from": 1440706062885132970,
+        "to": 8094831321779841754,
+        "depth": 12,
+        "growth": 5.618656
+      },
+      {
+        "from": 8094831321779841754,
+        "to": 30321380058537020410,
+        "depth": 13,
+        "growth": 3.74577
+      }
+    ],
+    "last_5_links": [
+      {
+        "from": 9331041443098705333007675491861696623579627852444303699789109158047126784535246254220380945567752402458471764394,
+        "to": 265416289937029840583329436212954926181820525580637971905112438273340495204558115675601946896149401669929863520538,
+        "depth": 8,
+        "growth": 28.444444
+      },
+      {
+        "from": 265416289937029840583329436212954926181820525580637971905112438273340495204558115675601946896149401669929863520538,
+        "to": 5033079275842936236246839679297515637225633670269875615385835866516679020175324267626229511512166431666818152685754,
+        "depth": 9,
+        "growth": 18.962963
+      },
+      {
+        "from": 5033079275842936236246839679297515637225633670269875615385835866516679020175324267626229511512166431666818152685754,
+        "to": 53686178942324653186632956579173500130406759149545339897448915909511242881870125521346448122796441937779393628648042,
+        "depth": 5,
+        "growth": 10.666667
+      },
+      {
+        "from": 53686178942324653186632956579173500130406759149545339897448915909511242881870125521346448122796441937779393628648042,
+        "to": 572652575384796300657418203511184001391005430928483625572788436368119924073281338894362113309828714002980198705579114,
+        "depth": 5,
+        "growth": 10.666667
+      },
+      {
+        "from": 572652575384796300657418203511184001391005430928483625572788436368119924073281338894362113309828714002980198705579114,
+        "to": 390930824796020941248797493596968278282926374180511488391023572560636534834026727351884536019509735426034482316342008490,
+        "depth": 11,
+        "growth": 682.666667
+      }
+    ],
+    "seconds": 0.09
+  },
+  "parity_paths": {
+    "max_L": 6,
+    "words_total": 126,
+    "positive_integer_points": [
+      {
+        "word": "01",
+        "xi": "2",
+        "positive_integer": true
+      },
+      {
+        "word": "10",
+        "xi": "1",
+        "positive_integer": true
+      },
+      {
+        "word": "0101",
+        "xi": "2",
+        "positive_integer": true
+      },
+      {
+        "word": "1010",
+        "xi": "1",
+        "positive_integer": true
+      },
+      {
+        "word": "010101",
+        "xi": "2",
+        "positive_integer": true
+      },
+      {
+        "word": "101010",
+        "xi": "1",
+        "positive_integer": true
+      }
+    ],
+    "sample_non_integer": [
+      {
+        "word": "0",
+        "xi": "0",
+        "positive_integer": false
+      },
+      {
+        "word": "1",
+        "xi": "-1",
+        "positive_integer": false
+      },
+      {
+        "word": "00",
+        "xi": "0",
+        "positive_integer": false
+      },
+      {
+        "word": "11",
+        "xi": "-1",
+        "positive_integer": false
+      },
+      {
+        "word": "000",
+        "xi": "0",
+        "positive_integer": false
+      },
+      {
+        "word": "001",
+        "xi": "4/5",
+        "positive_integer": false
+      },
+      {
+        "word": "010",
+        "xi": "2/5",
+        "positive_integer": false
+      },
+      {
+        "word": "011",
+        "xi": "-10",
+        "positive_integer": false
+      },
+      {
+        "word": "100",
+        "xi": "1/5",
+        "positive_integer": false
+      },
+      {
+        "word": "101",
+        "xi": "-7",
+        "positive_integer": false
+      },
+      {
+        "word": "110",
+        "xi": "-5",
+        "positive_integer": false
+      },
+      {
+        "word": "111",
+        "xi": "-1",
+        "positive_integer": false
+      }
+    ]
+  },
+  "doubling_avoidance": {
+    "checked_i_up_to": 500,
+    "hit_S": false,
+    "residue_cycle": [
+      16,
+      32,
+      64,
+      128,
+      112,
+      80
+    ],
+    "residue_cycle_start_i": 3
+  }
+}
