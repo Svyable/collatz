@@ -15,6 +15,7 @@ import Collatz.InverseGateEngine
 import Collatz.PrincipiaGateFree
 import Collatz.DefectRigidity
 import Collatz.Scaleup.P1
+import Collatz.Flux
 import Collatz.DeepSeam
 
 /-! Collatz as an exploded engine — certified partial identities, full conjecture open.

@@ -127,6 +127,16 @@ jobs:
               'Collatz.gChainStatement_proved': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.odd_shortcut_bridge': {'propext', 'Quot.sound'},
               'Collatz.even_exit_naive_bridge_obstruction': {'propext', 'Quot.sound'},
+              'Collatz.Flux.ofInvariant': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.primitive_invariant': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.difference_primitive': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.primitive_difference': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.gate_edge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.profile_edge': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.ranked_step_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.profile_flux_iff': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.arbitrarily_far_nonzero': {'propext', 'Classical.choice', 'Quot.sound'},
+              'Collatz.Flux.collatz_iff_flux_rigidity': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.second_meeting': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.recursion_step': {'propext', 'Classical.choice', 'Quot.sound'},
               'Collatz.Scaleup.P1.twin_halving_ge_two': {'propext', 'Classical.choice', 'Quot.sound'},
@@ -164,6 +174,8 @@ jobs:
           python3 scripts/p1_iterate_stats.py > p1-iteration.log
           cat p1-iteration.log | tail -n 12
           grep -q "random-u sweep (3000 exit instances)" p1-iteration.log
+      - name: Replay finite boundary flux elimination
+        run: python3 scripts/flux_elimination.py --self-test --show-certificate 0
       - name: No-sorry gate
         run: |
           if grep -rn "sorry" --include="*.lean" --exclude-dir=.lake .; then
