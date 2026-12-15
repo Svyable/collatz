@@ -49,12 +49,12 @@ theorem frontier_iff {step : ℕ → ℕ} {P frontier : ℕ → Prop}
   · intro all x _
     exact all x
   · intro known
-    apply discharge (major := major) (minor := minor)
+    refine discharge (P := P) (major := major) (minor := minor) ?_
     intro x
     by_cases h : frontier x
     · exact Or.inl (known x h)
     · obtain ⟨y, drop, path⟩ := outside x h
-      exact Or.inr ⟨y, drop, (sound hp (by intro a b hab; exact False.elim hab) path).mpr⟩
+      exact Or.inr ⟨y, drop, (sound (paid := fun _ _ => False) hp (by intro a b hab; exact False.elim hab) path).mpr⟩
 
 /-- A frontier can be compressed further if its certificates spend the
 same lexicographic budget. This allows arbitrarily many intermediate
@@ -67,7 +67,7 @@ theorem close_frontier {step : ℕ → ℕ} {P frontier : ℕ → Prop}
     (inside : ∀ x, frontier x → P x ∨ ∃ y, Drops major minor x y ∧
       Reach step (fun _ _ => False) x y) :
     ∀ x, P x := by
-  apply discharge (major := major) (minor := minor)
+  refine discharge (P := P) (major := major) (minor := minor) ?_
   intro x
   have h : P x ∨ ∃ y, Drops major minor x y ∧ Reach step (fun _ _ => False) x y := by
     by_cases hx : frontier x
@@ -75,7 +75,7 @@ theorem close_frontier {step : ℕ → ℕ} {P frontier : ℕ → Prop}
     · exact Or.inr (outside x hx)
   rcases h with good | ⟨y, drop, path⟩
   · exact Or.inl good
-  · exact Or.inr ⟨y, drop, (sound hp (by intro a b hab; exact False.elim hab) path).mpr⟩
+  · exact Or.inr ⟨y, drop, (sound (paid := fun _ _ => False) hp (by intro a b hab; exact False.elim hab) path).mpr⟩
 
 #print axioms discharge
 #print axioms frontier_iff
