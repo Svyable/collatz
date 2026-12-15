@@ -1,0 +1,50 @@
+name: Verify syndetic residue defects
+on:
+  pull_request:
+    paths: ['Collatz/SyndeticDefect.lean', 'Collatz/ResidueObstruction.lean', 'Collatz/FiniteGate.lean', 'lean-toolchain', 'scripts/syndetic_defects_replay.py', '.github/workflows/syndetic-defects.yml']
+  push:
+    branches: [main]
+    paths: ['Collatz/SyndeticDefect.lean', 'Collatz/ResidueObstruction.lean', 'Collatz/FiniteGate.lean', 'lean-toolchain', 'scripts/syndetic_defects_replay.py', '.github/workflows/syndetic-defects.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Independent finite sanity replay
+        run: python3 scripts/syndetic_defects_replay.py
+      - name: Kernel replay with warnings fatal
+        run: |
+          set -euo pipefail
+          export LEAN_PATH=.
+          lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Collatz/FiniteGate.olean Collatz/FiniteGate.lean
+          lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o Collatz/ResidueObstruction.olean Collatz/ResidueObstruction.lean
+          lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false Collatz/SyndeticDefect.lean | tee defects.log
+          ! grep -nE '\b(sorry|admit|native_decide)\b' Collatz/SyndeticDefect.lean
+      - name: Named transitive axiom audit
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('defects.log').read_text()
+          names = ['tail_shift','shortcut_shift','shortcut_lower','tail_constant','defect_period','disagreement_lifts','defect_in_every_block','lift_positive_label','eventually_periodic_positive_constant','eventual_trap_no_positive','constant_test','perturbation_test','finite_prefix_null','zero_boundary','sharp_mod_three','sharp_gap']
+          for short in names:
+              name = 'Collatz.SyndeticDefect.' + short
+              m = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", log)
+              if m:
+                  axioms = {a.strip() for a in m.group(1).split(',') if a.strip()}
+              elif re.search(re.escape("'" + name + "'") + r" does not depend on any axioms", log):
+                  axioms = set()
+              else:
+                  raise SystemExit('Missing axiom report: ' + name)
+              assert axioms <= {'propext','Classical.choice','Quot.sound'}, (name, axioms)
+              print(name, sorted(axioms))
+          PY
