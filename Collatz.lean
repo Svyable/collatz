@@ -18,6 +18,7 @@ import Collatz.DefectRigidity
 import Collatz.Scaleup.P1
 import Collatz.Flux
 import Collatz.DeepSeam
+import Collatz.GateBirth
 
 /-! Collatz as an exploded engine — certified partial identities, full conjecture open.
 
@@ -31,3 +32,19 @@ See ENGINE.md for the proof boundary and remaining obligations. -/
 
 /-- Scaffold marker: the first real content lands with the first certified port. -/
 def Collatz.scaffold : Unit := ()
+
+#print axioms Collatz.GateBirth.profile_inverse_left
+#print axioms Collatz.GateBirth.profile_inverse_right
+#print axioms Collatz.GateBirth.profile_inverse_at_iff
+#print axioms Collatz.GateBirth.profile_inverse_meet_iff
+#print axioms Collatz.GateBirth.profile_inverse_birth_iff
+#print axioms Collatz.GateBirth.profile_inverse_rank_gap
+#print axioms Collatz.GateBirth.compose_max
+#print axioms Collatz.GateBirth.component_eq_iff
+#print axioms Collatz.GateBirth.birth_exists
+#print axioms Collatz.GateBirth.birth_le_iff
+#print axioms Collatz.GateBirth.critical_iff_unpaid
+#print axioms Collatz.GateBirth.critical_iff_split
+#print axioms Collatz.GateBirth.eliminate_rank
+#print axioms Collatz.GateBirth.zero_iff_meet
+#print axioms Collatz.GateBirth.all_descend_iff_meet
