@@ -46,7 +46,7 @@ theorem anchor_transport (h u : Nat) :
     iter collatzT (2 * h) (1 + 4 ^ (h + 1) * u) =
       1 + 4 * (3 ^ h * u) := by
   induction h generalizing u with
-  | zero => simp [iter]; omega
+  | zero => simp [iter]
   | succ h ih =>
     have hp : 4 ^ (h + 1 + 1) * u = 16 * (4 ^ h * u) := by
       rw [show h + 1 + 1 = h + 2 by omega, pow_add]
