@@ -117,7 +117,7 @@ private theorem iterLabel {P : ℕ → Prop}
   | zero => rfl
   | succ t ih =>
     rw [Function.iterate_succ_apply]
-    exact (hp a).trans (ih _)
+    exact (hp a).trans ih
 
 /-- The paid gate transports to the larger right arm. No smaller-rank
 payment is implicit in this lemma. -/
