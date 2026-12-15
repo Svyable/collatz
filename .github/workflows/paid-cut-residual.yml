@@ -1,0 +1,57 @@
+name: Paid-cut residual classification
+on:
+  pull_request:
+    paths:
+      - 'Collatz/PaidCutResidual.lean'
+      - 'Collatz/PaidConnectivity.lean'
+      - 'Collatz/Engine.lean'
+      - 'scripts/paid_cut_residual_check.py'
+      - '.github/workflows/paid-cut-residual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paid-cut-residual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Exact checker, both modes, with and without -O
+        run: |
+          python3 scripts/paid_cut_residual_check.py
+          python3 scripts/paid_cut_residual_check.py --falsify
+          python3 -O scripts/paid_cut_residual_check.py
+          python3 -O scripts/paid_cut_residual_check.py --falsify
+      - name: Build module and audit axioms
+        run: |
+          lake exe cache get
+          set -o pipefail
+          lake build +Collatz.PaidCutResidual 2>&1 | tee build.log
+          ! grep -n 'sorry' Collatz/PaidCutResidual.lean
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('build.log').read_text()
+          for short in ["mod32_paid_cut_dichotomy", "no_uniform_borrow",
+                        "bounded_borrow_insufficient", "equality_unpaid"]:
+              name = 'Collatz.PaidCutResidual.' + short
+              m = re.search(re.escape("'" + name + "'") +
+                            r" depends on axioms: \[([^\]]*)\]", log)
+              if m:
+                  axioms = {a.strip() for a in m.group(1).split(',') if a.strip()}
+              elif re.search(re.escape("'" + name + "'") +
+                             r" does not depend on any axioms", log):
+                  axioms = set()
+              else:
+                  raise SystemExit('Missing axiom report: ' + name)
+              assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, axioms)
+              print(name, sorted(axioms))
+          PY
