@@ -2,9 +2,9 @@ name: Verify live parent fingerprint
 on:
   pull_request:
     paths:
-      - 'Collatz/LiveParentFingerprint.lean'
+      - 'Collatz/LiveParentFingerprintBridge.lean'
       - 'scripts/live_parent_fingerprint.py'
-      - '.github/workflows/live-parent-fingerprint.yml'
+      - '.github/workflows/live-parent-fingerprint-bridge.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,8 +33,8 @@ jobs:
       - name: Kernel and standard axioms
         run: |
           set -o pipefail
-          lake env lean --wfail Collatz/LiveParentFingerprint.lean 2>&1 | tee fingerprint.log
-          ! grep -n 'sorry' Collatz/LiveParentFingerprint.lean
+          lake env lean -DwarningAsError=true Collatz/LiveParentFingerprintBridge.lean 2>&1 | tee fingerprint.log
+          ! grep -n 'sorry' Collatz/LiveParentFingerprintBridge.lean
           python3 - <<'PY'
           import re
           from pathlib import Path
