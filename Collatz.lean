@@ -1,10 +1,23 @@
 import Collatz.Engine
+import Collatz.DefectBridge
+import Collatz.InverseContractionTower
+import Collatz.DirectedPriceWallet
+import Collatz.ParentGateAtlas
 import Collatz.PaidConnectivity
+import Collatz.FrontierExcursion
+import Collatz.PaidCutResidual
+import Collatz.RankedElimination
+import Collatz.BasinGateQuotient
 import Collatz.PrincipiaShadow
+import Collatz.PrincipiaSparseShadow
 import Collatz.Certified
 import Collatz.PrincipiaAdjacent
+import Collatz.InverseGateEngine
 import Collatz.PrincipiaGateFree
+import Collatz.DefectRigidity
 import Collatz.Scaleup.P1
+import Collatz.Flux
+import Collatz.DeepSeam
 
 /-! Collatz as an exploded engine — certified partial identities, full conjecture open.
 
