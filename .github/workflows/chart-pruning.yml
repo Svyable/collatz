@@ -1,0 +1,76 @@
+name: Verify chart-pruned source rule
+on:
+  pull_request:
+    paths:
+      - 'research/principia/ChartPruned*.lean'
+      - 'research/principia/replay-chart-pruning.py'
+      - '.github/workflows/chart-pruning.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/PrincipiaMathOrg/collatz-low-clocks/11eed2df36508618af4ec2a3df933af752e8d6d2/Collatz/Community/Ledger/TriplingMersenneSupport.lean -o /tmp/requests.lean
+          python3 research/principia/replay-chart-pruning.py /tmp/requests.lean
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch immutable upstream
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/PrincipiaMathOrg/collatz-low-clocks.git
+          git -C upstream fetch --depth=1 origin 11eed2df36508618af4ec2a3df933af752e8d6d2
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 11eed2df36508618af4ec2a3df933af752e8d6d2
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.0.0/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build pinned dependencies
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          lean --version
+          lake exe cache get
+          git diff --exit-code -- lean-toolchain lake-manifest.json
+          lake build +Collatz.Community.Ledger.OneFamilyPaperSourceRule +Collatz.Community.Ledger.OneFamilyPaperRequestBounds
+      - name: Kernel replay generic reduction and strict witness
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          cp ../research/principia/ChartPruned*.lean .
+          ! grep -n 'sorry' ChartPruned*.lean
+          lake env lean -o .lake/build/lib/lean/ChartPrunedSourceRule.olean ChartPrunedSourceRule.lean 2>&1 | tee /tmp/pruned-core.log
+          lake env lean ChartPrunedStrictWitness.lean 2>&1 | tee /tmp/pruned-strict.log
+      - name: Audit named declarations
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('/tmp/pruned-core.log').read_text()+Path('/tmp/pruned-strict.log').read_text()
+          names = ['chart_descent','chart0','chart1','chart2','chart3','chart4',
+                   'covered_sound','sourceRule_retain','bounds_retain','pruned_sourceRule',
+                   'pruned_bounds','pruned_sparse_subset','pruned_constant','collatz_iff_stepOnPruned',
+                   'witness_not_pruned_sparse','witness_old_sparse','strict_sparse_witness']
+          for short in names:
+              name = 'CollatzConjecture.ChartPrunedSourceRule.'+short
+              m = re.search(re.escape("'"+name+"'")+r" (does not depend on any axioms|depends on axioms: \[([^\]]*)\])",log)
+              assert m, name
+              axioms = {a.strip() for a in (m.group(2) or '').split(',') if a.strip()}
+              assert axioms <= {'propext','Classical.choice','Quot.sound'}, (name,axioms)
+              print(name,sorted(axioms))
+          PY
