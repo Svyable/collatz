@@ -23,7 +23,7 @@ jobs:
       - name: Explicit kernel replay
         run: |
           set -o pipefail
-          lake env lean --wfail Collatz/MixedProfiniteObstruction.lean 2>&1 | tee mixed.log
+          lake env lean -DwarningAsError=true Collatz/MixedProfiniteObstruction.lean 2>&1 | tee mixed.log
           ! grep -n 'sorry' Collatz/MixedProfiniteObstruction.lean
       - name: Named axiom audit
         run: |
