@@ -6,6 +6,7 @@ import Collatz.PaidConnectivity
 import Collatz.FrontierExcursion
 import Collatz.PaidCutResidual
 import Collatz.RankedElimination
+import Collatz.BasinGateQuotient
 import Collatz.PrincipiaShadow
 import Collatz.PrincipiaSparseShadow
 import Collatz.Certified
