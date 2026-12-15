@@ -86,6 +86,8 @@ theorem primitive_odd (D : BoundaryFlux) (n : ℕ) :
       show 3*(n+1)+2 = (3*n+2)+3 by omega,
       primitive_two, primitive_three, ih]
     have h := D.triadic n
+    change D.edge (3*n+2) + D.edge (3*n+2+1) + D.edge (3*n+2+2) =
+      D.edge (2*n+1) + D.edge (2*n+1+1) at h
     omega
 
 /-- The conservation laws are sufficient, not just necessary. -/
