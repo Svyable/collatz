@@ -1,5 +1,6 @@
 import Collatz.Engine
 import Collatz.DefectBridge
+import Collatz.InverseContractionTower
 import Collatz.DirectedPriceWallet
 import Collatz.ParentGateAtlas
 import Collatz.PaidConnectivity
