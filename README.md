@@ -1,17 +1,35 @@
-# Collatz — the exploded engine
+# Collatz: partial results in Lean 4
 
-The Collatz conjecture as an exploded engine: the shortcut map, the
-climb/halving structure, coalescence, chain compression, and the remaining
-frontier — Lean-certified, component by component.
+Start with a positive integer. Halve it if it is even; triple it and add one if it is odd. The [Collatz conjecture](https://en.wikipedia.org/wiki/Collatz_conjecture) says that repeating this always reaches 1.
 
-**Status: partially certified; the full Collatz conjecture remains OPEN.**
-Definitions and statement pins are in `Collatz/Engine.lean`. The independently
-checked `Collatz/Certified.lean` proves the exact G-chain pin, the local odd
-meeting identity, and a strict inequality ruling out the naive even-exit
-version of that meeting. The second-meeting and recursive-exit identities are now formally ported
-as conditional equalities in `Collatz/Scaleup/P1.lean`. **Uniform termination
-of the resulting recursion**, exclusion of nontrivial cycles, and exclusion
-of divergent orbits remain unproved. The full conjecture remains open. See [ENGINE.md](ENGINE.md).
+**The conjecture is open, and nothing here proves it.** This repository breaks the problem into parts, proves some of them in Lean and records exactly where the argument stops.
+
+## Three results to start with
+
+Here `T` is the shortcut map: `T(n) = n/2` for even `n` and `(3n+1)/2` for odd `n`. All three proofs are in [`Collatz/Certified.lean`](Collatz/Certified.lean).
+
+| Result | Lean declaration |
+| --- | --- |
+| For every odd `m`, three steps from `4m+1` land exactly where one step from `m` does | `odd_shortcut_bridge` |
+| For every odd `m`, three steps from `2m+1` land strictly above one step from `m`, so the same shortcut fails there | `even_exit_naive_bridge_obstruction` |
+| A closed form for iterating the one-halving map: `G^[k](x) + 5 = (9/8)^k · (x + 5)` | `gChainStatement_proved` |
+
+**What is missing:** a proof that the repeated reduction always reaches a smaller starting number, which would rule out both nontrivial cycles and unbounded orbits. [ENGINE.md](ENGINE.md) tracks the status of each part.
+
+## Check it yourself
+
+With [Lean installed](https://lean-lang.org/install/):
+
+```bash
+git clone https://github.com/Svyable/collatz
+cd collatz
+lake exe cache get
+lake build
+```
+
+The latest [verification run on `main`](https://github.com/Svyable/collatz/actions/runs/49445368609) passed. For a quick finite check that needs only Python, run `python3 scripts/svenbot_gap_probe.py --self-test`. It tests 1,575 cases and is not a proof.
+
+The rest of this page is for readers who want the details.
 
 ## The engine in one paragraph
 
